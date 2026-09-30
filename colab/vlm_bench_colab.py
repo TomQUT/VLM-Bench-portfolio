@@ -84,10 +84,7 @@ from vlm_bench.config import load_config
 from vlm_bench.frames import resolve_videos
 from vlm_bench.runner import run_benchmark
 
-# Colab's Drive layout, applied on top of vlm_bench's built-in defaults
-# (models, fps, window size, token budgets — see vlm_bench/config.py).
-# config/colab.yaml documents the same values for the CLI path; this is the
-# in-notebook equivalent so this file doesn't depend on any other upload.
+# Colab's Drive layout, on top of vlm_bench's built-in defaults.
 _config = load_config(overrides={
     "platform": "colab",
     "paths": {
@@ -100,18 +97,12 @@ _config = load_config(overrides={
     },
 })
 
-# Kept alive across notebook cells, same as the old module-level globals —
-# a Colab kernel is one long-lived process, so this is safe here in a way it
-# wouldn't be for the one-process-per-command CLI (see vlm_bench/cli.py).
+# Kept alive across notebook cells — a Colab kernel is one long-lived process.
 _cosmos_backend = None
 
 
 def use_config(path):
-    """
-    <summary>Swaps in a different config file instead of the built-in
-    Colab defaults. Call before setup().</summary>
-    <param name="path">Path to a YAML or JSON config file.</param>
-    """
+    """Swaps in a different config file instead of the Colab defaults."""
     global _config
     _config = load_config(path)
 
@@ -130,38 +121,18 @@ def setup(sync_drive=True):
 
 
 def upload_videos(dest_dir=None):
-    """
-    <summary>Opens Colab's file picker and saves the selected files into
-    MyDrive/vlm-bench/videos/ (or dest_dir).</summary>
-    <param name="dest_dir">Optional destination directory override.</param>
-    <returns>List of saved file paths.</returns>
-    """
+    """Opens Colab's file picker, saves into MyDrive/vlm-bench/videos/ (or dest_dir)."""
     return colab_glue.upload_videos(dest_dir or _config.paths.videos_dir)
 
 
 def unload_ollama_models():
-    """
-    <summary>Evicts all configured ollama models from VRAM immediately,
-    instead of waiting out keep_alive — call before loading Cosmos Edge
-    on the same card.</summary>
-    """
+    """Evicts all configured ollama models from VRAM immediately."""
     ollama_backend.unload_all(_config.ollama.models, _config.ollama.url)
 
 
 def run_window_benchmark(videos=None, fps=None, window_size=None, stride=None,
                           out_name="window_results.json", force_extract=False):
-    """
-    <summary>Runs every configured ollama model over a sliding window of
-    frames per video, writing one combined results file.</summary>
-    <param name="videos">None (default MyDrive/vlm-bench/videos), a
-    single path, a folder of clips, or a list of either.</param>
-    <param name="fps">Frame extraction rate override.</param>
-    <param name="window_size">Frames per window override.</param>
-    <param name="stride">Frames between window starts override.</param>
-    <param name="out_name">Results file name.</param>
-    <param name="force_extract">Re-extract frames even if cached.</param>
-    <returns>List of result records.</returns>
-    """
+    """Runs every configured ollama model over sliding windows; one results file."""
     video_paths = resolve_videos(videos, _config.paths.videos_dir)
     backends = [
         ollama_backend.OllamaBackend(spec.name, spec.max_tokens, _config.ollama.url)
@@ -180,12 +151,7 @@ def run_window_benchmark(videos=None, fps=None, window_size=None, stride=None,
 
 
 def setup_cosmos_edge(dtype=None):
-    """
-    <summary>Logs into Hugging Face via device-code auth (no token typed
-    or pasted), then loads the Cosmos 3 Edge reasoner. Gated — accept the
-    license once on huggingface.co/nvidia/Cosmos3-Edge.</summary>
-    <param name="dtype">Torch dtype override, e.g. "bfloat16".</param>
-    """
+    """Device-code HF login, then loads the Cosmos 3 Edge reasoner."""
     global _cosmos_backend
     cosmos_backend.hf_login()
     cosmos_backend.ensure_torch_with_cuda()
@@ -199,19 +165,7 @@ def setup_cosmos_edge(dtype=None):
 
 def run_cosmos_edge_benchmark(videos=None, fps=None, window_size=None, stride=None,
                                out_name="cosmos_edge_results.json", force_extract=False):
-    """
-    <summary>Same windowed benchmark as run_window_benchmark(), against
-    the in-process Cosmos 3 Edge reasoner instead of ollama. Call
-    setup_cosmos_edge() first. Writes to its own results file.</summary>
-    <param name="videos">None (default MyDrive/vlm-bench/videos), a
-    single path, a folder of clips, or a list of either.</param>
-    <param name="fps">Frame extraction rate override.</param>
-    <param name="window_size">Frames per window override.</param>
-    <param name="stride">Frames between window starts override.</param>
-    <param name="out_name">Results file name.</param>
-    <param name="force_extract">Re-extract frames even if cached.</param>
-    <returns>List of result records.</returns>
-    """
+    """Same as run_window_benchmark(), against Cosmos Edge; own results file."""
     if _cosmos_backend is None:
         raise RuntimeError("Cosmos 3 Edge reasoner isn't loaded — call setup_cosmos_edge() first.")
     video_paths = resolve_videos(videos, _config.paths.videos_dir)
@@ -228,10 +182,7 @@ def run_cosmos_edge_benchmark(videos=None, fps=None, window_size=None, stride=No
 
 
 def unload_cosmos_edge():
-    """
-    <summary>Frees the Cosmos 3 Edge reasoner's VRAM (e.g. before running
-    the ollama models on the same 16GB card).</summary>
-    """
+    """Frees the Cosmos 3 Edge reasoner's VRAM."""
     global _cosmos_backend
     if _cosmos_backend is not None:
         _cosmos_backend.unload()

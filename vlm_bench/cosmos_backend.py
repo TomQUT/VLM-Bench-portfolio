@@ -1,22 +1,4 @@
-"""
-<summary>
-NVIDIA Cosmos 3 Edge — reasoner tower only, loaded in-process via
-transformers, kept separate from the ollama backend (different stack,
-setup, and lifecycle).
-</summary>
-<remarks>
-Cosmos 3 Edge (nvidia/Cosmos3-Edge) is an omnimodal checkpoint that also
-contains a diffusion generator for video/image/action output. This backend
-loads only the reasoning half (image/video + text -> text); transformers
-&gt;=5.15.0 integrates that slice under AutoModelForImageTextToText — the
-diffusion generator/VAE/action-head weights live in diffusers and are
-never downloaded or loaded here.
-
-Gated on Hugging Face: accept the license once on
-https://huggingface.co/nvidia/Cosmos3-Edge. hf_login() below handles auth
-via a device-code flow — no access token is typed or pasted anywhere.
-</remarks>
-"""
+"""Cosmos 3 Edge reasoner tower only, loaded via transformers; gated on HF login."""
 import sys
 import time
 from importlib.metadata import PackageNotFoundError
@@ -35,12 +17,7 @@ def _package_version_at_least(package_name, minimum_version):
 
 
 def ensure_huggingface_hub(min_version="1.0.0"):
-    """
-    <summary>Upgrades huggingface_hub if the installed version predates
-    the device-code login flow, which would otherwise silently fall back
-    to the old paste-a-token box.</summary>
-    <param name="min_version">Minimum required huggingface_hub version.</param>
-    """
+    """Upgrades huggingface_hub if it predates the device-code login flow."""
     satisfied, have = _package_version_at_least("huggingface_hub", min_version)
     if satisfied:
         print(f"huggingface_hub {have} already satisfies >={min_version}.")
@@ -51,23 +28,14 @@ def ensure_huggingface_hub(min_version="1.0.0"):
 
 
 def hf_login(force=False):
-    """
-    <summary>Interactive Hugging Face login for the gated Cosmos 3 Edge
-    checkpoint, via a device-code flow instead of an access token.
-    Persists for the session; skips silently if already logged in.</summary>
-    <param name="force">Re-authenticate even if already logged in.</param>
-    """
+    """Device-code HF login for the gated checkpoint; skips if already logged in."""
     ensure_huggingface_hub()
     from huggingface_hub import interpreter_login
     interpreter_login(skip_if_logged_in=not force)
 
 
 def ensure_torch_with_cuda():
-    """
-    <summary>Verifies torch is installed with CUDA support. Refuses and
-    explains rather than silently pip-installing the wrong thing — PyPI's
-    generic torch wheel has no Jetson CUDA support.</summary>
-    """
+    """Verifies torch has CUDA support; refuses with instructions if not."""
     try:
         import torch
     except ImportError:
@@ -85,12 +53,7 @@ def ensure_torch_with_cuda():
 
 
 def ensure_transformers(min_version="5.15.0"):
-    """
-    <summary>Upgrades transformers if older than min_version. Version
-    5.15.0+ ships Cosmos3-Edge's reasoner-tower integration on PyPI
-    directly — no git-source install needed.</summary>
-    <param name="min_version">Minimum required transformers version.</param>
-    """
+    """Upgrades transformers if older than min_version (5.15.0+ ships Cosmos Edge)."""
     satisfied, have = _package_version_at_least("transformers", min_version)
     if satisfied:
         print(f"transformers {have} already satisfies >={min_version}.")
@@ -103,11 +66,7 @@ def ensure_transformers(min_version="5.15.0"):
 
 
 class CosmosEdgeBackend:
-    """
-    <summary>The Cosmos 3 Edge reasoner tower, callable through the
-    interface the runner uses for every backend: warm_up(frame_paths) and
-    call(prompt_text, frame_paths).</summary>
-    """
+    """Cosmos 3 Edge reasoner; implements warm_up(frame_paths) and call(prompt_text, frame_paths)."""
 
     def __init__(self, model_id, max_tokens, dtype="bfloat16"):
         self.name = model_id
@@ -153,20 +112,14 @@ class CosmosEdgeBackend:
         import torch
         from PIL import Image
 
-        # Load every frame in this window as a PIL image, in order — frame 1
-        # (earliest) first, the last frame (most recent) last. This
-        # ordering is what makes the model read them as a short motion
-        # sequence instead of unrelated images; prompts.py tells it
-        # "frame 1 = earliest, frame N = most recent" to match.
+        # Order matters: prompts.py tells the model frame 1 is earliest.
         window_images = []
         for frame_path in frame_paths:
             image = Image.open(frame_path)
             image = image.convert("RGB")
             window_images.append(image)
 
-        # Build the chat message the processor expects: one "image" content
-        # block per frame (same order as window_images), then one "text"
-        # block with the actual hazard-reasoning question.
+        # One "image" block per frame, then a "text" block with the prompt.
         message_content = []
         for image in window_images:
             message_content.append({"type": "image", "image": image})
@@ -186,10 +139,7 @@ class CosmosEdgeBackend:
         torch.cuda.synchronize()
         wall_seconds = time.time() - start_time
 
-        # model.generate() returns the prompt tokens followed by the newly
-        # generated ones, for a single item in the batch (index 0 — only
-        # one window is ever sent at a time) — slice off the prompt to get
-        # just what the model actually generated.
+        # generate() returns prompt + generated tokens; slice off the prompt.
         prompt_token_count = inputs["input_ids"].shape[1]
         full_output_ids = output_ids[0]
         generated_ids = full_output_ids[prompt_token_count:]

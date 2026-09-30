@@ -1,17 +1,9 @@
-"""
-<summary>
-Prints a mean-wall-time-per-call summary after a benchmark run. For a full
-report with plots/tables, see report.py at the repo root.
-</summary>
-"""
+"""Prints a mean-wall-time-per-call summary after a benchmark run."""
 from collections import defaultdict
 
 
 def summarize(results):
-    """
-    <summary>Prints mean wall time per (model, prompt, video) group.</summary>
-    <param name="results">List of result records from a benchmark run.</param>
-    """
+    """Prints mean wall time per (model, prompt, video) group."""
     grouped_wall_times = defaultdict(list)
     for record in results:
         if record.get("ok"):

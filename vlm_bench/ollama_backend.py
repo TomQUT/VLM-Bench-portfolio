@@ -1,14 +1,4 @@
-"""
-<summary>
-The ollama backend: install/serve the ollama runtime, keep models pulled
-and cached, and call them over ollama's local HTTP API.
-</summary>
-<remarks>
-Works unchanged on Colab (amd64) and Orin (arm64) — the official install
-script picks the right arch. Only the manual fallback binary download
-(cpu_architecture() in environment.py) needs to know which.
-</remarks>
-"""
+"""The ollama backend: install/serve ollama, pull models, call them over HTTP."""
 import base64
 import json
 import os
@@ -21,20 +11,14 @@ from vlm_bench.environment import cpu_architecture, print_gpu_info, run_shell
 
 
 def install():
-    """
-    <summary>Installs the ollama CLI/server if not already on PATH. Does
-    not start it or touch models — see start_server() / ensure_models().</summary>
-    """
+    """Installs ollama if not already on PATH; doesn't start it or touch models."""
     if shutil.which("ollama"):
         version = subprocess.run(["ollama", "--version"], capture_output=True, text=True).stdout.strip()
         print("ollama already installed:", version)
         return
 
     print("Installing ollama ...")
-    # Recent ollama releases ship the linux binary as .tar.zst, and the
-    # official install.sh hard-requires the `zstd` CLI for that — installing
-    # it first fixes the primary path in place on Debian/Ubuntu-based images
-    # (Colab, most Orin JetPack images) that don't ship it by default.
+    # install.sh needs zstd for the .tar.zst binary; not always preinstalled.
     if not shutil.which("zstd"):
         try:
             run_shell("apt-get -qq update >/dev/null && apt-get -qq install -y zstd >/dev/null")
@@ -66,13 +50,7 @@ def _server_is_up(server_url):
 
 
 def start_server(server_url, models_dir, log_path):
-    """
-    <summary>Starts ollama serve in the background if not already
-    running, pointed at models_dir for its on-disk model store.</summary>
-    <param name="server_url">URL to poll for server readiness.</param>
-    <param name="models_dir">On-disk model store, set as OLLAMA_MODELS.</param>
-    <param name="log_path">File to redirect server stdout/stderr to.</param>
-    """
+    """Starts ollama serve in the background if not already running."""
     if _server_is_up(server_url):
         print("ollama server already running.")
         return
@@ -115,19 +93,8 @@ def _rsync(source_dir, destination_dir):
 
 
 def ensure_models(model_specs, models_dir, models_cache_dir=None):
-    """
-    <summary>Ensures every model in model_specs is pulled into
-    models_dir.</summary>
-    <param name="model_specs">List of OllamaModelSpec to ensure.</param>
-    <param name="models_dir">On-disk model store.</param>
-    <param name="models_cache_dir">Optional longer-lived copy to restore
-    from and back up to (e.g. Drive on Colab, where models_dir is
-    ephemeral). Leave None when models_dir is already persistent.</param>
-    """
-    # Only worth restoring from the cache dir if one was configured, it
-    # exists, and it actually has something in it — each check short-
-    # circuits the next, same as the single chained condition would, but
-    # each step is named so it's obvious what's being ruled out.
+    """Pulls any missing model in model_specs into models_dir."""
+    # Restore from cache first if one's configured and non-empty.
     cache_dir_is_configured = models_cache_dir is not None
     cache_dir_exists = cache_dir_is_configured and os.path.isdir(models_cache_dir)
     cache_dir_has_files = cache_dir_exists and os.listdir(models_cache_dir)
@@ -157,12 +124,7 @@ def ensure_models(model_specs, models_dir, models_cache_dir=None):
 
 
 def unload_all(model_specs, server_url):
-    """
-    <summary>Evicts every model in model_specs from VRAM immediately,
-    instead of waiting out its keep_alive timer.</summary>
-    <param name="model_specs">List of OllamaModelSpec to unload.</param>
-    <param name="server_url">ollama server URL.</param>
-    """
+    """Evicts every model in model_specs from VRAM immediately."""
     for spec in model_specs:
         payload = {"model": spec.name, "keep_alive": 0}
         request = urllib.request.Request(
@@ -182,11 +144,7 @@ def _encode_image_base64(path):
 
 
 class OllamaBackend:
-    """
-    <summary>One ollama model, callable through the interface the runner
-    uses for every backend: warm_up(frame_paths) and
-    call(prompt_text, frame_paths).</summary>
-    """
+    """One ollama model; implements warm_up(frame_paths) and call(prompt_text, frame_paths)."""
 
     def __init__(self, model_name, max_tokens, server_url):
         self.name = model_name
@@ -194,16 +152,13 @@ class OllamaBackend:
         self.server_url = server_url
 
     def warm_up(self, frame_paths):
-        # Small, fast call just to pay the model's load-into-VRAM cost
-        # before the first timed call.
+        # Pays the model's load-into-VRAM cost before the first timed call.
         self._request("hi", frame_paths, max_tokens=8, timeout_s=1800)
 
     def call(self, prompt_text, frame_paths):
         raw = self._request(prompt_text, frame_paths, self.max_tokens, timeout_s=2400)
 
-        # ollama reports every duration in nanoseconds and omits some fields
-        # entirely on certain models/versions — default those to 0 so the
-        # conversions and division below never crash on a missing key.
+        # Durations are nanoseconds; some fields are missing on some models.
         gen_tokens = raw.get("eval_count") or 0
         gen_duration_ns = raw.get("eval_duration") or 0
         gen_seconds = gen_duration_ns / 1e9
@@ -231,10 +186,7 @@ class OllamaBackend:
         }
 
     def _request(self, prompt_text, frame_paths, max_tokens, timeout_s):
-        # ollama's /api/generate takes images as a list of base64 strings,
-        # one per frame in this window, in the same chronological order
-        # they were extracted — same ordering contract as the Cosmos Edge
-        # backend (see its _generate()).
+        # /api/generate wants base64 images, one per frame, in frame order.
         window_images_b64 = []
         for frame_path in frame_paths:
             encoded_image = _encode_image_base64(frame_path)
