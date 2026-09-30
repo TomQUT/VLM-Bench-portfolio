@@ -1,0 +1,31 @@
+# Config for deploying the pipeline on an NVIDIA Orin AGX (or any Jetson
+# board). The local disk here is already persistent, unlike Colab's runtime
+# disk, so there's no second "cache" copy to sync — ollama_models_dir IS the
+# permanent store.
+#
+# Run with, e.g.:
+#   python -m vlm_bench.cli setup-ollama --config config/orin.yaml
+#   python -m vlm_bench.cli run --config config/orin.yaml --videos /data/clips
+
+platform: orin
+
+paths:
+  root: "/opt/vlm-bench"                         # adjust to wherever you want persistent data to live
+  ollama_models_dir: "/opt/vlm-bench/ollama_models"
+  ollama_models_cache_dir: null                  # nothing to sync — this disk already persists
+
+ollama:
+  log_path: "/opt/vlm-bench/ollama_serve.log"
+
+cosmos_edge:
+  enabled: true
+  # IMPORTANT: `pip install torch` on Jetson/Orin pulls a PyPI build with no
+  # CUDA support. Install NVIDIA's JetPack-matched wheel FIRST — see
+  # https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform/
+  # `setup-cosmos-edge` / `run-cosmos-edge` refuse to run and explain this if
+  # they can't find a CUDA-enabled torch.
+
+benchmark:
+  fps: 2
+  window_size: 3
+  stride: 1

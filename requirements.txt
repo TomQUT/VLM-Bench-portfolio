@@ -1,0 +1,16 @@
+# Core dependencies for the vlm_bench package and CLI.
+pyyaml>=6.0        # only needed for YAML config files — JSON configs need nothing extra
+packaging>=23.0    # version comparisons for the Cosmos Edge dependency checks
+
+# Needed only if you use the Cosmos 3 Edge backend
+# (setup-cosmos-edge / run-cosmos-edge, or vb.setup_cosmos_edge() in Colab):
+huggingface_hub>=1.0.0
+transformers>=5.15.0
+pillow
+
+# torch is deliberately NOT pinned here — install the build that matches
+# your platform:
+#   - Colab / generic x86 Linux: pip install torch
+#   - Orin / Jetson: NVIDIA's JetPack-matched wheel, see
+#     https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform/
+#     (a plain `pip install torch` there silently gives you a CPU-only build)

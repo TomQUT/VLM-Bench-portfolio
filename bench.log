@@ -1,0 +1,58 @@
+
+======================================================================
+### minicpm-v4.6:latest
+======================================================================
+[ 1/40] minicpm-v4.6:latest  open frame-004.png     12.1s   103tok @ 121.22t/s  (stop)
+[ 2/40] minicpm-v4.6:latest  open frame-005.png     12.2s   113tok @ 116.7t/s  (stop)
+[ 3/40] minicpm-v4.6:latest  open frame-006.png     12.1s   110tok @ 123.24t/s  (stop)
+[ 4/40] minicpm-v4.6:latest  open frame-007.png     12.1s   101tok @ 114.48t/s  (stop)
+[ 5/40] minicpm-v4.6:latest  open frame-008.png     12.0s   101tok @ 114.18t/s  (stop)
+[ 6/40] minicpm-v4.6:latest  json frame-004.png     11.8s    70tok @ 118.48t/s  (stop)
+[ 7/40] minicpm-v4.6:latest  json frame-005.png     11.5s    68tok @ 124.27t/s  (stop)
+[ 8/40] minicpm-v4.6:latest  json frame-006.png     11.8s    71tok @ 122.3t/s  (stop)
+[ 9/40] minicpm-v4.6:latest  json frame-007.png     11.8s    71tok @ 117.79t/s  (stop)
+[10/40] minicpm-v4.6:latest  json frame-008.png     11.8s    71tok @ 119.84t/s  (stop)
+
+======================================================================
+### gemma4:e2b
+======================================================================
+[11/40] gemma4:e2b           open frame-004.png      2.9s    72tok @ 44.94t/s  (stop)
+[12/40] gemma4:e2b           open frame-005.png      2.8s    72tok @ 45.93t/s  (stop)
+[13/40] gemma4:e2b           open frame-006.png      2.9s    72tok @ 43.5t/s  (stop)
+[14/40] gemma4:e2b           open frame-007.png      2.8s    70tok @ 45.77t/s  (stop)
+[15/40] gemma4:e2b           open frame-008.png      2.8s    72tok @ 45.68t/s  (stop)
+[16/40] gemma4:e2b           json frame-004.png      3.3s    90tok @ 45.29t/s  (stop)
+[17/40] gemma4:e2b           json frame-005.png      3.4s    95tok @ 45.55t/s  (stop)
+[18/40] gemma4:e2b           json frame-006.png      3.3s    96tok @ 45.34t/s  (stop)
+[19/40] gemma4:e2b           json frame-007.png      3.4s    94tok @ 45.14t/s  (stop)
+[20/40] gemma4:e2b           json frame-008.png      3.4s    97tok @ 44.87t/s  (stop)
+
+======================================================================
+### qwen3.5:4b
+======================================================================
+[21/40] qwen3.5:4b           open frame-004.png     20.7s   183tok @ 10.17t/s  (stop)
+[22/40] qwen3.5:4b           open frame-005.png     28.1s   250tok @ 9.93t/s  (stop)
+[23/40] qwen3.5:4b           open frame-006.png     17.9s   154tok @ 10.32t/s  (stop)
+[24/40] qwen3.5:4b           open frame-007.png     24.0s   211tok @ 10.04t/s  (stop)
+[25/40] qwen3.5:4b           open frame-008.png     20.6s   181tok @ 10.24t/s  (stop)
+[26/40] qwen3.5:4b           json frame-004.png      9.6s    77tok @ 11.52t/s  (stop)
+[27/40] qwen3.5:4b           json frame-005.png      9.9s    80tok @ 11.48t/s  (stop)
+[28/40] qwen3.5:4b           json frame-006.png     10.3s    83tok @ 11.35t/s  (stop)
+[29/40] qwen3.5:4b           json frame-007.png     10.2s    82tok @ 11.3t/s  (stop)
+[30/40] qwen3.5:4b           json frame-008.png      9.2s    72tok @ 11.59t/s  (stop)
+
+======================================================================
+### qwen3-vl:4b
+======================================================================
+[31/40] qwen3-vl:4b          open frame-004.png    145.2s  1100tok @ 7.61t/s  (length)
+[32/40] qwen3-vl:4b          open frame-005.png     48.0s   364tok @ 8.13t/s  (stop)
+[33/40] qwen3-vl:4b          open frame-006.png    146.0s  1100tok @ 7.69t/s  (length)
+[34/40] qwen3-vl:4b          open frame-007.png    141.8s  1085tok @ 7.82t/s  (stop)
+[35/40] qwen3-vl:4b          open frame-008.png    142.0s  1100tok @ 7.91t/s  (length)
+[36/40] qwen3-vl:4b          json frame-004.png     58.7s   468tok @ 8.16t/s  (stop)
+[37/40] qwen3-vl:4b          json frame-005.png     51.5s   416tok @ 8.24t/s  (stop)
+[38/40] qwen3-vl:4b          json frame-006.png     46.1s   373tok @ 8.29t/s  (stop)
+[39/40] qwen3-vl:4b          json frame-007.png     42.2s   340tok @ 8.28t/s  (stop)
+[40/40] qwen3-vl:4b          json frame-008.png     35.6s   290tok @ 8.4t/s  (stop)
+
+DONE in 21.1 min -> results.json

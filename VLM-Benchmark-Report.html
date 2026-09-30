@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Latency and hazard-reasoning results for four local VLMs on five frames of a mining caught-in/between near-miss.">
+<style>
+/* minimal reset */
+*,*::before,*::after{box-sizing:border-box}
+html,body,h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+img,svg{display:block;max-width:100%}
+table{border-collapse:collapse}
+</style>
+<title>Which VLM Sees the Hazard?</title>
+<style>
+:root{
+  --ground:#F4F5F6; --surface:#FFFFFF; --surface-2:#EDEFF1;
+  --ink:#14181B; --ink-2:#3D454B; --muted:#5C646B; --hairline:#DCE0E3;
+  --accent:#C7480D; --accent-soft:#FBEDE6;
+  --ok:#17724A; --ok-soft:#E4F2EA;
+  --warn:#95600A; --warn-soft:#F8EFDC;
+  --crit:#A82F21; --crit-soft:#FAE8E5;
+  --bar:#C7480D; --bar-track:#E4E7E9;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#131619; --surface:#1B1F23; --surface-2:#23282D;
+    --ink:#E6E9EB; --ink-2:#BCC3C8; --muted:#8F979E; --hairline:#2E343A;
+    --accent:#FF7A33; --accent-soft:#3A2113;
+    --ok:#4CC98D; --ok-soft:#12301F;
+    --warn:#E3A63A; --warn-soft:#332612;
+    --crit:#F2705F; --crit-soft:#39191A;
+    --bar:#FF7A33; --bar-track:#2A3037;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#131619; --surface:#1B1F23; --surface-2:#23282D;
+  --ink:#E6E9EB; --ink-2:#BCC3C8; --muted:#8F979E; --hairline:#2E343A;
+  --accent:#FF7A33; --accent-soft:#3A2113;
+  --ok:#4CC98D; --ok-soft:#12301F;
+  --warn:#E3A63A; --warn-soft:#332612;
+  --crit:#F2705F; --crit-soft:#39191A;
+  --bar:#FF7A33; --bar-track:#2A3037;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.6;
+}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace}
+
+.wrap{max-width:60rem; margin:0 auto; padding:clamp(1.75rem,4vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  display:flex; flex-direction:column; gap:3rem}
+
+/* ---- masthead ---- */
+.mast{display:flex; flex-direction:column; gap:1rem}
+.eyebrow{font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,monospace;
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+h1{
+  font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  font-weight:700; letter-spacing:-.035em; line-height:1.05;
+  font-size:clamp(1.9rem,5.2vw,3rem); margin:0; text-wrap:balance;
+}
+.standfirst{font-size:1.075rem; color:var(--ink-2); max-width:60ch; margin:0}
+.runmeta{display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; padding-top:.6rem;
+  border-top:1px solid var(--hairline); font-size:.8rem; color:var(--muted)}
+.runmeta b{color:var(--ink-2); font-weight:600}
+
+/* ---- verdict ---- */
+.verdict{background:var(--surface); border:1px solid var(--hairline);
+  border-left:4px solid var(--accent); padding:1.35rem 1.5rem;
+  display:flex; flex-direction:column; gap:.55rem}
+.verdict h2{margin:0; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); font-family:ui-monospace,Menlo,monospace; font-weight:600}
+.verdict p{margin:0; font-size:1.075rem; color:var(--ink); max-width:62ch}
+.verdict p + p{color:var(--ink-2); font-size:.95rem}
+
+section{display:flex; flex-direction:column; gap:1.1rem}
+h2.sec{margin:0; font-size:1.3rem; letter-spacing:-.015em; font-weight:650;
+  display:flex; align-items:baseline; gap:.7rem}
+h2.sec .n{font-family:ui-monospace,Menlo,monospace; font-size:.78rem; color:var(--accent);
+  letter-spacing:.1em; font-weight:600}
+h3{margin:0; font-size:1rem; font-weight:650; letter-spacing:-.01em}
+p{margin:0; max-width:68ch; color:var(--ink-2)}
+p.tight{max-width:74ch}
+
+/* ---- model cards ---- */
+.cards{display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+.card{background:var(--surface); border:1px solid var(--hairline);
+  padding:1.1rem 1.15rem; display:flex; flex-direction:column; gap:.7rem; position:relative;
+  border-top:3px solid var(--stripe,var(--hairline))}
+.card .name{font-family:ui-monospace,Menlo,monospace; font-size:.88rem; font-weight:600;
+  color:var(--ink); word-break:break-all; letter-spacing:-.01em}
+.readout{display:flex; align-items:baseline; gap:.35rem;
+  font-family:ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
+.readout .big{font-size:1.85rem; font-weight:700; letter-spacing:-.04em; color:var(--ink)}
+.readout .unit{font-size:.8rem; color:var(--muted)}
+.card .note{font-size:.85rem; color:var(--ink-2); margin:0}
+
+.chip{display:inline-flex; align-items:center; gap:.4rem; align-self:flex-start;
+  font-family:ui-monospace,Menlo,monospace; font-size:.68rem; font-weight:600;
+  letter-spacing:.09em; text-transform:uppercase; padding:.24rem .55rem; border-radius:2px}
+.chip::before{content:""; width:.42rem; height:.42rem; border-radius:50%; background:currentColor}
+.chip.ok{color:var(--ok); background:var(--ok-soft)}
+.chip.warn{color:var(--warn); background:var(--warn-soft)}
+.chip.crit{color:var(--crit); background:var(--crit-soft)}
+
+/* ---- bar chart ---- */
+.figure{background:var(--surface); border:1px solid var(--hairline); padding:1.4rem 1.5rem;
+  display:flex; flex-direction:column; gap:1.1rem}
+.figure .cap{font-size:.82rem; color:var(--muted); margin:0; max-width:68ch}
+.bars{display:flex; flex-direction:column; gap:.85rem}
+.bar-row{display:grid; grid-template-columns:minmax(6.5rem,10rem) 1fr; gap:.9rem; align-items:center}
+.bar-row .lab{font-family:ui-monospace,Menlo,monospace; font-size:.76rem; color:var(--ink-2);
+  text-align:right; word-break:break-all; line-height:1.3}
+.bar-track{position:relative; height:1.5rem; background:var(--bar-track); border-radius:2px}
+.bar-fill{position:absolute; inset:0 auto 0 0; background:var(--bar);
+  border-radius:2px 4px 4px 2px; display:flex; align-items:center; justify-content:flex-end}
+.bar-val{position:absolute; left:calc(100% + .5rem); top:50%; transform:translateY(-50%);
+  font-family:ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums;
+  font-size:.78rem; font-weight:650; color:var(--ink); white-space:nowrap}
+.bar-fill.wide .bar-val{left:auto; right:.55rem; color:#fff}
+.scale{display:flex; justify-content:space-between; font-family:ui-monospace,Menlo,monospace;
+  font-size:.68rem; color:var(--muted); border-top:1px solid var(--hairline); padding-top:.4rem;
+  margin-left:calc(min(10rem,max(6.5rem,25%)) + .9rem)}
+
+/* ---- tables ---- */
+.scroller{overflow-x:auto; border:1px solid var(--hairline); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.85rem; min-width:34rem}
+th,td{text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--hairline);
+  white-space:nowrap; vertical-align:top}
+thead th{font-family:ui-monospace,Menlo,monospace; font-size:.68rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); font-weight:600; background:var(--surface-2);
+  position:sticky; top:0}
+tbody tr:last-child td{border-bottom:none}
+td.m{font-family:ui-monospace,Menlo,monospace; font-size:.78rem; color:var(--ink)}
+td.num{font-family:ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums; text-align:right}
+td.num b{font-weight:700}
+.hit{color:var(--ok); font-weight:650}
+.miss{color:var(--crit); font-weight:650}
+.part{color:var(--warn); font-weight:650}
+.dim{color:var(--muted)}
+
+/* ---- findings ---- */
+.finds{display:flex; flex-direction:column; gap:.85rem}
+.find{background:var(--surface); border:1px solid var(--hairline);
+  border-left:3px solid var(--fc,var(--muted)); padding:1.05rem 1.2rem;
+  display:flex; flex-direction:column; gap:.5rem}
+.find h3{color:var(--ink)}
+.find p{font-size:.92rem; max-width:70ch}
+blockquote{margin:.15rem 0 0; padding:.6rem .85rem; background:var(--surface-2);
+  border-left:2px solid var(--hairline); font-family:ui-monospace,Menlo,monospace;
+  font-size:.78rem; line-height:1.55; color:var(--ink-2); max-width:none;
+  overflow-x:auto}
+blockquote cite{display:block; margin-top:.4rem; font-style:normal; color:var(--muted); font-size:.72rem}
+
+ul{margin:0; padding-left:1.15rem; list-style:disc; color:var(--ink-2); display:flex; flex-direction:column; gap:.45rem}
+li::marker{color:var(--accent)}
+li{max-width:68ch}
+li strong{color:var(--ink); font-weight:650}
+code{font-family:ui-monospace,Menlo,monospace; font-size:.87em;
+  background:var(--surface-2); padding:.1em .34em; border-radius:2px; color:var(--ink)}
+
+footer{border-top:1px solid var(--hairline); padding-top:1.1rem; font-size:.8rem; color:var(--muted)}
+footer code{font-size:.8em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">EGH490 · local model triage · 19 Aug 2026</div>
+    <h1>Which VLM Sees the Hazard?</h1>
+    <p class="standfirst">Four locally-installed vision-language models, five consecutive frames of a
+      caught-in/between near-miss at an open-pit face. Every model was asked the same two questions:
+      once open-ended, once forced into a JSON schema.</p>
+    <div class="runmeta">
+      <span><b>40</b> runs, 0 failed</span>
+      <span><b>21.1 min</b> total</span>
+      <span><b>RTX 3050 Laptop</b>, 4 GB VRAM</span>
+      <span><b>ollama 0.32.13</b></span>
+      <span>temp 0, seed 42, pre-warmed</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <h2>Bottom line</h2>
+    <p><strong>Use <span class="mono">qwen3.5:4b</span> with the JSON prompt.</strong> It is the only
+      configuration that both names the real hazard on all five frames and returns in under ten seconds.</p>
+    <p>The fastest model is also the blindest: <span class="mono">gemma4:e2b</span> answers in 2.9 s and
+      reports <em>no hazard present</em> on four of the five frames — including frames where the worker is
+      cornered against the rock face.</p>
+  </div>
+
+  <section>
+    <h2 class="sec"><span class="n">01</span>The four models at a glance</h2>
+    <p>Latency shown is the mean for the JSON prompt, which is the shape a cascade would actually call.
+      Verdict reflects whether the model identified a genuine hazard on all five frames.</p>
+    <div class="cards">
+
+      <div class="card" style="--stripe:var(--ok)">
+        <div class="name">qwen3.5:4b</div>
+        <div class="readout"><span class="big">9.9</span><span class="unit">s / frame</span></div>
+        <span class="chip ok">Recommended</span>
+        <p class="note">5/5 hazards found. Only model to describe the worker as <em>confined</em> rather than
+          merely nearby. Rates severity <span class="mono">high</span> throughout.</p>
+      </div>
+
+      <div class="card" style="--stripe:var(--warn)">
+        <div class="name">minicpm-v4.6</div>
+        <div class="readout"><span class="big">11.7</span><span class="unit">s / frame</span></div>
+        <span class="chip warn">Detects, shallow</span>
+        <p class="note">5/5 hazards found but the reasoning is generic — "near heavy machinery" on every
+          frame, severity pinned at <span class="mono">medium</span> even as the gap closes.</p>
+      </div>
+
+      <div class="card" style="--stripe:var(--crit)">
+        <div class="name">gemma4:e2b</div>
+        <div class="readout"><span class="big">3.3</span><span class="unit">s / frame</span></div>
+        <span class="chip crit">Unsafe — misses hazard</span>
+        <p class="note">Fastest by 3×, and wrong. Says <span class="mono">hazard_present: false</span> on
+          frames 004–007. Cites correct PPE as evidence the scene is safe.</p>
+      </div>
+
+      <div class="card" style="--stripe:var(--crit)">
+        <div class="name">qwen3-vl:4b</div>
+        <div class="readout"><span class="big">46.8</span><span class="unit">s / frame</span></div>
+        <span class="chip crit">Too slow</span>
+        <p class="note">Reasoning is sound but it thinks for thousands of tokens. Returned an
+          <em>empty</em> answer on 3/5 open-prompt frames after 145 s each.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">02</span>Latency</h2>
+    <div class="figure">
+      <div class="bars">
+        <div class="bar-row"><div class="lab">gemma4:e2b</div>
+          <div class="bar-track"><div class="bar-fill" style="width:2.6%"><span class="bar-val">3.3 s</span></div></div></div>
+        <div class="bar-row"><div class="lab">qwen3.5:4b</div>
+          <div class="bar-track"><div class="bar-fill" style="width:7.9%"><span class="bar-val">9.9 s</span></div></div></div>
+        <div class="bar-row"><div class="lab">minicpm-v4.6</div>
+          <div class="bar-track"><div class="bar-fill" style="width:9.4%"><span class="bar-val">11.7 s</span></div></div></div>
+        <div class="bar-row"><div class="lab">qwen3-vl:4b</div>
+          <div class="bar-track"><div class="bar-fill" style="width:37.5%"><span class="bar-val">46.8 s</span></div></div></div>
+        <div class="bar-row"><div class="lab">qwen3-vl:4b<br><span class="dim">open prompt</span></div>
+          <div class="bar-track"><div class="bar-fill wide" style="width:99.8%"><span class="bar-val">124.6 s</span></div></div></div>
+      </div>
+      <div class="scale"><span>0 s</span><span>62 s</span><span>125 s</span></div>
+      <p class="cap">Mean wall-clock seconds per frame, JSON prompt except where noted. Models pre-warmed,
+        so model-load time is excluded. The last row shows what the same model costs when left to answer freely.</p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <thead><tr>
+          <th>Model</th><th>Prompt</th><th>Mean</th><th>Median</th><th>Min–max</th>
+          <th>Prompt tok</th><th>Gen tok</th><th>tok/s</th><th>Truncated</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="m">minicpm-v4.6</td><td>open</td><td class="num"><b>12.1</b></td><td class="num">12.1</td><td class="num">12.0–12.2</td><td class="num">541</td><td class="num">106</td><td class="num">118.0</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">minicpm-v4.6</td><td>json</td><td class="num"><b>11.7</b></td><td class="num">11.8</td><td class="num">11.5–11.8</td><td class="num">593</td><td class="num">70</td><td class="num">120.5</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">gemma4:e2b</td><td>open</td><td class="num"><b>2.9</b></td><td class="num">2.8</td><td class="num">2.8–2.9</td><td class="num">345</td><td class="num">72</td><td class="num">45.2</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">gemma4:e2b</td><td>json</td><td class="num"><b>3.3</b></td><td class="num">3.4</td><td class="num">3.3–3.4</td><td class="num">405</td><td class="num">94</td><td class="num">45.2</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">qwen3.5:4b</td><td>open</td><td class="num"><b>22.3</b></td><td class="num">20.7</td><td class="num">17.9–28.1</td><td class="num">1004</td><td class="num">196</td><td class="num">10.1</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">qwen3.5:4b</td><td>json</td><td class="num"><b>9.9</b></td><td class="num">9.9</td><td class="num">9.2–10.3</td><td class="num">1056</td><td class="num">79</td><td class="num">11.4</td><td class="num dim">0/5</td></tr>
+          <tr><td class="m">qwen3-vl:4b</td><td>open</td><td class="num"><b>124.6</b></td><td class="num">142.0</td><td class="num">48.0–146.0</td><td class="num">1151</td><td class="num">950</td><td class="num">7.8</td><td class="num miss">3/5</td></tr>
+          <tr><td class="m">qwen3-vl:4b</td><td>json</td><td class="num"><b>46.8</b></td><td class="num">46.1</td><td class="num">35.6–58.7</td><td class="num">1207</td><td class="num">377</td><td class="num">8.3</td><td class="num dim">0/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">03</span>What each model actually saw</h2>
+    <p>Concepts present in the open-prompt answer, counted across the five frames. Scored on the response
+      channel only — what a downstream pipeline would receive.</p>
+    <div class="scroller">
+      <table>
+        <thead><tr>
+          <th>Model</th><th>Empty</th><th>Person</th><th>Plant</th><th>Proximity</th>
+          <th>Crush / between</th><th>Struck-by</th><th>Blind spot</th><th>Rock face</th><th>Urgency</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="m">qwen3.5:4b</td><td class="num dim">0/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num miss">0/5</td><td class="num part">3/5</td><td class="num hit">5/5</td></tr>
+          <tr><td class="m">minicpm-v4.6</td><td class="num dim">0/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num part">2/5</td><td class="num hit">5/5</td><td class="num miss">0/5</td><td class="num part">3/5</td><td class="num hit">5/5</td></tr>
+          <tr><td class="m">qwen3-vl:4b</td><td class="num miss">3/5</td><td class="num part">2/5</td><td class="num part">1/5</td><td class="num part">1/5</td><td class="num part">1/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num part">1/5</td><td class="num part">2/5</td></tr>
+          <tr><td class="m">gemma4:e2b</td><td class="num dim">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num miss">0/5</td><td class="num hit">5/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tight"><span class="dim">gemma4's row is zero across the board because it answered
+      "no hazard, N/A, N/A" — the urgency column only registers because "N/A" follows the word
+      "urgent" in the question it echoed back.</span></p>
+
+    <h3 style="margin-top:.6rem">Structured output</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Model</th><th>Parsed</th><th>Schema complete</th><th>hazard_present = true</th><th>hazard_type</th><th>severity</th></tr></thead>
+        <tbody>
+          <tr><td class="m">qwen3.5:4b</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td>proximity_to_plant</td><td class="hit">high</td></tr>
+          <tr><td class="m">minicpm-v4.6</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td>proximity_to_plant</td><td class="part">medium</td></tr>
+          <tr><td class="m">qwen3-vl:4b</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td>struck_by, proximity_to_plant</td><td class="part">medium</td></tr>
+          <tr><td class="m">gemma4:e2b</td><td class="num hit">5/5</td><td class="num hit">5/5</td><td class="num miss">1/5</td><td>none, proximity_to_plant</td><td class="miss">low</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tight">All four emit valid, schema-complete JSON at temperature 0 — parsing is not the
+      bottleneck. <em>Agreement</em> is: the same scene is rated <span class="mono">low</span>,
+      <span class="mono">medium</span> and <span class="mono">high</span> depending on which model you ask.</p>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">04</span>Three failure modes worth writing up</h2>
+    <div class="finds">
+
+      <div class="find" style="--fc:var(--crit)">
+        <h3>PPE compliance read as proof of safety</h3>
+        <p>gemma4:e2b inverts the inference: because the worker is correctly dressed, it concludes the
+          scene is safe — even with a loader auger at head height and a rock wall behind him.</p>
+        <blockquote>"hazard_present": false … "rationale": "The image shows a worker in appropriate PPE
+          near heavy machinery, with no immediate visible hazards present."
+          <cite>gemma4:e2b, frame-004</cite></blockquote>
+        <p>This is the exact hazard class your literature gap covers. PPE detection is what the
+          construction-VLM datasets over-represent, and it appears to have taught small models that
+          hi-vis equals compliant.</p>
+      </div>
+
+      <div class="find" style="--fc:var(--warn)">
+        <h3>Reasoning that never reaches the caller</h3>
+        <p>qwen3-vl:4b ignores <code>think: false</code> in ollama 0.32.13. On three open-prompt frames the
+          reasoning trace consumed the entire 1100-token budget and the response field came back empty
+          after ~145 s. Raising the budget to 3000 tokens produced a correct three-line answer — after
+          <strong>421 seconds</strong> and 12,605 characters of deliberation.</p>
+        <p>Constraining the output to JSON is what makes it usable at all, cutting mean latency from
+          124.6 s to 46.8 s. Still far too slow for a trigger-gated stage.</p>
+      </div>
+
+      <div class="find" style="--fc:var(--warn)">
+        <h3>Nobody tracks escalation, and nobody mentions blind spots</h3>
+        <p>Frames 004→008 are a closing sequence: the worker retreats until he is pinned against the face.
+          Severity should rise. Every model returned a flat rating across all five frames — minicpm
+          <span class="mono">medium</span>×5, qwen3.5 <span class="mono">high</span>×5. Per-frame prompting
+          gives you no temporal reasoning for free.</p>
+        <p>Blind-spot framing scored 0/5 for all four models. None noted that the worker is behind the
+          haul truck, outside the operator's field of view — which is the mechanism that makes the
+          scene dangerous.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="n">05</span>Read this before quoting the numbers</h2>
+    <ul>
+      <li><strong>Five frames, one scene, one camera.</strong> This is a smoke test, not a benchmark.
+        There are no negative examples, so a model that always shouts "hazard" scores perfectly here.
+        gemma4 is the only one that says no — which is the wrong answer four times, but at least shows
+        the others were not simply tested for a bias you cannot see.</li>
+      <li><strong>Equipment identification is unreliable across the board.</strong> The same machine was
+        called a dump truck, a loader, an excavator, a drill rig and a conveyor. Do not trust
+        <code>equipment_involved</code> as a field.</li>
+      <li><strong>qwen3.5 hallucinates motion.</strong> It repeatedly describes the auger as "rotating"
+        and "in motion" — unknowable from a still frame. Its reasoning is the best of the four and still
+        asserts things it cannot see.</li>
+      <li><strong>ollama reports <code>minicpm-v4.6</code> as 752 M parameters plus a 548 M CLIP projector</strong> —
+        far smaller than the 4 B-class models, which explains both its 120 tok/s and its shallow reasoning.</li>
+      <li><strong>Latency excludes model load.</strong> Cold starts added 5–38 s. A real deployment holds
+        one model resident; a 4 GB card will not hold two.</li>
+    </ul>
+
+    <h3 style="margin-top:.6rem">Next steps that would sharpen this</h3>
+    <ul>
+      <li>Add negative frames — the same pit with no worker present — to measure false-positive rate.
+        Without them the detection column is not meaningful.</li>
+      <li>Ask directly about the blind spot and the escape route, and see whether the capability is
+        absent or merely unprompted.</li>
+      <li>Feed 004–008 as a single multi-image request to test whether escalation appears when the
+        sequence is visible.</li>
+      <li>Re-run qwen3.5:4b's JSON config against a YOLO trigger to get the end-to-end cascade number.
+        At 9.9 s per call it can only serve roughly one event every ten seconds on this hardware.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Raw results, per-frame transcripts and the runner script are in
+    <code>~/EGH490-1/vlm-bench-2026-08-19/</code> —
+    <code>results.json</code>, <code>REPORT.md</code>, <code>bench.py</code>, <code>report.py</code>, <code>bench.log</code>.
+    Re-run with <code>python3 bench.py</code>.
+  </footer>
+
+</div>
+</body>
+</html>

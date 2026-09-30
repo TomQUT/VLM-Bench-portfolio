@@ -1,0 +1,18 @@
+# Config for running the CLI on a Colab-like x86 box with Google Drive
+# mounted at /content/drive. The Colab notebook wrapper
+# (colab/vlm_bench_colab.py) builds the equivalent config inline, so you
+# don't need to upload this file too unless you're driving vlm_bench.cli
+# directly instead of the notebook API.
+
+platform: colab
+
+paths:
+  root: "/content/drive/MyDrive/vlm-bench"
+  ollama_models_dir: "/root/.ollama/models"                              # fast, ephemeral runtime disk
+  ollama_models_cache_dir: "/content/drive/MyDrive/vlm-bench/ollama_models"  # persists across runtime resets
+
+ollama:
+  log_path: "/content/ollama_serve.log"
+
+cosmos_edge:
+  enabled: false   # opt in with `python -m vlm_bench.cli setup-cosmos-edge/run-cosmos-edge`

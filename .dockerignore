@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+vlm-bench-data/
+.git/
+colab/
+*.md
+*.docx
+*.html
+bench.log
+results.json

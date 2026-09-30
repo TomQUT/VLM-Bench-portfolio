@@ -1,0 +1,83 @@
+"""The benchmark loop itself: given a list of backends that each implement
+warm_up(frame_paths) and call(prompt_text, frame_paths) -> dict, run every
+one of them over every frame window and both hazard-reasoning prompts,
+writing results incrementally so a crash or disconnect partway through
+doesn't lose progress.
+
+A "backend" is deliberately duck-typed rather than an abstract base class —
+see OllamaBackend (ollama_backend.py) and CosmosEdgeBackend
+(cosmos_backend.py) for the two implementations. Each backend owns its own
+generation budget (max_tokens), so this loop never needs to know about it.
+"""
+import json
+import os
+import time
+import traceback
+
+from vlm_bench.frames import build_all_windows
+from vlm_bench.prompts import PROMPT_BUILDERS
+from vlm_bench.report import summarize
+
+
+def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
+                   out_path, force_extract=False):
+    """Run every backend in `backends` over every window of every video, for
+    both prompts, writing one combined results file. Passing a single-item
+    list is fine — that's how the Cosmos Edge benchmark uses this."""
+    all_windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract)
+    if not all_windows:
+        raise RuntimeError("No frames extracted from any video.")
+
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+
+    results = []
+    total_calls = len(backends) * len(all_windows) * len(PROMPT_BUILDERS)
+    call_number = 0
+    start_time = time.time()
+
+    for backend in backends:
+        print(f"\n{'='*70}\n### {backend.name}\n{'='*70}", flush=True)
+        try:
+            first_video, first_window = all_windows[0]
+            backend.warm_up(first_window)
+        except Exception as error:
+            print(f"  warm-up failed: {error}", flush=True)
+
+        for prompt_name, build_prompt in PROMPT_BUILDERS:
+            for video_path, window_frames in all_windows:
+                call_number += 1
+                frame_names = []
+                for frame_path in window_frames:
+                    frame_names.append(os.path.basename(frame_path))
+                video_name = os.path.basename(video_path)
+                record = {
+                    "model": backend.name,
+                    "prompt": prompt_name,
+                    "video": video_name,
+                    "window": frame_names,
+                }
+                try:
+                    prompt_text = build_prompt(len(window_frames))
+                    call_result = backend.call(prompt_text, window_frames)
+                    record.update(call_result)
+                    record["ok"] = True
+                    extra_note = record.pop("extra_note", "")
+                    print(f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
+                          f"{video_name:24s} {frame_names}  {record['wall_s']:7.1f}s  "
+                          f"{record.get('gen_tokens', 0):4d}tok @ {record.get('tok_per_s')}t/s  "
+                          f"{extra_note}", flush=True)
+                except Exception as error:
+                    record["ok"] = False
+                    record["error"] = f"{type(error).__name__}: {error}"
+                    record["trace"] = traceback.format_exc()[-1500:]
+                    print(f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
+                          f"{video_name:24s} {frame_names}  ERROR {error}", flush=True)
+
+                results.append(record)
+                with open(out_path, "w") as results_file:
+                    json.dump(results, results_file, indent=2)
+
+    elapsed_minutes = (time.time() - start_time) / 60
+    print(f"\nDONE in {elapsed_minutes:.1f} min -> {out_path}", flush=True)
+    summarize(results)
+    return results

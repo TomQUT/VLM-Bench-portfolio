@@ -1,0 +1,34 @@
+# Config for running vlm-bench inside the docker-compose setup (see
+# docker-compose.yml + Dockerfile), not bare-metal on the Orin. Differs from
+# config/orin.yaml in exactly two ways:
+#   - ollama.url points at the sidecar container's service name instead of
+#     localhost — "ollama" resolves over the compose network's built-in DNS.
+#   - paths.root is /data, the path docker-compose.yml bind-mounts to ./data
+#     on the host, so results/frames land somewhere you can actually browse.
+#
+# setup-ollama (install + serve + pull, via the ollama CLI binary) does NOT
+# apply here — there's no ollama binary inside the vlm-bench container, and
+# the ollama service already handles installing/serving itself. Pull models
+# directly against the ollama container instead (see docker-compose.yml's
+# top comment), then `run` works unmodified — it already talks to ollama
+# over this HTTP url either way, bare-metal or containerized.
+#
+# Cosmos Edge runs in its own container (the vlm-bench-cosmos service in
+# docker-compose.yml, built from Dockerfile.cosmos-edge on an NVIDIA
+# l4t-pytorch base so it gets JetPack-matched CUDA torch for free) — not the
+# plain vlm-bench service this file's ollama.url/paths.root otherwise
+# describes. Same paths.root, same HF login flow either way.
+
+platform: orin
+
+paths:
+  root: "/data"
+
+ollama:
+  url: "http://ollama:11434"
+  log_path: "/data/ollama_serve.log"
+
+cosmos_edge:
+  enabled: true
+  max_tokens: 2048
+  dtype: "bfloat16"

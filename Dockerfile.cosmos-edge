@@ -1,0 +1,31 @@
+# Cosmos 3 Edge needs a CUDA-enabled torch, and a plain `pip install torch`
+# on Jetson/Orin gives you a CPU-only build (see ensure_torch_with_cuda() in
+# vlm_bench/cosmos_backend.py). NVIDIA's l4t-pytorch base image sidesteps
+# that entirely: it ships torch already built against the board's JetPack
+# CUDA/cuDNN, so this Dockerfile never touches torch at all.
+#
+# Pick the tag that matches your board's JetPack/L4T version — check
+# https://catalog.ngc.nvidia.com/orgs/nvidia/containers/l4t-pytorch for the
+# current list, then pass it at build time:
+#   docker build -f Dockerfile.cosmos-edge --build-arg BASE_TAG=r36.3.0-pth2.3-py3 .
+ARG BASE_TAG=r36.3.0-pth2.3-py3
+FROM nvcr.io/nvidia/l4t-pytorch:${BASE_TAG}
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ffmpeg \
+        git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml .
+COPY vlm_bench ./vlm_bench
+COPY config ./config
+
+# torch comes from the base image already — this only adds
+# huggingface_hub/transformers/pillow, the reasoner-only extras.
+RUN pip install --no-cache-dir -e ".[cosmos-edge]"
+
+RUN useradd --create-home --uid 1000 vlmbench
+USER vlmbench
+
+ENTRYPOINT ["vlm-bench"]

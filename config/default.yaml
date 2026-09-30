@@ -1,0 +1,41 @@
+# Default configuration for the VLM hazard-reasoning benchmark pipeline.
+# This is also baked into vlm_bench/config.py as DEFAULT_CONFIG, so this
+# file is documentation/a copyable template, not something the code reads
+# automatically — pass it explicitly with --config, or write your own.
+#
+# Copy this to a new file and change what you need; anything you omit falls
+# back to the default. See config/colab.yaml and config/orin.yaml for two
+# ready-made deployment targets.
+
+platform: auto   # auto | colab | orin | generic — auto-detects if left as "auto"
+
+paths:
+  root: "./vlm-bench-data"   # everything else nests under this by default
+  videos_dir: null            # null = "<root>/videos"
+  frames_dir: null            # null = "<root>/frames"
+  results_dir: null           # null = "<root>/results"
+  ollama_models_dir: null     # null = "<root>/ollama_models" (passed to ollama as OLLAMA_MODELS)
+  ollama_models_cache_dir: null
+  # ^ a *second*, longer-lived copy to restore from / back up to. Used on
+  #   Colab, where ollama_models_dir lives on the runtime's ephemeral disk
+  #   and this points at Drive instead. Leave null wherever ollama_models_dir
+  #   is already persistent storage (e.g. an Orin board's local SSD).
+
+ollama:
+  url: "http://127.0.0.1:11434"
+  log_path: "/tmp/ollama_serve.log"
+  models:
+    - name: "qwen3.5:4b"
+      max_tokens: 512
+
+cosmos_edge:
+  enabled: true
+  model_id: "nvidia/Cosmos3-Edge"
+  max_tokens: 2048   # 1024 clipped ~1/5 of real calls mid-reasoning; don't go far below this
+  dtype: "bfloat16"
+
+benchmark:
+  fps: 2
+  window_size: 3
+  stride: 1
+  force_extract: false
