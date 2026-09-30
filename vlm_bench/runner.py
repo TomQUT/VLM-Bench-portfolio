@@ -1,13 +1,14 @@
-"""The benchmark loop itself: given a list of backends that each implement
-warm_up(frame_paths) and call(prompt_text, frame_paths) -> dict, run every
-one of them over every frame window and both hazard-reasoning prompts,
-writing results incrementally so a crash or disconnect partway through
-doesn't lose progress.
-
-A "backend" is deliberately duck-typed rather than an abstract base class —
-see OllamaBackend (ollama_backend.py) and CosmosEdgeBackend
-(cosmos_backend.py) for the two implementations. Each backend owns its own
-generation budget (max_tokens), so this loop never needs to know about it.
+"""
+<summary>
+The benchmark loop: given backends that implement warm_up(frame_paths) and
+call(prompt_text, frame_paths) -&gt; dict, runs each over every frame window
+and both hazard-reasoning prompts, writing results incrementally.
+</summary>
+<remarks>
+A backend is duck-typed rather than an abstract base class — see
+OllamaBackend (ollama_backend.py) and CosmosEdgeBackend (cosmos_backend.py).
+Each backend owns its own generation budget (max_tokens).
+</remarks>
 """
 import json
 import os
@@ -21,9 +22,20 @@ from vlm_bench.report import summarize
 
 def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
                    out_path, force_extract=False):
-    """Run every backend in `backends` over every window of every video, for
-    both prompts, writing one combined results file. Passing a single-item
-    list is fine — that's how the Cosmos Edge benchmark uses this."""
+    """
+    <summary>Runs every backend over every window of every video, for both
+    prompts, writing one combined results file. A single-item list is
+    fine — the Cosmos Edge benchmark uses this.</summary>
+    <param name="backends">List of backend objects to run.</param>
+    <param name="video_paths">List of video file paths.</param>
+    <param name="fps">Frame extraction rate.</param>
+    <param name="window_size">Frames per window.</param>
+    <param name="stride">Frames between window starts.</param>
+    <param name="frames_dir">Root directory for cached frame output.</param>
+    <param name="out_path">Results JSON file path, written incrementally.</param>
+    <param name="force_extract">Re-extract frames even if cached.</param>
+    <returns>List of result records.</returns>
+    """
     all_windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract)
     if not all_windows:
         raise RuntimeError("No frames extracted from any video.")

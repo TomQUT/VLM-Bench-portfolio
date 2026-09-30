@@ -1,12 +1,14 @@
-"""Configuration for the benchmark pipeline: everything that differs between
+"""
+<summary>
+Configuration for the benchmark pipeline: everything that differs between
 Colab, an Orin board, and a plain Linux machine lives here, not scattered
-through the backend code.
-
-Load a config file (YAML or JSON) with load_config(path=...), pass extra
-overrides directly as a dict with load_config(overrides=...), or just call
-load_config() with nothing to get the built-in defaults (a local ./vlm-bench-data
-folder, platform auto-detected). See config/default.yaml, config/colab.yaml
-and config/orin.yaml for ready-made examples.
+through backend code.
+</summary>
+<remarks>
+Load a file with load_config(path=...), pass overrides directly with
+load_config(overrides=...), or call load_config() for the built-in
+defaults. See config/default.yaml, config/colab.yaml, config/orin.yaml.
+</remarks>
 """
 import json
 import os
@@ -55,8 +57,13 @@ DEFAULT_CONFIG = {
 
 
 def _deep_merge(base, override):
-    """Merge `override` into `base`, recursing into nested dicts so a config
-    file only has to mention the keys it actually wants to change."""
+    """
+    <summary>Merges override into base, recursing into nested dicts so a
+    config file only has to mention the keys it wants to change.</summary>
+    <param name="base">Base dict.</param>
+    <param name="override">Dict of values to merge in.</param>
+    <returns>New merged dict.</returns>
+    """
     merged = dict(base)
     for key, value in override.items():
         if isinstance(value, dict) and isinstance(merged.get(key), dict):
@@ -130,9 +137,13 @@ class Config:
 
 
 def load_config(path=None, overrides=None):
-    """Build a Config from DEFAULT_CONFIG, deep-merged with the file at
-    `path` (if given) and then with `overrides` (if given, applied last so
-    callers can tweak a couple of values without writing a whole file)."""
+    """
+    <summary>Builds a Config from DEFAULT_CONFIG, deep-merged with the file
+    at path (if given) and then with overrides (if given, applied last).</summary>
+    <param name="path">Optional path to a YAML or JSON config file.</param>
+    <param name="overrides">Optional dict of values to merge in last.</param>
+    <returns>A Config instance.</returns>
+    """
     config_dict = dict(DEFAULT_CONFIG)
     if path is not None:
         config_dict = _deep_merge(config_dict, _load_config_file(path))

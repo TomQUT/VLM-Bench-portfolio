@@ -1,8 +1,7 @@
 """Command-line entry point for the VLM hazard-reasoning benchmark pipeline.
-Deployable as-is on an Orin/Jetson board, a plain Linux dev machine, or a
-server — anywhere Python + ffmpeg + (ollama and/or a CUDA GPU) are available.
-For Google Colab notebooks, see colab/vlm_bench_colab.py instead, which
-wraps this same package with a notebook-friendly API.
+Runs on an Orin/Jetson board, a plain Linux machine, or a server — anywhere
+Python + ffmpeg + (ollama and/or a CUDA GPU) are available. For Colab, use
+colab/vlm_bench_colab.py instead.
 
 Examples:
     python -m vlm_bench.cli setup-ollama --config config/orin.yaml
@@ -11,14 +10,12 @@ Examples:
     python -m vlm_bench.cli setup-cosmos-edge --config config/orin.yaml
     python -m vlm_bench.cli run-cosmos-edge --config config/orin.yaml --videos /data/clips
 
-Note on Cosmos Edge and the CLI: each `python -m vlm_bench.cli ...` call is
-its own process, so a model loaded by one command is gone by the time the
-next command starts — 'setup-cosmos-edge' only verifies login/dependencies
-and smoke-tests a load+unload; 'run-cosmos-edge' loads it, runs the
-benchmark, and unloads it again, all in one process. For a long-lived
-session that keeps the reasoner loaded across multiple calls (like the
-Colab notebook does across cells), import vlm_bench.cosmos_backend directly
-from a Python/Jupyter session instead of going through this CLI.
+Cosmos Edge note: each CLI call is its own process, so a loaded model is
+gone by the next command. 'setup-cosmos-edge' only verifies login and
+dependencies; 'run-cosmos-edge' loads, runs, and unloads in one process.
+For a long-lived session (loaded once, reused across calls, like the Colab
+notebook does across cells), import vlm_bench.cosmos_backend directly from
+a Python/Jupyter session instead.
 """
 import argparse
 import os

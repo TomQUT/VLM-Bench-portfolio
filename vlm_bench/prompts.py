@@ -1,6 +1,8 @@
-"""The two hazard-reasoning prompts sent for every frame window: a free-text
-one and a strict-JSON one. Both take the window size so the model knows how
-many frames it's looking at.
+"""
+<summary>
+The two hazard-reasoning prompts sent for every frame window: a free-text
+one and a strict-JSON one. Both take the window size.
+</summary>
 """
 
 

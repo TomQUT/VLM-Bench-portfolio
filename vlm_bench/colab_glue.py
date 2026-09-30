@@ -1,14 +1,19 @@
-"""Colab-only helpers: mounting Drive and the upload-from-your-computer file
-picker. Nothing else in vlm_bench imports google.colab at module load time —
-only these two functions do, and only when actually called — so importing
-vlm_bench anywhere else (Orin, a plain Linux box) never touches Colab.
+"""
+<summary>
+Colab-only helpers: mounting Drive and the upload file picker. Only these
+two functions import google.colab, and only when called, so importing
+vlm_bench elsewhere (Orin, a plain Linux box) never touches Colab.
+</summary>
 """
 import os
 
 
 def mount_drive(paths):
-    """Mount Google Drive and make sure every directory this config points
-    at under it actually exists."""
+    """
+    <summary>Mounts Google Drive and creates every directory the config
+    points at under it.</summary>
+    <param name="paths">A Config.paths object.</param>
+    """
     from google.colab import drive
     drive.mount("/content/drive")
     for directory in (paths.root, paths.videos_dir, paths.frames_dir,
@@ -19,9 +24,12 @@ def mount_drive(paths):
 
 
 def upload_videos(dest_dir):
-    """Open Colab's file-picker, save whatever you select into dest_dir,
-    and return the saved paths — feed them straight into the benchmark
-    runner."""
+    """
+    <summary>Opens Colab's file picker and saves the selected files into
+    dest_dir.</summary>
+    <param name="dest_dir">Directory to save uploaded files into.</param>
+    <returns>List of saved file paths.</returns>
+    """
     from google.colab import files
     os.makedirs(dest_dir, exist_ok=True)
     uploaded = files.upload()

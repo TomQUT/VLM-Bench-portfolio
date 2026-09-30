@@ -1,10 +1,13 @@
-"""The ollama backend: install/serve the ollama runtime, keep a set of
-models pulled and cached, and call them over ollama's local HTTP API.
-
-Works unchanged on Colab (amd64) and Orin (arm64) — ollama publishes
-Jetson-compatible arm64 builds, and the official install script already
-picks the right one. Architecture only matters for the manual fallback
-binary download, see cpu_architecture() in environment.py.
+"""
+<summary>
+The ollama backend: install/serve the ollama runtime, keep models pulled
+and cached, and call them over ollama's local HTTP API.
+</summary>
+<remarks>
+Works unchanged on Colab (amd64) and Orin (arm64) — the official install
+script picks the right arch. Only the manual fallback binary download
+(cpu_architecture() in environment.py) needs to know which.
+</remarks>
 """
 import base64
 import json
@@ -18,8 +21,10 @@ from vlm_bench.environment import cpu_architecture, print_gpu_info, run_shell
 
 
 def install():
-    """Install the ollama CLI/server if it isn't already on PATH. Doesn't
-    start it or touch models — see start_server() / ensure_models()."""
+    """
+    <summary>Installs the ollama CLI/server if not already on PATH. Does
+    not start it or touch models — see start_server() / ensure_models().</summary>
+    """
     if shutil.which("ollama"):
         version = subprocess.run(["ollama", "--version"], capture_output=True, text=True).stdout.strip()
         print("ollama already installed:", version)
@@ -61,8 +66,13 @@ def _server_is_up(server_url):
 
 
 def start_server(server_url, models_dir, log_path):
-    """Start `ollama serve` in the background if it isn't already running,
-    pointed at `models_dir` for its on-disk model store."""
+    """
+    <summary>Starts ollama serve in the background if not already
+    running, pointed at models_dir for its on-disk model store.</summary>
+    <param name="server_url">URL to poll for server readiness.</param>
+    <param name="models_dir">On-disk model store, set as OLLAMA_MODELS.</param>
+    <param name="log_path">File to redirect server stdout/stderr to.</param>
+    """
     if _server_is_up(server_url):
         print("ollama server already running.")
         return
@@ -105,14 +115,15 @@ def _rsync(source_dir, destination_dir):
 
 
 def ensure_models(model_specs, models_dir, models_cache_dir=None):
-    """Make sure every model in `model_specs` is pulled into `models_dir`.
-
-    If `models_cache_dir` is set (e.g. a Google Drive path on Colab, where
-    `models_dir` itself lives on the ephemeral runtime disk), restore from
-    it first and back up to it afterwards so the download cost is only ever
-    paid once. Leave it None on a machine where `models_dir` is already
-    persistent storage (e.g. an Orin board's local disk) — there's nothing
-    to sync, so this just pulls anything missing and stops."""
+    """
+    <summary>Ensures every model in model_specs is pulled into
+    models_dir.</summary>
+    <param name="model_specs">List of OllamaModelSpec to ensure.</param>
+    <param name="models_dir">On-disk model store.</param>
+    <param name="models_cache_dir">Optional longer-lived copy to restore
+    from and back up to (e.g. Drive on Colab, where models_dir is
+    ephemeral). Leave None when models_dir is already persistent.</param>
+    """
     # Only worth restoring from the cache dir if one was configured, it
     # exists, and it actually has something in it — each check short-
     # circuits the next, same as the single chained condition would, but
@@ -146,9 +157,12 @@ def ensure_models(model_specs, models_dir, models_cache_dir=None):
 
 
 def unload_all(model_specs, server_url):
-    """Evict every model in `model_specs` from VRAM right now, instead of
-    waiting out its keep_alive timer — call this before loading Cosmos Edge
-    (or anything else) on a card that's shared between the two."""
+    """
+    <summary>Evicts every model in model_specs from VRAM immediately,
+    instead of waiting out its keep_alive timer.</summary>
+    <param name="model_specs">List of OllamaModelSpec to unload.</param>
+    <param name="server_url">ollama server URL.</param>
+    """
     for spec in model_specs:
         payload = {"model": spec.name, "keep_alive": 0}
         request = urllib.request.Request(
@@ -168,9 +182,11 @@ def _encode_image_base64(path):
 
 
 class OllamaBackend:
-    """One ollama model, callable through the interface the benchmark
-    runner uses for every backend: warm_up(frame_paths) and
-    call(prompt_text, frame_paths)."""
+    """
+    <summary>One ollama model, callable through the interface the runner
+    uses for every backend: warm_up(frame_paths) and
+    call(prompt_text, frame_paths).</summary>
+    """
 
     def __init__(self, model_name, max_tokens, server_url):
         self.name = model_name

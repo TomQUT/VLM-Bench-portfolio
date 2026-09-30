@@ -1,6 +1,9 @@
-"""Turning videos into the frame windows the benchmark actually sends to a
-model: resolve a video source into file paths, extract frames with ffmpeg
-(cached on disk), and slice consecutive frames into sliding windows.
+"""
+<summary>
+Turns videos into the frame windows sent to a model: resolves a video
+source into file paths, extracts frames with ffmpeg (cached on disk), and
+slices consecutive frames into sliding windows.
+</summary>
 """
 import glob
 import os
@@ -11,11 +14,13 @@ VIDEO_EXTENSIONS = (".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v")
 
 
 def resolve_videos(source, default_dir):
-    """Turn `source` into a sorted list of video file paths.
-
-    `source` may be: None (falls back to `default_dir`), a single file path,
-    a directory of videos, or a list/tuple mixing either of the above — so
-    callers can pass whatever's convenient at the time."""
+    """
+    <summary>Resolves a video source into a sorted list of file paths.</summary>
+    <param name="source">None (falls back to default_dir), a single file
+    path, a directory of videos, or a list/tuple mixing either.</param>
+    <param name="default_dir">Directory to use when source is None.</param>
+    <returns>Sorted list of video file paths.</returns>
+    """
     if source is None:
         source = default_dir
         os.makedirs(source, exist_ok=True)
@@ -49,9 +54,16 @@ def frames_dir_for_video(video_path, frames_root):
 
 
 def extract_frames(video_path, frames_root, fps, force=False):
-    """Extract frames from one video with ffmpeg, cached under
-    `<frames_root>/<video-name>/` so re-running the same video is instant.
-    Pass force=True to re-extract (e.g. after changing fps)."""
+    """
+    <summary>Extracts frames from one video with ffmpeg, cached under
+    &lt;frames_root&gt;/&lt;video-name&gt;/ so re-running the same video is
+    instant.</summary>
+    <param name="video_path">Path to the source video.</param>
+    <param name="frames_root">Root directory for cached frame output.</param>
+    <param name="fps">Extraction frame rate.</param>
+    <param name="force">Re-extract even if frames are already cached.</param>
+    <returns>Sorted list of extracted frame file paths.</returns>
+    """
     out_dir = frames_dir_for_video(video_path, frames_root)
     os.makedirs(out_dir, exist_ok=True)
 
@@ -73,24 +85,22 @@ def extract_frames(video_path, frames_root, fps, force=False):
 
 
 def sliding_windows(frame_files, window_size, stride):
-    """Slice a list of frame files into overlapping windows of `window_size`
-    consecutive frames, `stride` frames apart. Each window is what actually
-    gets sent to a model in one call — this is the "spliced every N frames"
-    logic.
-
-    Worked example: 20 frames (e.g. a 10s clip extracted at fps=2),
-    window_size=3, stride=1:
+    """
+    <summary>Slices frame files into overlapping windows of window_size
+    consecutive frames, stride frames apart. Each window is what gets sent
+    to a model in one call. If there aren't enough frames for one full
+    window, returns everything as a single shorter window.</summary>
+    <param name="frame_files">Ordered list of frame file paths.</param>
+    <param name="window_size">Frames per window.</param>
+    <param name="stride">Frames between window starts.</param>
+    <returns>List of windows, each a list of frame file paths.</returns>
+    <remarks>
+    Example: 20 frames, window_size=3, stride=1 -&gt; 18 windows.
         window 0  = frames[0:3]   = [frame 0, frame 1, frame 2]
-        window 1  = frames[1:4]   = [frame 1, frame 2, frame 3]
-        window 2  = frames[2:5]   = [frame 2, frame 3, frame 4]
-        ...
         window 17 = frames[17:20] = [frame 17, frame 18, frame 19]
-    That's 18 windows, not 20 — the last window has to start no later than
-    frame 17 so it still has 3 frames (17, 18, 19) to include. In general:
-        number_of_windows = number_of_frames - window_size + 1
-
-    If there aren't even enough frames for one full window, just return
-    everything as a single (shorter) window instead of returning nothing."""
+    number_of_windows = number_of_frames - window_size + 1
+    </remarks>
+    """
     if len(frame_files) <= window_size:
         return [frame_files]
 
@@ -106,9 +116,17 @@ def sliding_windows(frame_files, window_size, stride):
 
 
 def build_all_windows(video_paths, frames_root, fps, window_size, stride, force_extract):
-    """Extract frames for every video and slice them into windows, tagging
-    each window with the video it came from so a window never mixes frames
-    from two different clips."""
+    """
+    <summary>Extracts frames for every video and slices them into windows,
+    tagged with their source video so a window never mixes clips.</summary>
+    <param name="video_paths">List of video file paths.</param>
+    <param name="frames_root">Root directory for cached frame output.</param>
+    <param name="fps">Extraction frame rate.</param>
+    <param name="window_size">Frames per window.</param>
+    <param name="stride">Frames between window starts.</param>
+    <param name="force_extract">Re-extract even if frames are cached.</param>
+    <returns>List of (video_path, frame_paths) tuples, one per window.</returns>
+    """
     all_windows = []  # list of (video_path, [frame_paths])
     for video_path in video_paths:
         frames = extract_frames(video_path, frames_root, fps, force=force_extract)
