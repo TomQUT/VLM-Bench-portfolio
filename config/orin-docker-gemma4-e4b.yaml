@@ -1,0 +1,17 @@
+# Same as config/orin-docker.yaml, but benchmarks gemma4:e4b instead of qwen3.5:4b.
+# Use with: docker compose run --rm vlm-bench run --config config/orin-docker-gemma4-e4b.yaml ...
+
+platform: orin
+
+paths:
+  root: "/data"
+
+ollama:
+  url: "http://ollama:11434"
+  log_path: "/data/ollama_serve.log"
+  models:
+    - name: "gemma4:e4b"
+      max_tokens: 512
+
+cosmos_edge:
+  enabled: false
