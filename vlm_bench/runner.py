@@ -4,6 +4,7 @@ import os
 import time
 import traceback
 
+from vlm_bench.answers import parse_json_answer
 from vlm_bench.frames import build_all_windows
 from vlm_bench.prompts import PROMPT_BUILDERS
 from vlm_bench.report import summarize
@@ -49,6 +50,7 @@ def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
                     call_result = backend.call(prompt_text, window_frames)
                     record.update(call_result)
                     record["ok"] = True
+                    record["answer"] = parse_json_answer(record["response"])
                     extra_note = record.pop("extra_note", "")
                     print(f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
                           f"{video_name:24s} {frame_names}  {record['wall_s']:7.1f}s  "
