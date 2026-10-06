@@ -135,7 +135,7 @@ def run_window_benchmark(videos=None, fps=None, window_size=None, stride=None,
     """Runs every configured ollama model over sliding windows; one results file."""
     video_paths = resolve_videos(videos, _config.paths.videos_dir)
     backends = [
-        ollama_backend.OllamaBackend(spec.name, spec.max_tokens, _config.ollama.url)
+        ollama_backend.OllamaBackend(spec.name, spec.max_tokens, _config.ollama.url, spec.num_ctx)
         for spec in _config.ollama.models
     ]
     out_path = f"{_config.paths.results_dir}/{out_name}"

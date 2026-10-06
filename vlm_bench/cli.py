@@ -107,7 +107,7 @@ def main(argv=None):
             video_names.append(os.path.basename(video_path))
         print(f"{len(video_paths)} video(s): {video_names}")
         backends = [
-            ollama_backend.OllamaBackend(spec.name, spec.max_tokens, config.ollama.url)
+            ollama_backend.OllamaBackend(spec.name, spec.max_tokens, config.ollama.url, spec.num_ctx)
             for spec in config.ollama.models
         ]
         out_path = os.path.join(config.paths.results_dir, args.out or "window_results.json")

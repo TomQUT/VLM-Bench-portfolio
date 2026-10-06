@@ -25,7 +25,7 @@ DEFAULT_CONFIG = {
         "url": "http://127.0.0.1:11434",
         "log_path": "/tmp/ollama_serve.log",
         "models": [
-            {"name": "qwen3.5:4b", "max_tokens": 512},
+            {"name": "qwen3.5:4b", "max_tokens": 512, "num_ctx": 8192},
         ],
     },
     "cosmos_edge": {
@@ -75,6 +75,7 @@ def _load_config_file(path):
 class OllamaModelSpec:
     name: str
     max_tokens: int
+    num_ctx: int
 
 
 @dataclass
@@ -145,7 +146,8 @@ def load_config(path=None, overrides=None):
     raw_ollama = config_dict["ollama"]
     ollama_models = []
     for raw_model in raw_ollama["models"]:
-        ollama_models.append(OllamaModelSpec(name=raw_model["name"], max_tokens=raw_model["max_tokens"]))
+        ollama_models.append(OllamaModelSpec(name=raw_model["name"], max_tokens=raw_model["max_tokens"],
+                                       num_ctx=raw_model.get("num_ctx", 8192)))
 
     ollama = OllamaConfig(
         url=raw_ollama["url"],

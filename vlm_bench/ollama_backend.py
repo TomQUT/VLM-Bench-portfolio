@@ -146,10 +146,11 @@ def _encode_image_base64(path):
 class OllamaBackend:
     """One ollama model; implements warm_up(frame_paths) and call(prompt_text, frame_paths)."""
 
-    def __init__(self, model_name, max_tokens, server_url):
+    def __init__(self, model_name, max_tokens, server_url, num_ctx=8192):
         self.name = model_name
         self.max_tokens = max_tokens
         self.server_url = server_url
+        self.num_ctx = num_ctx
 
     def warm_up(self, frame_paths):
         # Pays the model's load-into-VRAM cost before the first timed call.
@@ -182,6 +183,7 @@ class OllamaBackend:
             "gen_tokens": gen_tokens,
             "gen_s": round(gen_seconds, 2),
             "tok_per_s": tok_per_s,
+            "num_ctx": self.num_ctx,
             "extra_note": f"({raw.get('done_reason')})",
         }
 
@@ -199,7 +201,7 @@ class OllamaBackend:
             "stream": False,
             "think": False,
             "keep_alive": "10m",
-            "options": {"temperature": 0, "seed": 42, "num_predict": max_tokens},
+            "options": {"temperature": 0, "seed": 42, "num_predict": max_tokens, "num_ctx": self.num_ctx},
         }
         request = urllib.request.Request(
             f"{self.server_url}/api/generate", data=json.dumps(payload).encode(),
