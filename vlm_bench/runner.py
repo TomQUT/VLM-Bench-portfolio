@@ -1,4 +1,4 @@
-"""The benchmark loop: runs any duck-typed backend over every window and prompt."""
+"""Benchmark loop: runs any backend over every window and prompt."""
 import json
 import os
 import time
@@ -11,63 +11,59 @@ from vlm_bench.report import summarize
 
 
 def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
-                   out_path, force_extract=False):
-    """Runs every backend over every window/prompt, writing one results file."""
-    all_windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract)
-    if not all_windows:
+                  out_path, force_extract=False):
+    windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract)
+    if not windows:
         raise RuntimeError("No frames extracted from any video.")
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-
+    total_calls = len(backends) * len(windows) * len(PROMPT_BUILDERS)
     results = []
-    total_calls = len(backends) * len(all_windows) * len(PROMPT_BUILDERS)
-    call_number = 0
-    start_time = time.time()
+    started = time.time()
 
     for backend in backends:
-        print(f"\n{'='*70}\n### {backend.name}\n{'='*70}", flush=True)
-        try:
-            first_video, first_window = all_windows[0]
-            backend.warm_up(first_window)
-        except Exception as error:
-            print(f"  warm-up failed: {error}", flush=True)
-
+        print(f"\n{'=' * 70}\n### {backend.name}\n{'=' * 70}", flush=True)
+        warm_up(backend, windows[0][1])
         for prompt_name, build_prompt in PROMPT_BUILDERS:
-            for video_path, window_frames in all_windows:
-                call_number += 1
-                frame_names = []
-                for frame_path in window_frames:
-                    frame_names.append(os.path.basename(frame_path))
-                video_name = os.path.basename(video_path)
-                record = {
-                    "model": backend.name,
-                    "prompt": prompt_name,
-                    "video": video_name,
-                    "window": frame_names,
-                }
-                try:
-                    prompt_text = build_prompt(len(window_frames))
-                    call_result = backend.call(prompt_text, window_frames)
-                    record.update(call_result)
-                    record["ok"] = True
-                    record["answer"] = parse_json_answer(record["response"])
-                    extra_note = record.pop("extra_note", "")
-                    print(f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
-                          f"{video_name:24s} {frame_names}  {record['wall_s']:7.1f}s  "
-                          f"{record.get('gen_tokens', 0):4d}tok @ {record.get('tok_per_s')}t/s  "
-                          f"{extra_note}", flush=True)
-                except Exception as error:
-                    record["ok"] = False
-                    record["error"] = f"{type(error).__name__}: {error}"
-                    record["trace"] = traceback.format_exc()[-1500:]
-                    print(f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
-                          f"{video_name:24s} {frame_names}  ERROR {error}", flush=True)
-
+            for video_path, frames in windows:
+                record = run_call(backend, prompt_name, build_prompt, video_path, frames,
+                                  call_number=len(results) + 1, total_calls=total_calls)
                 results.append(record)
-                with open(out_path, "w") as results_file:
-                    json.dump(results, results_file, indent=2)
+                write_results(out_path, results)
 
-    elapsed_minutes = (time.time() - start_time) / 60
-    print(f"\nDONE in {elapsed_minutes:.1f} min -> {out_path}", flush=True)
+    print(f"\nDONE in {(time.time() - started) / 60:.1f} min -> {out_path}", flush=True)
     summarize(results)
     return results
+
+
+def warm_up(backend, frames):
+    try:
+        backend.warm_up(frames)
+    except Exception as error:
+        print(f"  warm-up failed: {error}", flush=True)
+
+
+def run_call(backend, prompt_name, build_prompt, video_path, frames, call_number, total_calls):
+    video_name = os.path.basename(video_path)
+    frame_names = [os.path.basename(frame) for frame in frames]
+    record = {"model": backend.name, "prompt": prompt_name, "video": video_name, "window": frame_names}
+    label = (f"[{call_number:2d}/{total_calls}] {backend.name:24s} {prompt_name:4s} "
+             f"{video_name:24s} {frame_names}")
+
+    try:
+        result = backend.call(build_prompt(len(frames)), frames)
+        extra_note = result.pop("extra_note", "")
+        record.update(result, ok=True, answer=parse_json_answer(result["response"]))
+        print(f"{label}  {result['wall_s']:7.1f}s  {result.get('gen_tokens', 0):4d}tok "
+              f"@ {result.get('tok_per_s')}t/s  {extra_note}", flush=True)
+    except Exception as error:
+        record.update(ok=False, error=f"{type(error).__name__}: {error}",
+                      trace=traceback.format_exc()[-1500:])
+        print(f"{label}  ERROR {error}", flush=True)
+
+    return record
+
+
+def write_results(out_path, results):
+    with open(out_path, "w") as results_file:
+        json.dump(results, results_file, indent=2)
