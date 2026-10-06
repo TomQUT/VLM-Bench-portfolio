@@ -797,3 +797,33 @@ Each call sends about 2,020 prompt tokens. Prompt evaluation takes about 1.0 s o
 - Cosmos 3 Edge on this PC. It needs a CUDA-enabled torch and a Hugging Face device-code login.
 - The Docker path on this PC. Docker is not wired into this WSL distro yet.
 - The other three models from section 1. Only `qwen3.5:4b` is in the current config.
+
+---
+
+## 6. RTX 3070 re-run, Docker path (same bench as section 5)
+
+Same clip, model, settings, and bench as section 5. The only difference is the runtime: the model runs in the official `ollama/ollama` container with GPU access, and the benchmark runs in the `vlm-bench` container over the compose network.
+
+**Setup additions**
+
+| Item | Value |
+|---|---|
+| Containers | `ollama/ollama:latest` (GPU via `runtime: nvidia`), `vlm-bench` (python:3.12-slim) |
+| Discovery | `library=CUDA`, `100% GPU` in `ollama ps` |
+| Raw results | `rtx3070_docker_window_results.json` |
+
+**Latency and throughput** (36 calls, 36 ok, 0 errors)
+
+| Prompt | mean wall (s) | median | min–max | tok/s (mean) | gen tok (mean) | hit 512 cap |
+|---|---|---|---|---|---|---|
+| open | **4.6** | 4.1 | 3.6–6.9 | 83.7 | 199 | 0/18 |
+| json | **3.0** | 2.9 | 2.7–5.1 | 85.7 | 90 | 0/18 |
+
+**Structured output (json prompt):** 18/18 parsed.
+
+**Compared with the native WSL run (section 5):** mean wall differs by 0.2 s for open and 0.0 s for json. Throughput is within about 3 tok/s. The Docker path adds no measurable latency overhead for this workload.
+
+**Issues found while running this path**
+
+- The first Docker attempt fell back to CPU, with `CUDA driver version is insufficient` in the ollama log. Later the GPU passthrough broke entirely. A Windows restart of Docker Desktop fixed both.
+- The host's own ollama already held port 11434, so the compose service publishes on 11435 instead.

@@ -23,11 +23,10 @@ services:
     volumes:
       - ollama_models:/root/.ollama
     ports:
-      - "11434:11434"   # optional — lets you curl/inspect it from the host directly
+      - "11435:11434"   # host port 11435 — 11434 is often taken by a host ollama
     restart: unless-stopped
-    # JetPack usually already sets nvidia as Docker's default runtime —
-    # check with `docker info | grep -i default-runtime` before uncommenting:
-    # runtime: nvidia
+    # Needed where Docker's default runtime is runc (e.g. Docker Desktop on Windows).
+    runtime: nvidia
 
   vlm-bench:
     build: .
