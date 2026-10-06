@@ -1,0 +1,18 @@
+# granite3.2-vision:2b at window size 1. At window 3 its context (16384 tokens)
+# is exceeded by the three images, so every call returns HTTP 400.
+# Use with: docker compose run --rm vlm-bench run --config config/orin-docker-granite-2b-window1.yaml --window-size 1 ...
+
+platform: orin
+
+paths:
+  root: "/data"
+
+ollama:
+  url: "http://ollama:11434"
+  log_path: "/data/ollama_serve.log"
+  models:
+    - name: "granite3.2-vision:2b"
+      max_tokens: 512
+
+cosmos_edge:
+  enabled: false
