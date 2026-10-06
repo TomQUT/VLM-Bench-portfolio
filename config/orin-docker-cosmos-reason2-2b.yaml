@@ -1,0 +1,18 @@
+# Cosmos-Reason2-2B (Q4_K_M GGUF, community build) served by ollama.
+# Use with: docker compose run --rm vlm-bench run --config config/orin-docker-cosmos-reason2-2b.yaml --videos /data/videos
+
+platform: orin
+
+paths:
+  root: "/data"
+
+ollama:
+  url: "http://ollama:11434"
+  log_path: "/data/ollama_serve.log"
+  models:
+    - name: "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M"
+      max_tokens: 512
+      num_ctx: 8192
+
+cosmos_edge:
+  enabled: false
