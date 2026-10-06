@@ -116,6 +116,8 @@ What this shows:
 What it does not show:
 - Which model is right. Neither model has been scored against labels, so the difference could be either model being wrong. Hazard-onset labels are needed to settle this, and they are the next step.
 
+**Context check.** The earlier gemma run used ollama's default context. It was rerun with `num_ctx` fixed at 8192 (`rtx3070_gemma4_e4b_ctx8192_window_results.json`). All 108 responses are identical to the default run, and latency is unchanged. The default context was not limiting gemma, and more context does not change its answers.
+
 ## 5. Runs and reproducibility
 
 | Run | Clips | Runtime | Results file |
