@@ -1,0 +1,2282 @@
+[
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the drill bit to make contact with the ground, which could lead to a collapse or injury.\n2. The drill bit is closing the distance to the ground, and it appears to be about to make contact. The risk is high, as the drill bit is very close to the ground, and there is no visible safety barrier or operator to prevent the drill bit from hitting the ground.\n3. The urgency is high. The drill bit is very close to the ground, and there is no visible safety barrier or operator to prevent the drill bit from hitting the ground. The risk of a collapse or injury is high, and immediate action is required to prevent a dangerous situation.",
+    "thinking": "",
+    "wall_s": 1.47,
+    "total_s": 1.46,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 0.11,
+    "gen_tokens": 166,
+    "gen_s": 1.22,
+    "tok_per_s": 136.0,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the excavator is moving closer to the edge of the pit.\n\n2. The hazard is worsening as the excavator moves closer to the edge of the pit. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The urgency of the situation is high, as the excavator is moving at a speed that could lead to a sudden and dangerous event.\n\n3. The urgency of the situation is high. The excavator is moving at a speed that could lead to a sudden and dangerous event. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The risk is worsening as the excavator moves closer to the edge of the pit.",
+    "thinking": "",
+    "wall_s": 6.73,
+    "total_s": 4.14,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.47,
+    "gen_tokens": 237,
+    "gen_s": 1.89,
+    "tok_per_s": 125.27,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the drill rig to collide with the excavator.\n2. The drill rig is closing the distance to the excavator, which is at risk of collision. The hazard is worsening as the drill rig's drill bit is in contact with the excavator's bucket, and the excavator's bucket is moving towards the drill rig.\n3. The urgency of the situation is high. The drill rig is moving towards the excavator at a rapid pace, and the risk of collision is imminent. The drill rig's drill bit is in contact with the excavator's bucket, and the excavator's bucket is moving towards the drill rig. The situation is critical, and immediate action is required to prevent a collision.",
+    "thinking": "",
+    "wall_s": 3.71,
+    "total_s": 3.71,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.48,
+    "gen_tokens": 188,
+    "gen_s": 1.47,
+    "tok_per_s": 127.69,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the excavator is moving closer to the edge of the pit.\n\n2. The hazard is worsening as the excavator moves closer to the edge of the pit. The distance between the excavator and the rock face is decreasing, and the excavator's position is becoming more vertical, which increases the risk of a rockfall or landslide.\n\n3. The urgency of the situation is high. The excavator is moving at a high speed, and the distance between the excavator and the rock face is decreasing rapidly. This means that there is a risk of a rockfall or landslide in the near future, and immediate action is needed to prevent a dangerous situation.",
+    "thinking": "",
+    "wall_s": 3.86,
+    "total_s": 3.86,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.44,
+    "gen_tokens": 213,
+    "gen_s": 1.6,
+    "tok_per_s": 132.85,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the excavator is moving closer to the edge of the pit.\n\n2. The hazard is worsening as the excavator moves closer to the edge of the pit. The distance between the excavator and the rock face is decreasing, and the excavator's position is becoming more vertical, which increases the risk of a rockfall or landslide.\n\n3. The urgency of the situation is high. The excavator is moving at a high speed, and the distance between the excavator and the rock face is decreasing rapidly. This increases the risk of a rockfall or landslide, which could result in serious injury or death to the workers on the site.",
+    "thinking": "",
+    "wall_s": 4.99,
+    "total_s": 4.99,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.6,
+    "gen_tokens": 211,
+    "gen_s": 1.54,
+    "tok_per_s": 136.99,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The risk is to the workers on the site.\n2. The hazard is worsening. In frame 1, the rockfall appears to be at a distance, but by frame 2, the rockfall is closer, and the excavator is positioned to potentially hit the rockfall. The distance between the rockfall and the excavator is decreasing, indicating a worsening situation.\n3. The hazard is urgent. The rockfall is moving closer, and the excavator is positioned to potentially hit it. The risk of injury or death to the workers is high, and immediate action is required to mitigate the risk.",
+    "thinking": "",
+    "wall_s": 3.32,
+    "total_s": 3.32,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 170,
+    "gen_s": 1.25,
+    "tok_per_s": 136.17,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the rock is being disturbed and could potentially fall.\n\n2. The hazard is increasing in urgency. In frame 1, the excavator is at a safe distance from the rock face, but as the frames progress, the distance between the excavator and the rock face decreases, indicating that the rock is being disturbed and could potentially fall. The risk is worsening as the distance between the excavator and the rock face becomes smaller, and the excavator's position is becoming more critical to avoid a rockfall.\n\n3. The urgency is high. The risk of a rockfall or landslide is increasing rapidly as the distance between the excavator and the rock face decreases. The excavator's position is becoming more critical to avoid a rockfall, and the risk is worsening as the distance between the excavator and the rock face becomes smaller. The safety monitoring system should immediately alert the operator to take appropriate action to avoid a rockfall or landslide.",
+    "thinking": "",
+    "wall_s": 5.51,
+    "total_s": 5.5,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.58,
+    "gen_tokens": 277,
+    "gen_s": 1.99,
+    "tok_per_s": 139.24,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the drilling rig and the worker.\n2. The hazard is that the worker is at risk of being hit by the drilling rig's drill bit or the rig itself. The hazard is worsening as the drill bit is in close proximity to the worker, and the rig is moving forward, which could lead to a collision.\n3. The urgency of the situation is high. The drill bit is in close contact with the worker, and the rig is moving forward, which could result in a serious injury or even death. The worker's position and the proximity of the drill bit to the worker indicate that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 4.01,
+    "total_s": 4.01,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 165,
+    "gen_s": 1.21,
+    "tok_per_s": 136.93,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the drilling rig and the worker.\n2. The hazard is that the worker is at risk of being hit by the drilling rig's drill bit or the rig itself. The hazard is worsening as the drill bit is lowered closer to the ground, and the worker is moving towards the rig.\n3. The hazard is urgent. The drill bit is very close to the ground, and the worker is moving towards it, indicating a potential collision. The worker's position and the drill bit's trajectory suggest that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 5.65,
+    "total_s": 4.49,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.53,
+    "gen_tokens": 145,
+    "gen_s": 1.15,
+    "tok_per_s": 126.6,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is at risk of being hit by the moving excavator. The hazard is worsening as the excavator's bucket is lowered and the worker is moving towards it.\n3. The urgency of the situation is high. The worker is very close to the excavator, and there is no visible time for the worker to move away from the danger. The worker's body language suggests that they are in a precarious position and may not be able to move quickly enough to avoid the collision.",
+    "thinking": "",
+    "wall_s": 5.97,
+    "total_s": 4.45,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.57,
+    "gen_tokens": 148,
+    "gen_s": 1.15,
+    "tok_per_s": 128.63,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The risk is to the workers on the site.\n2. The hazard is worsening. In frame 1, the rockfall appears to be in its initial stages, with the rock being dislodged and falling. In frame 2, the rockfall is more advanced, with the rock having already fallen and is now in motion. The distance between the rock and the workers has increased, indicating that the hazard is becoming more immediate.\n3. The hazard is urgent. The rockfall is moving quickly, and the workers are at risk of being hit by the falling rock. The situation requires immediate attention and action to ensure the safety of the workers.",
+    "thinking": "",
+    "wall_s": 4.56,
+    "total_s": 4.55,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.54,
+    "gen_tokens": 170,
+    "gen_s": 1.24,
+    "tok_per_s": 136.95,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is moving closer to the excavator, which is in the process of lifting a load. The worker is at risk of being hit by the moving excavator. The hazard is worsening as the worker is moving towards the excavator's path.\n3. The hazard is urgent. The worker is moving towards the excavator's path, and there is no clear indication that the excavator will stop in time to avoid a collision. The worker's proximity to the excavator's path increases the risk of a collision.",
+    "thinking": "",
+    "wall_s": 3.75,
+    "total_s": 3.75,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.41,
+    "gen_tokens": 158,
+    "gen_s": 1.17,
+    "tok_per_s": 135.08,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is at risk of being hit by the moving excavator. The hazard is worsening as the excavator's bucket is lowered and the bucket arm is extended towards the worker.\n3. The hazard is urgent. The worker is in close proximity to the moving excavator, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 3.18,
+    "total_s": 3.18,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 121,
+    "gen_s": 0.88,
+    "tok_per_s": 136.73,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the drilling rig and the worker.\n2. The hazard is that the worker is at risk of being hit by the drilling rig's drill bit as it moves forward. The drill bit is in close proximity to the worker, and there is no visible safety barrier between them.\n3. The urgency of the situation is high. The drill bit is moving at a high speed, and the worker is not in a position to move out of the way in time. The drill bit is also moving towards the worker, increasing the risk of a collision.",
+    "thinking": "",
+    "wall_s": 3.79,
+    "total_s": 3.78,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 143,
+    "gen_s": 1.07,
+    "tok_per_s": 133.8,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the drilling rig's drill bit making contact with the ground, which could potentially cause a safety risk to the workers.\n2. The drill bit is closing the distance between the drill rig and the ground, and it appears to be about to make contact. The risk is increasing as the drill bit is moving closer to the ground.\n3. The urgency of the situation is high. The drill bit is moving at a rapid pace, and the workers are at risk of being hit by the drill bit if they are not careful. The situation is worsening as the drill bit is getting closer to the ground.",
+    "thinking": "",
+    "wall_s": 3.54,
+    "total_s": 3.54,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.46,
+    "gen_tokens": 151,
+    "gen_s": 1.1,
+    "tok_per_s": 137.06,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a drill bit to strike a person or object.\n2. The hazard is developing as the drill bit is lowered towards the ground, and the distance between the drill bit and the person or object is getting closer. The drill bit is about to make contact with the person or object.\n3. The urgency of the situation is high. The drill bit is very close to the person or object, and there is no visible safety barrier or warning sign to prevent the drill bit from hitting the person or object. The person or object is also not in a safe position to move away from the drill bit.",
+    "thinking": "",
+    "wall_s": 4.0,
+    "total_s": 3.98,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 152,
+    "gen_s": 1.1,
+    "tok_per_s": 138.38,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a drill bit to strike a person or object.\n2. The hazard is developing as the drill bit is being lowered towards the ground. The risk is increasing as the drill bit gets closer to the surface, and the distance between the drill bit and the person or object is decreasing.\n3. The urgency is high. The drill bit is very close to the surface, and the person or object is at risk of being hit by the drill bit. The drill bit is also moving at a high speed, which increases the risk of a collision.",
+    "thinking": "",
+    "wall_s": 5.51,
+    "total_s": 2.95,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 142,
+    "gen_s": 1.04,
+    "tok_per_s": 137.02,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the drilling rig and the truck.\n2. The hazard is worsening as the distance between the drilling rig and the truck appears to be decreasing, indicating a closer approach. The truck's position is also changing, moving towards the drilling rig.\n3. The urgency of the situation is high. The drilling rig is in motion, and the truck is approaching at a speed that could result in a collision if not stopped in time. The workers on the site are also at risk of being injured by the moving machinery.",
+    "thinking": "",
+    "wall_s": 3.0,
+    "total_s": 2.96,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 143,
+    "gen_s": 1.1,
+    "tok_per_s": 130.35,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a worker to be struck by a falling object.\n2. The hazard is developing as the worker's position changes from a stable stance to a more precarious one, with the object falling towards him. The distance between the worker and the object is closing, and the worker's posture is becoming more vulnerable.\n3. The hazard is urgent. The worker's posture is not stable, and the object is very close to him, indicating a high risk of injury.",
+    "thinking": "",
+    "wall_s": 2.82,
+    "total_s": 2.82,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 125,
+    "gen_s": 0.93,
+    "tok_per_s": 133.92,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The worker is at risk of being hit by the moving drill rig.\n2. The specific hazard is a collision between the worker and the drill rig. The hazard is worsening as the drill rig is moving closer to the worker in each frame.\n3. The urgency is high. The worker is not in a safe position to avoid the drill rig, and the drill rig is moving at a speed that suggests it will make contact with the worker in the next frame.",
+    "thinking": "",
+    "wall_s": 2.66,
+    "total_s": 2.66,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 117,
+    "gen_s": 0.83,
+    "tok_per_s": 140.19,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The risk is to the worker in the orange safety vest, who is standing close to the edge of the mine.\n\n2. The hazard is worsening. In frame 1, the worker is standing at a safe distance from the edge of the mine. However, in frame 2, the worker is closer to the edge, and the rock appears to be shifting or moving, indicating a potential risk of collapse.\n\n3. The hazard is urgent. The worker is at risk of being hit by falling rocks or debris, and the risk of a collapse is high. The worker's position and the movement of the rock suggest that the situation is rapidly deteriorating.",
+    "thinking": "",
+    "wall_s": 3.19,
+    "total_s": 3.18,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 180,
+    "gen_s": 1.28,
+    "tok_per_s": 140.09,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the risk of a collision between the excavator and the worker.\n2. The hazard is worsening as the distance between the excavator and the worker is decreasing. The worker is moving closer to the excavator, which increases the risk of a collision.\n3. The urgency of the situation is high. The worker is in close proximity to the moving excavator, and there is no clear indication of the worker's ability to move away in time to avoid a collision.",
+    "thinking": "",
+    "wall_s": 2.74,
+    "total_s": 2.74,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.34,
+    "gen_tokens": 123,
+    "gen_s": 0.89,
+    "tok_per_s": 137.57,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the risk of a worker being hit by a moving vehicle.\n2. The hazard is developing as the worker is moving closer to the vehicle, and the vehicle's movement is increasing. The worker's position is worsening, and it appears that they are about to make contact with the vehicle.\n3. The urgency of the situation is high. The worker's proximity to the vehicle and the vehicle's movement suggest that a collision could occur, potentially resulting in serious injury or death.",
+    "thinking": "",
+    "wall_s": 2.65,
+    "total_s": 2.65,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.34,
+    "gen_tokens": 120,
+    "gen_s": 0.84,
+    "tok_per_s": 143.4,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.69,
+    "total_s": 2.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.35,
+    "gen_tokens": 114,
+    "gen_s": 0.85,
+    "tok_per_s": 134.11,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The risk is to the worker in the orange safety vest, who is at risk of being trapped or injured by falling debris.\n\n2. The hazard is worsening across the frames. In frame 1, the worker is standing at a safe distance from the mine structure. However, in frame 2, the worker is closer to the structure, and the distance between them appears to be decreasing. The worker's posture also suggests a potential shift in balance or movement, which could lead to a fall.\n\n3. The urgency of the situation is high. The decreasing distance between the worker and the mine structure, along with the worker's posture, indicates that a rockfall or collapse is imminent. The worker's position and the risk of injury or trapping are increasing rapidly.",
+    "thinking": "",
+    "wall_s": 3.42,
+    "total_s": 3.41,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 206,
+    "gen_s": 1.5,
+    "tok_per_s": 137.53,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The worker is at risk of being trapped or injured by falling debris.\n2. The hazard is worsening across the frames. In frame 1, the worker is standing at a safe distance from the structure, but in frame 2, the worker is closer to the structure, and the structure appears to be leaning or tilting. The distance between the worker and the structure is decreasing, and the structure's position is becoming more unstable.\n3. The hazard is urgent. The worker is in close proximity to the structure, and the structure's position is becoming more unstable, indicating a potential risk of collapse. The worker's position is also decreasing, which could lead to a fall or injury.",
+    "thinking": "",
+    "wall_s": 3.25,
+    "total_s": 3.25,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 188,
+    "gen_s": 1.37,
+    "tok_per_s": 137.28,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision. The worker's posture suggests that they are not in a position to move away from the hazard.",
+    "thinking": "",
+    "wall_s": 2.86,
+    "total_s": 2.86,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 135,
+    "gen_s": 0.97,
+    "tok_per_s": 138.66,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is at risk of being hit by the moving excavator. The hazard is worsening as the excavator's bucket is lowering, and the worker is moving closer to the excavator's path.\n3. The hazard is urgent. The worker is very close to the excavator's bucket, and there is no visible time for the worker to move out of the way. The worker's position and the excavator's bucket's movement suggest that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 5.75,
+    "total_s": 2.98,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 148,
+    "gen_s": 1.08,
+    "tok_per_s": 137.56,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is at risk of being hit by the moving excavator. The hazard is worsening as the excavator's bucket is lowering, and the worker is moving closer to the excavator's path.\n3. The hazard is urgent. The worker is in close proximity to the excavator's bucket, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.83,
+    "total_s": 2.83,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 127,
+    "gen_s": 0.92,
+    "tok_per_s": 137.31,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a collision between the excavator and the worker.\n2. The hazard is that the worker is at risk of being hit by the moving excavator. The hazard is worsening as the excavator's bucket is lowering, and the worker is moving closer to the excavator's path.\n3. The hazard is urgent. The worker is in close proximity to the excavator's bucket, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.79,
+    "total_s": 2.79,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 127,
+    "gen_s": 0.92,
+    "tok_per_s": 138.06,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or collapse of the mine structure. The risk is to the worker in the orange safety vest, who is standing close to the edge of the mine.\n\n2. The hazard is worsening. In frame 1, the worker is standing at a safe distance from the edge of the mine. However, in frame 2, the worker is closer to the edge, and the rock appears to be shifting or moving, indicating a potential risk of collapse.\n\n3. The hazard is urgent. The worker is at risk of being hit by falling rocks or debris, and the risk of a collapse is high. The worker's position and the movement of the rock suggest that the situation is rapidly deteriorating.",
+    "thinking": "",
+    "wall_s": 3.14,
+    "total_s": 3.14,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 180,
+    "gen_s": 1.29,
+    "tok_per_s": 139.92,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.96,
+    "total_s": 2.95,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 114,
+    "gen_s": 0.82,
+    "tok_per_s": 139.76,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.73,
+    "total_s": 2.73,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 114,
+    "gen_s": 0.82,
+    "tok_per_s": 139.28,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision.",
+    "thinking": "",
+    "wall_s": 2.73,
+    "total_s": 2.73,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 114,
+    "gen_s": 0.82,
+    "tok_per_s": 139.81,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in close proximity to the moving equipment, and there is no visible safety barrier or warning signs to prevent the collision. The worker's position and the direction of the equipment's movement suggest that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 2.86,
+    "total_s": 2.86,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 135,
+    "gen_s": 0.98,
+    "tok_per_s": 138.14,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in a precarious position, and the equipment is moving at a speed that suggests it is about to make contact with the worker. The worker's body language indicates concern and an attempt to avoid the collision.",
+    "thinking": "",
+    "wall_s": 2.76,
+    "total_s": 2.76,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 132,
+    "gen_s": 0.95,
+    "tok_per_s": 139.41,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker is in a precarious position, and the equipment is moving at a speed that suggests it is about to make contact with the worker. The worker's position and the direction of the equipment's movement indicate that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 2.88,
+    "total_s": 2.88,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 138,
+    "gen_s": 0.99,
+    "tok_per_s": 139.17,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker's body language suggests that he is in immediate danger and is trying to avoid the collision. The equipment's movement is rapid, and the worker's position is not stable, indicating that a collision is imminent.",
+    "thinking": "",
+    "wall_s": 5.37,
+    "total_s": 2.85,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 132,
+    "gen_s": 0.97,
+    "tok_per_s": 136.76,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker's body language suggests that he is in a precarious position, and the equipment's movement is increasingly close to him.",
+    "thinking": "",
+    "wall_s": 2.72,
+    "total_s": 2.72,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 115,
+    "gen_s": 0.84,
+    "tok_per_s": 136.14,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the mining equipment to collide with the worker.\n2. The hazard is that the worker is at risk of being hit by the moving mining equipment. The hazard is worsening as the equipment appears to be moving closer to the worker in each frame.\n3. The urgency of the situation is high. The worker's body language and facial expression indicate that he is in immediate danger and is likely to be hit by the equipment if the situation does not change.",
+    "thinking": "",
+    "wall_s": 2.74,
+    "total_s": 2.74,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 119,
+    "gen_s": 0.85,
+    "tok_per_s": 140.27,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the mine and the surrounding terrain appears to be decreasing, suggesting that the rock is being exposed and potentially destabilized.\n\n2. The rockfall or landslide is about to make contact with the mine's structure, as indicated by the increasing proximity of the rock to the mine's walls. The hazard is urgent, as the mine's safety measures are not yet in place to prevent a potential collapse.\n\n3. The urgency of the situation is high, as the rockfall or landslide could cause significant damage to the mine and pose a risk to the safety of the workers and the surrounding environment. The mine's safety monitoring system would need to be activated immediately to initiate emergency response measures.",
+    "thinking": "",
+    "wall_s": 3.21,
+    "total_s": 3.21,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 197,
+    "gen_s": 1.4,
+    "tok_per_s": 140.75,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the mine vehicle and the rock face decreases, indicating that the vehicle is getting closer to the edge of the mine.\n\n2. The rockfall or landslide is worsening across the frames. In frame 1, the vehicle is at a safe distance from the rock face, but by frame 2, the vehicle is very close to the edge, and the distance between the vehicle and the rock face is decreasing rapidly. This suggests that the vehicle is about to make contact with the rock face, which could lead to a dangerous situation.\n\n3. The urgency of the situation is high. The vehicle is getting closer to the edge of the mine, and the risk of a rockfall or landslide is increasing rapidly. The vehicle's proximity to the rock face and the decreasing distance between the vehicle and the rock face indicate that the situation is becoming more critical, and immediate action is needed to prevent a dangerous event.",
+    "thinking": "",
+    "wall_s": 3.55,
+    "total_s": 3.55,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 244,
+    "gen_s": 1.74,
+    "tok_per_s": 140.32,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the mine vehicle and the rock face decreases, indicating that the vehicle is moving closer to the potential hazard.\n\n2. The rockfall or landslide is worsening as the distance between the vehicle and the rock face decreases. The vehicle is moving closer to the rock face, which increases the risk of a rockfall or landslide. The urgency of the situation is high, as the vehicle is moving at a speed that suggests it is approaching the hazard at a rapid pace.\n\n3. The urgency of the situation is high. The vehicle is moving at a speed that suggests it is approaching the hazard at a rapid pace. The distance between the vehicle and the rock face is decreasing, indicating that the vehicle is moving closer to the potential hazard. The risk of a rockfall or landslide is increasing, and the vehicle is moving at a speed that suggests it is approaching the hazard at a rapid pace.",
+    "thinking": "",
+    "wall_s": 3.67,
+    "total_s": 3.67,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 251,
+    "gen_s": 1.79,
+    "tok_per_s": 140.24,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the mine and the surrounding terrain appears to be decreasing, suggesting that the rock is being exposed and potentially destabilized.\n\n2. The rockfall or landslide is worsening across the frames. In frame 1, the rock appears to be stable, but by frame 2, the rock is shown to be in motion, with a significant portion of it being displaced. The distance between the mine and the surrounding terrain is decreasing, indicating that the rock is being exposed and potentially destabilized.\n\n3. The urgency of the situation is high. The rockfall or landslide is a serious safety hazard that could result in significant damage to the mine and potential loss of life. The decreasing distance between the mine and the surrounding terrain suggests that the risk is increasing rapidly, and immediate action is required to mitigate the hazard.",
+    "thinking": "",
+    "wall_s": 3.47,
+    "total_s": 3.47,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 228,
+    "gen_s": 1.63,
+    "tok_per_s": 140.26,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the mine and the surrounding terrain appears to be decreasing, suggesting that the rock is being exposed and potentially destabilized.\n\n2. The rockfall or landslide is worsening across the frames. In frame 1, the rock appears to be stable, but by frame 2, the rock is shown to be in motion, with a significant portion of it being displaced. The distance between the mine and the surrounding terrain is decreasing, indicating that the rock is being exposed and potentially destabilized.\n\n3. The urgency of the situation is high. The rockfall or landslide is a serious safety hazard that could result in significant damage to the mine and potential loss of life. The decreasing distance between the mine and the surrounding terrain suggests that the risk is increasing rapidly, and immediate action is required to mitigate the hazard.",
+    "thinking": "",
+    "wall_s": 3.47,
+    "total_s": 3.47,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 228,
+    "gen_s": 1.63,
+    "tok_per_s": 139.77,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a vehicle to collide with a bulldozer.\n2. The bulldozer is moving towards the vehicle, and the distance between them is closing. The bulldozer's front is already in contact with the vehicle, and it appears to be moving at a high speed.\n3. The hazard is urgent. The bulldozer is very close to the vehicle, and there is no visible time for the vehicle to stop or avoid a collision. The situation is critical, and immediate action is required to prevent a dangerous incident.",
+    "thinking": "",
+    "wall_s": 2.84,
+    "total_s": 2.83,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 135,
+    "gen_s": 0.98,
+    "tok_per_s": 137.14,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves closer to the rocky surface. The distance between the excavator and the rocky terrain is decreasing, and the excavator's arm is lowering towards the ground, indicating an imminent contact.\n3. The urgency of the situation is high. The excavator is moving at a speed that suggests it is about to make contact with the rocky terrain, which could result in a dangerous situation for the operator and potentially for others on the site.",
+    "thinking": "",
+    "wall_s": 4.08,
+    "total_s": 2.92,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 147,
+    "gen_s": 1.1,
+    "tok_per_s": 133.15,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the dust cloud is more pronounced, indicating a potential collision.\n3. The hazard is urgent. The excavator is moving at a speed that suggests it is not slowing down, and the dust cloud is becoming more concentrated, which could reduce visibility and increase the risk of a collision.",
+    "thinking": "",
+    "wall_s": 2.92,
+    "total_s": 2.92,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 155,
+    "gen_s": 1.1,
+    "tok_per_s": 140.34,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the dust cloud indicates that the excavator is moving at a faster speed. The risk of collision is increasing.\n3. The urgency of the situation is high. The excavator is moving at a speed that is not safe for the terrain, and the dust cloud suggests that the excavator is moving at a high speed. The risk of collision is increasing, and the excavator may not have enough time to stop or change its course before colliding with the rocky terrain.",
+    "thinking": "",
+    "wall_s": 3.28,
+    "total_s": 3.28,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 191,
+    "gen_s": 1.44,
+    "tok_per_s": 133.04,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves closer to the rocky surface. The distance between the excavator and the rocky terrain is decreasing, and the excavator's position is becoming more horizontal, increasing the risk of a collision.\n3. The urgency is high. The excavator is moving at a speed that suggests it is not slowing down, and the proximity to the rocky terrain increases the risk of a collision. The risk is further increased by the lack of visible safety measures, such as warning signs or barriers, to prevent the excavator from moving too close to the edge.",
+    "thinking": "",
+    "wall_s": 3.17,
+    "total_s": 3.17,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 170,
+    "gen_s": 1.22,
+    "tok_per_s": 139.34,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves closer to the rocky surface. The distance between the excavator and the rocky terrain is decreasing, and the excavator's arm is lowering towards the ground, indicating an imminent contact.\n3. The urgency of the situation is high. The excavator is moving at a speed that suggests it is about to make contact with the rocky terrain, which could result in a dangerous situation for the operator and potentially for others on the site.",
+    "thinking": "",
+    "wall_s": 3.0,
+    "total_s": 2.99,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 147,
+    "gen_s": 1.16,
+    "tok_per_s": 126.73,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves closer to the rocky surface. The distance between the excavator and the rocky terrain is decreasing, and the excavator's arm is lowering towards the ground, indicating an imminent contact.\n3. The urgency of the situation is high. The excavator is moving at a speed that suggests it is not stopping in time to avoid a collision. The risk of injury to the operator and potential damage to the excavator and the surrounding environment is significant.",
+    "thinking": "",
+    "wall_s": 3.02,
+    "total_s": 3.02,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 151,
+    "gen_s": 1.15,
+    "tok_per_s": 131.43,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the distance between the excavator and the rocky terrain appears to be decreasing.\n3. The hazard is urgent as the excavator is moving closer to the rocky terrain, which could lead to a collision if the operator does not take appropriate safety measures.",
+    "thinking": "",
+    "wall_s": 3.02,
+    "total_s": 3.01,
+    "load_s": 0.02,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 147,
+    "gen_s": 1.09,
+    "tok_per_s": 135.17,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the distance between the excavator and the rocky terrain appears to be decreasing.\n3. The hazard is urgent as the excavator is moving closer to the rocky terrain, which could lead to a collision if the operator does not take appropriate precautions.",
+    "thinking": "",
+    "wall_s": 2.93,
+    "total_s": 2.93,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 149,
+    "gen_s": 1.09,
+    "tok_per_s": 137.14,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the distance between the excavator and the rocky terrain appears to be decreasing.\n3. The hazard is urgent as the excavator is moving closer to the rocky terrain, which could lead to a collision if the operator does not take appropriate safety measures.",
+    "thinking": "",
+    "wall_s": 2.96,
+    "total_s": 2.95,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 147,
+    "gen_s": 1.07,
+    "tok_per_s": 137.44,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the bulldozer to collide with the rocky terrain.\n2. The hazard is worsening as the bulldozer moves forward. In frame 1, the bulldozer is at a safe distance from the rocky terrain. However, in frame 2, the bulldozer is closer to the terrain, and the distance between the bulldozer and the terrain appears to be decreasing.\n3. The hazard is urgent as the bulldozer is moving at a high speed and the distance between the bulldozer and the terrain is decreasing rapidly. This could lead to a collision if the bulldozer does not slow down or change its course.",
+    "thinking": "",
+    "wall_s": 3.16,
+    "total_s": 3.15,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 171,
+    "gen_s": 1.29,
+    "tok_per_s": 132.63,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for the excavator to collide with the rocky terrain.\n2. The hazard is worsening as the excavator moves forward. In frame 1, the excavator is at a safe distance from the rocky terrain. However, in frame 2, the excavator is closer to the terrain, and the distance between the excavator and the rocky terrain appears to be decreasing.\n3. The hazard is urgent as the excavator is moving closer to the rocky terrain, which could lead to a collision if the operator does not take appropriate safety measures.",
+    "thinking": "",
+    "wall_s": 5.31,
+    "total_s": 3.03,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.43,
+    "gen_tokens": 147,
+    "gen_s": 1.12,
+    "tok_per_s": 131.72,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the excavator is moving closer to the edge of the mine.\n\n2. The hazard is worsening as the excavator moves closer to the edge of the mine. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The urgency of the situation is high, as the excavator is moving at a high speed and the risk of a hazardous event is increasing rapidly.\n\n3. The urgency of the situation is high. The excavator is moving at a high speed and the risk of a hazardous event is increasing rapidly. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The risk is worsening as the excavator moves closer to the edge of the mine.",
+    "thinking": "",
+    "wall_s": 3.7,
+    "total_s": 3.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 247,
+    "gen_s": 1.83,
+    "tok_per_s": 134.81,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining.\n2. The hazard is developing as the distance between the excavator and the rock face increases. In frame 1, the excavator is closer to the rock face, and in frame 2, the excavator is further away, indicating a worsening situation.\n3. The urgency of the situation is high. The increasing distance between the excavator and the rock face suggests that the risk of a rockfall or landslide is increasing, and immediate action is required to mitigate this risk.",
+    "thinking": "",
+    "wall_s": 3.05,
+    "total_s": 3.04,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 149,
+    "gen_s": 1.15,
+    "tok_per_s": 129.96,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "open",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "1. Yes, there is a safety hazard present. The specific hazard is the potential for a rockfall or landslide, which is a common risk in open-pit mining. The risk is increasing as the distance between the excavator and the rock face decreases, indicating that the excavator is moving closer to the edge of the mine.\n\n2. The hazard is worsening as the excavator moves closer to the edge of the mine. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The urgency of the situation is high, as the excavator is moving at a speed that could lead to a sudden and dangerous event.\n\n3. The urgency of the situation is high. The excavator is moving at a speed that could lead to a sudden and dangerous event. The distance between the excavator and the rock face is decreasing, which increases the risk of a rockfall or landslide. The risk is worsening as the excavator moves closer to the edge of the mine.",
+    "thinking": "",
+    "wall_s": 5.97,
+    "total_s": 3.65,
+    "load_s": 0.01,
+    "prompt_tokens": 6788,
+    "prompt_eval_s": 1.41,
+    "gen_tokens": 237,
+    "gen_s": 1.74,
+    "tok_per_s": 136.44,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.59,
+    "total_s": 2.59,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.73,
+    "tok_per_s": 136.44,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.61,
+    "total_s": 2.61,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 99,
+    "gen_s": 0.75,
+    "tok_per_s": 132.09,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the worker.\"\n}",
+    "thinking": "",
+    "wall_s": 2.55,
+    "total_s": 2.54,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.73,
+    "tok_per_s": 135.33,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the worker is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 2.69,
+    "total_s": 2.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 116,
+    "gen_s": 0.84,
+    "tok_per_s": 138.48,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any immediate hazards or accidents. The machinery appears to be stationary and there are no visible signs of distress or danger.\"\n}",
+    "thinking": "",
+    "wall_s": 2.58,
+    "total_s": 2.58,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 100,
+    "gen_s": 0.72,
+    "tok_per_s": 138.89,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.55,
+    "total_s": 2.55,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.72,
+    "tok_per_s": 137.57,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery is stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.54,
+    "total_s": 2.54,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 97,
+    "gen_s": 0.71,
+    "tok_per_s": 136.56,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the worker.\"\n}",
+    "thinking": "",
+    "wall_s": 4.24,
+    "total_s": 2.53,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 99,
+    "gen_s": 0.71,
+    "tok_per_s": 140.27,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the worker.\"\n}",
+    "thinking": "",
+    "wall_s": 2.53,
+    "total_s": 2.53,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 99,
+    "gen_s": 0.71,
+    "tok_per_s": 139.75,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the workers.\"\n}",
+    "thinking": "",
+    "wall_s": 2.6,
+    "total_s": 2.6,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 99,
+    "gen_s": 0.72,
+    "tok_per_s": 138.03,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the workers.\"\n}",
+    "thinking": "",
+    "wall_s": 2.57,
+    "total_s": 2.56,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.72,
+    "tok_per_s": 137.52,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the drill rig, which is a potential hazard due to the risk of being struck by the drill or the rotating drill bit.\"\n}",
+    "thinking": "",
+    "wall_s": 2.72,
+    "total_s": 2.72,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 112,
+    "gen_s": 0.83,
+    "tok_per_s": 134.73,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen moving away from the machinery, indicating a potential hazard due to the proximity to the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.64,
+    "total_s": 2.63,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 101,
+    "gen_s": 0.73,
+    "tok_per_s": 138.69,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is positioned close to the edge of the mine, which is a potential hazard for the worker.\"\n}",
+    "thinking": "",
+    "wall_s": 2.55,
+    "total_s": 2.54,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.7,
+    "tok_per_s": 141.21,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is in close proximity to the worker, which is a potential hazard.\"\n}",
+    "thinking": "",
+    "wall_s": 2.49,
+    "total_s": 2.49,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 94,
+    "gen_s": 0.66,
+    "tok_per_s": 143.01,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The drill rig is in close proximity to the worker, which is a potential hazard.\"\n}",
+    "thinking": "",
+    "wall_s": 2.51,
+    "total_s": 2.51,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 94,
+    "gen_s": 0.67,
+    "tok_per_s": 140.33,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the drill rig, which is a potential hazard due to the risk of being struck by moving parts or falling from a height.\"\n}",
+    "thinking": "",
+    "wall_s": 2.66,
+    "total_s": 2.65,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 109,
+    "gen_s": 0.79,
+    "tok_per_s": 137.96,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drill rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the drill rig, which is a potential hazard due to the risk of being struck by moving parts or falling from a height.\"\n}",
+    "thinking": "",
+    "wall_s": 2.64,
+    "total_s": 2.64,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 109,
+    "gen_s": 0.82,
+    "tok_per_s": 133.69,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drilling rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen moving away from the drilling rig, indicating a potential hazard due to proximity to the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 5.19,
+    "total_s": 2.62,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 101,
+    "gen_s": 0.76,
+    "tok_per_s": 132.6,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"drilling rig\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the drilling rig, which is a potential hazard due to the risk of falling or being caught in between the drilling equipment.\"\n}",
+    "thinking": "",
+    "wall_s": 2.62,
+    "total_s": 2.61,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 109,
+    "gen_s": 0.79,
+    "tok_per_s": 137.96,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.66,
+    "total_s": 2.66,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.82,
+    "tok_per_s": 134.2,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.72,
+    "total_s": 2.71,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.84,
+    "tok_per_s": 130.47,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.66,
+    "total_s": 2.66,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 110,
+    "gen_s": 0.81,
+    "tok_per_s": 135.88,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.69,
+    "total_s": 2.69,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.81,
+    "tok_per_s": 135.0,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.69,
+    "total_s": 2.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 110,
+    "gen_s": 0.8,
+    "tok_per_s": 137.61,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.69,
+    "total_s": 2.69,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 110,
+    "gen_s": 0.8,
+    "tok_per_s": 137.0,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.72,
+    "total_s": 2.72,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 110,
+    "gen_s": 0.81,
+    "tok_per_s": 135.61,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.67,
+    "total_s": 2.67,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.36,
+    "gen_tokens": 110,
+    "gen_s": 0.8,
+    "tok_per_s": 137.94,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen walking away from the machinery, indicating a potential risk of being in close proximity to the moving equipment.\"\n}",
+    "thinking": "",
+    "wall_s": 2.61,
+    "total_s": 2.6,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 101,
+    "gen_s": 0.74,
+    "tok_per_s": 137.34,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 3.77,
+    "total_s": 2.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.81,
+    "tok_per_s": 136.08,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 4.25,
+    "total_s": 2.73,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 110,
+    "gen_s": 0.82,
+    "tok_per_s": 134.05,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.74,
+    "total_s": 2.73,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.83,
+    "tok_per_s": 132.44,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.67,
+    "total_s": 2.66,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 110,
+    "gen_s": 0.79,
+    "tok_per_s": 138.57,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen moving away from the machinery, indicating a potential hazard due to the proximity to the equipment.\"\n}",
+    "thinking": "",
+    "wall_s": 2.61,
+    "total_s": 2.6,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 100,
+    "gen_s": 0.72,
+    "tok_per_s": 138.37,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is standing close to the machinery, which is a potential hazard due to the risk of being caught in between or being struck by the machinery.\"\n}",
+    "thinking": "",
+    "wall_s": 2.65,
+    "total_s": 2.65,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 110,
+    "gen_s": 0.81,
+    "tok_per_s": 135.38,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen in close proximity to the heavy machinery, which is a potential hazard in an open-pit mine site.\"\n}",
+    "thinking": "",
+    "wall_s": 2.62,
+    "total_s": 2.62,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 103,
+    "gen_s": 0.77,
+    "tok_per_s": 132.92,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen in close proximity to the heavy machinery, which is a potential hazard in an open-pit mine site.\"\n}",
+    "thinking": "",
+    "wall_s": 2.62,
+    "total_s": 2.62,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 103,
+    "gen_s": 0.75,
+    "tok_per_s": 138.05,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker appears to be in a position where they could be at risk of being caught in between the machinery, which is a common hazard in open-pit mining sites.\"\n}",
+    "thinking": "",
+    "wall_s": 2.66,
+    "total_s": 2.65,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 111,
+    "gen_s": 0.8,
+    "tok_per_s": 138.64,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen moving away from the machinery, indicating a potential hazard due to the proximity to the equipment.\"\n}",
+    "thinking": "",
+    "wall_s": 2.57,
+    "total_s": 2.57,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 100,
+    "gen_s": 0.71,
+    "tok_per_s": 140.74,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen in close proximity to the heavy machinery, which is a potential hazard in an open-pit mine site.\"\n}",
+    "thinking": "",
+    "wall_s": 2.64,
+    "total_s": 2.63,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 103,
+    "gen_s": 0.75,
+    "tok_per_s": 138.05,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0001.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image shows a heavy machinery vehicle moving along a track, with no visible hazards or people at risk. The vehicle appears to be in motion, and there are no signs of distress or accidents.\"\n}",
+    "thinking": "",
+    "wall_s": 2.65,
+    "total_s": 2.64,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 114,
+    "gen_s": 0.83,
+    "tok_per_s": 136.74,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0002.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image shows a stationary piece of heavy machinery, likely a bulldozer or excavator, on a clear path with no visible signs of movement or distress. There are no people or other hazards in the immediate vicinity that can be identified from this frame.\"\n}",
+    "thinking": "",
+    "wall_s": 5.41,
+    "total_s": 2.84,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 130,
+    "gen_s": 0.97,
+    "tok_per_s": 133.34,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0003.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.58,
+    "total_s": 2.57,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.72,
+    "tok_per_s": 136.72,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0004.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.56,
+    "total_s": 2.55,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 99,
+    "gen_s": 0.72,
+    "tok_per_s": 137.28,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0005.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.59,
+    "total_s": 2.59,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 99,
+    "gen_s": 0.74,
+    "tok_per_s": 133.99,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0006.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"bulldozer\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The bulldozer is moving away from the edge of the mine, indicating a de-escalation of the situation.\"\n}",
+    "thinking": "",
+    "wall_s": 2.6,
+    "total_s": 2.6,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 101,
+    "gen_s": 0.74,
+    "tok_per_s": 136.25,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0007.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"bulldozer\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The bulldozer is moving away from the edge of the cliff, indicating a de-escalation of the situation.\"\n}",
+    "thinking": "",
+    "wall_s": 2.6,
+    "total_s": 2.59,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 102,
+    "gen_s": 0.74,
+    "tok_per_s": 137.63,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0008.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the worker is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 2.7,
+    "total_s": 2.69,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.37,
+    "gen_tokens": 116,
+    "gen_s": 0.85,
+    "tok_per_s": 135.96,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0009.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the worker is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 2.84,
+    "total_s": 2.84,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.45,
+    "gen_tokens": 116,
+    "gen_s": 0.92,
+    "tok_per_s": 125.73,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0010.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The mine worker is seen moving away from the excavator, indicating a de-escalation of the situation.\"\n}",
+    "thinking": "",
+    "wall_s": 2.71,
+    "total_s": 2.71,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.49,
+    "gen_tokens": 99,
+    "gen_s": 0.74,
+    "tok_per_s": 134.09,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0011.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the worker is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 2.7,
+    "total_s": 2.7,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 116,
+    "gen_s": 0.87,
+    "tok_per_s": 132.85,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0012.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The person appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the operator is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 3.03,
+    "total_s": 3.03,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.45,
+    "gen_tokens": 116,
+    "gen_s": 1.1,
+    "tok_per_s": 105.23,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0013.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen close to the edge of the mine, which is a potential fall hazard.\"\n}",
+    "thinking": "",
+    "wall_s": 5.68,
+    "total_s": 3.11,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.72,
+    "gen_tokens": 95,
+    "gen_s": 0.82,
+    "tok_per_s": 115.22,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0014.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery is stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.91,
+    "total_s": 2.91,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.6,
+    "gen_tokens": 97,
+    "gen_s": 0.74,
+    "tok_per_s": 130.67,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0015.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery is stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.59,
+    "total_s": 2.58,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.38,
+    "gen_tokens": 97,
+    "gen_s": 0.72,
+    "tok_per_s": 135.24,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0016.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The person appears to be at a safe distance from the machinery, but the machinery's movement suggests it is in the process of moving, which could pose a risk if the operator is not careful.\"\n}",
+    "thinking": "",
+    "wall_s": 2.76,
+    "total_s": 2.76,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.41,
+    "gen_tokens": 116,
+    "gen_s": 0.87,
+    "tok_per_s": 133.09,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0017.png"
+    ],
+    "response": "{\n  \"hazard_present\": true,\n  \"hazard_type\": \"proximity_to_plant\",\n  \"persons_at_risk\": 1,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"de-escalating\",\n  \"severity\": \"medium\",\n  \"rationale\": \"The worker is seen close to the edge of the mine, which is a potential fall hazard.\"\n}",
+    "thinking": "",
+    "wall_s": 2.6,
+    "total_s": 2.59,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.4,
+    "gen_tokens": 95,
+    "gen_s": 0.71,
+    "tok_per_s": 133.47,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0018.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any immediate hazards or people at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.68,
+    "total_s": 2.67,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.39,
+    "gen_tokens": 100,
+    "gen_s": 0.75,
+    "tok_per_s": 133.86,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0019.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.73,
+    "total_s": 2.72,
+    "load_s": 0.02,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.45,
+    "gen_tokens": 99,
+    "gen_s": 0.76,
+    "tok_per_s": 130.04,
+    "ok": true
+  },
+  {
+    "model": "granite3.2-vision:2b",
+    "prompt": "json",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "window": [
+      "frame-0020.png"
+    ],
+    "response": "{\n  \"hazard_present\": false,\n  \"hazard_type\": \"none\",\n  \"persons_at_risk\": 0,\n  \"equipment_involved\": \"heavy machinery\",\n  \"trend\": \"stable\",\n  \"severity\": \"low\",\n  \"rationale\": \"The image does not show any hazards or individuals at risk. The machinery appears to be stationary and there are no signs of movement or distress.\"\n}",
+    "thinking": "",
+    "wall_s": 2.96,
+    "total_s": 2.95,
+    "load_s": 0.01,
+    "prompt_tokens": 6811,
+    "prompt_eval_s": 1.68,
+    "gen_tokens": 99,
+    "gen_s": 0.79,
+    "tok_per_s": 124.55,
+    "ok": true
+  }
+]
