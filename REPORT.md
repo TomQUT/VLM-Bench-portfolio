@@ -83,6 +83,39 @@ What this shows:
 What it does not show:
 - Whether any call is correct. This needs labelled onset times for each clip.
 
+## 4b. Second model: `gemma4:e4b`
+
+Same clips, windows, prompts, and settings as above, run through the Docker path on the RTX 3070 (`config/orin-docker-gemma4-e4b.yaml`). Raw results: `rtx3070_gemma4_e4b_3videos_window_results.json`.
+
+**Latency and throughput** (108 calls, 108 ok, no truncation)
+
+| Prompt | mean wall (s) | median | min–max | tok/s (mean) | gen tokens (mean) |
+|---|---|---|---|---|---|
+| open | 1.60 | 1.38 | 0.52–4.04 | 127.0 | 35 |
+| json | 1.89 | 1.73 | 1.01–4.63 | 159.6 | 100 |
+
+Compared with qwen3.5:4b (section 2), E4B is about twice as fast per call on both prompts. Its open answers are much shorter, about 35 tokens against 229.
+
+**Structured output (json prompt):** 54/54 parsed, 54/54 exact schema keys.
+
+**Hazard output, json prompt** (same key as section 4)
+
+| Clip | Windows 1–18 (`gemma4:e4b`) | `hazard_present` | qwen3.5:4b `hazard_present` |
+|---|---|---|---|
+| Auger_to_Worker_Collision | LLLLMMMMMHHHHHHLHM | 13/18 | 18/18 |
+| Crushing_Between_Truck_and_Infrastructure | LLLLLLLLLLLLLMLMHH | 4/18 | 18/18 |
+| Edge_and_Rollover_Hazard | LLLMLMLLLLLLLLLLLL | 5/18 | 8/18 |
+| **Total** | | **22/54** | **44/54** |
+
+Totals: `hazard_type` none 35, proximity_to_plant 18, struck_by 1. Severity: low 35, medium 10, high 9.
+
+What this shows:
+- E4B is much more conservative. It flags a hazard on fewer than half the windows, and on the crushing clip it stays at `low` for 14 of 18 windows.
+- Its open-prompt reasoning is still usable. For example, on crushing window 17 it writes that the worker is "positioned extremely close to the operating mechanism" and rates the hazard high.
+
+What it does not show:
+- Which model is right. Neither model has been scored against labels, so the difference could be either model being wrong. Hazard-onset labels are needed to settle this, and they are the next step.
+
 ## 5. Runs and reproducibility
 
 | Run | Clips | Runtime | Results file |
