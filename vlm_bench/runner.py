@@ -5,6 +5,7 @@ import time
 import traceback
 
 from vlm_bench.answers import parse_json_answer
+from vlm_bench.environment import run_shell
 from vlm_bench.frames import build_all_windows
 from vlm_bench.prompts import PROMPT_BUILDERS
 from vlm_bench.report import summarize
@@ -23,7 +24,7 @@ def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
 
     for backend in backends:
         print(f"\n{'=' * 70}\n### {backend.name}\n{'=' * 70}", flush=True)
-        warm_up(backend, windows[0][1])
+        warm_up(backend, make_warm_up_frames(os.path.dirname(out_path), window_size))
         for prompt_name, build_prompt in PROMPT_BUILDERS:
             for video_path, frames in windows:
                 record = run_call(backend, prompt_name, build_prompt, video_path, frames,
@@ -34,6 +35,13 @@ def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
     print(f"\nDONE in {(time.time() - started) / 60:.1f} min -> {out_path}", flush=True)
     summarize(results)
     return results
+
+
+def make_warm_up_frames(out_dir, count):
+    path = os.path.join(out_dir, "warm-up-blank.png")
+    if not os.path.exists(path):
+        run_shell(f'ffmpeg -y -loglevel error -f lavfi -i color=black:s=1280x720 -frames:v 1 "{path}"')
+    return [path] * count
 
 
 def warm_up(backend, frames):
