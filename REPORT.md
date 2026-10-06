@@ -744,3 +744,56 @@ Got it, let's analyze the image. First, check for hazards. The worker is in an o
 
 
 </details>
+
+---
+
+## 5. RTX 3070 re-run (revised windowed bench)
+
+This run uses the revised `vlm_bench` pipeline, not the single-frame bench in sections 1–4, so the numbers are not directly comparable to the 3050 results.
+
+**Setup**
+
+| Item | Value |
+|---|---|
+| CPU | AMD Ryzen 7 3700X (8C/16T) |
+| RAM | 32 GB DDR4-3200 |
+| GPU | NVIDIA GeForce RTX 3070, 8 GB VRAM (driver 615.78.02) |
+| Platform | WSL2, bare metal (no Docker), ollama 0.32.13 (local server) |
+| Model | `qwen3.5:4b` (pre-pulled, warm) |
+| Clip | `Auger_to_Worker_Collision.mp4`, 10.01 s |
+| Windows | fps=2 → 20 frames → **18 windows** of 3 frames (stride 1) |
+| Calls | 18 windows × 2 prompts = **36** |
+| Settings | `max_tokens` 512, temperature 0, seed 42 |
+
+Raw results: `rtx3070_window_results.json`.
+
+**Latency and throughput** (per call, 36 calls, 36 ok, 0 errors)
+
+| Prompt | mean wall (s) | median | min–max | tok/s (mean) | gen tok (mean, min–max) | hit 512 cap |
+|---|---|---|---|---|---|---|
+| open | **4.8** | 4.5 | 3.6–6.7 | 82.2 | 204 (143–264) | 0/18 |
+| json | **3.0** | 2.9 | 2.7–5.7 | 82.9 | 85 (75–92) | 0/18 |
+
+Each call sends about 2,020 prompt tokens. Prompt evaluation takes about 1.0 s of each call. Model load was at most 0.6 s because the model was warm.
+
+**Structured output (json prompt)**
+
+| Check | Result |
+|---|---|
+| Parsed as JSON | 18/18 |
+| Exact schema keys | 18/18 |
+| `hazard_present` = true | 18/18 |
+| `severity` | high 15, medium 2, critical 1 |
+| `hazard_type` | proximity_to_plant 16, struck_by 2 |
+
+**What this does and does not show**
+
+- It shows speed and format compliance. It does not show accuracy. This clip has no ground-truth labels, so the hazard calls are unscored.
+- The open prompt returned non-empty, structured answers for all 18 windows.
+- Against section 1 on the 3050, the jump in tok/s (about 10 to about 82) is real for this run. It is not a clean hardware comparison, because the workload changed (3 frames instead of 1, roughly 2,000 prompt tokens instead of 350–1,200) and the setup changed (WSL2 and a different driver).
+
+**Not run yet**
+
+- Cosmos 3 Edge on this PC. It needs a CUDA-enabled torch and a Hugging Face device-code login.
+- The Docker path on this PC. Docker is not wired into this WSL distro yet.
+- The other three models from section 1. Only `qwen3.5:4b` is in the current config.

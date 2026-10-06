@@ -27,28 +27,30 @@ from vlm_bench.runner import run_benchmark
 
 
 def _build_parser():
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--config", default=None,
+                        help="Path to a YAML or JSON config file (see config/default.yaml).")
+    shared.add_argument("--videos", default=None,
+                        help="Video file, folder, or comma-separated list. Defaults to <root>/videos.")
+    shared.add_argument("--fps", type=int, default=None, help="Override benchmark.fps.")
+    shared.add_argument("--window-size", type=int, default=None, help="Override benchmark.window_size.")
+    shared.add_argument("--stride", type=int, default=None, help="Override benchmark.stride.")
+    shared.add_argument("--force-extract", action="store_true", help="Re-extract frames even if cached.")
+    shared.add_argument("--out", default=None,
+                        help="Results file name, written under <results_dir>/.")
+
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--config", default=None,
-                         help="Path to a YAML or JSON config file (see config/default.yaml).")
-    parser.add_argument("--videos", default=None,
-                         help="Video file, folder, or comma-separated list of either. "
-                              "Defaults to <root>/videos from the config.")
-    parser.add_argument("--fps", type=int, default=None, help="Override benchmark.fps.")
-    parser.add_argument("--window-size", type=int, default=None, help="Override benchmark.window_size.")
-    parser.add_argument("--stride", type=int, default=None, help="Override benchmark.stride.")
-    parser.add_argument("--force-extract", action="store_true", help="Re-extract frames even if cached.")
-    parser.add_argument("--out", default=None,
-                         help="Results file name, written under <results_dir>/. "
-                              "Defaults to window_results.json / cosmos_edge_results.json.")
-
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("setup-ollama", help="Install ollama, start the server, pull/restore the configured models.")
-    subparsers.add_parser("run", help="Run the benchmark over every configured ollama model.")
-    subparsers.add_parser("unload-ollama", help="Evict all configured ollama models from VRAM.")
-    subparsers.add_parser("setup-cosmos-edge", help="Verify Hugging Face login and dependencies, smoke-test loading the reasoner.")
-    subparsers.add_parser("run-cosmos-edge", help="Load the Cosmos 3 Edge reasoner, run the benchmark, then free its VRAM.")
+    subparsers.add_parser("setup-ollama", parents=[shared],
+                          help="Install ollama, start the server, pull/restore the configured models.")
+    subparsers.add_parser("run", parents=[shared], help="Run the benchmark over every configured ollama model.")
+    subparsers.add_parser("unload-ollama", parents=[shared], help="Evict all configured ollama models from VRAM.")
+    subparsers.add_parser("setup-cosmos-edge", parents=[shared],
+                          help="Verify Hugging Face login and dependencies, smoke-test loading the reasoner.")
+    subparsers.add_parser("run-cosmos-edge", parents=[shared],
+                          help="Load the Cosmos 3 Edge reasoner, run the benchmark, then free its VRAM.")
     return parser
 
 
