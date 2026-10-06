@@ -1,0 +1,15 @@
+platform: generic
+
+paths:
+  root: "./data"
+
+ollama:
+  url: "http://127.0.0.1:11435"
+  log_path: "./data/ollama_serve.log"
+  models:
+    - name: "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M"
+      max_tokens: 512
+      num_ctx: 8192
+
+cosmos_edge:
+  enabled: false

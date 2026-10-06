@@ -1,0 +1,15 @@
+platform: generic
+
+paths:
+  root: "./data"
+
+ollama:
+  url: "http://127.0.0.1:11435"
+  log_path: "./data/ollama_serve.log"
+  models: []
+
+cosmos_edge:
+  enabled: true
+  model_id: "nvidia/Cosmos3-Edge"
+  max_tokens: 2048
+  dtype: "bfloat16"
