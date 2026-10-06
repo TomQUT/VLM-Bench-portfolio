@@ -1,0 +1,19 @@
+# Small (about 2B) vision models, to test whether a much smaller model is usable.
+# Use with: docker compose run --rm vlm-bench run --config config/orin-docker-small-vlms.yaml ...
+
+platform: orin
+
+paths:
+  root: "/data"
+
+ollama:
+  url: "http://ollama:11434"
+  log_path: "/data/ollama_serve.log"
+  models:
+    - name: "qwen3-vl:2b"
+      max_tokens: 1100   # reasoning trace, see qwen3-vl notes in REPORT.md
+    - name: "granite3.2-vision:2b"
+      max_tokens: 512
+
+cosmos_edge:
+  enabled: false
