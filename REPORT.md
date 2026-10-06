@@ -118,6 +118,58 @@ What it does not show:
 
 **Context check.** The earlier gemma run used ollama's default context. It was rerun with `num_ctx` fixed at 8192 (`rtx3070_gemma4_e4b_ctx8192_window_results.json`). All 108 responses are identical to the default run, and latency is unchanged. The default context was not limiting gemma, and more context does not change its answers.
 
+## 4c. Cosmos-Reason2-2B (community Q4_K_M GGUF, via ollama)
+
+Same clips, windows, prompts, and settings as above, on the RTX 3070, `num_ctx` 8192. Raw results: `rtx3070_cosmos_reason2_2b_3videos_window_results.json`. The model is a quantised community build, so it is not NVIDIA's official checkpoint.
+
+**Latency and throughput** (108 calls, 108 ok)
+
+| Prompt | median (s) | mean (s) | min–max | tok/s (median) | gen tokens (median, max) |
+|---|---|---|---|---|---|
+| open | 2.25 | 2.59 | 1.28–6.73 | 174 | 56, 315 |
+| json | 2.38 | 2.63 | 2.11–5.68 | 175 | 118, 512 |
+
+No call finished within 1 s. Prompt processing is about 1.1 s per call.
+
+**Structured output (json prompt):** 52/54 parsed. The two failures are a fenced answer that hit the 512-token cap, and one that stopped early.
+
+**Severity per window** (json prompt, time order, `x` = unparsed)
+
+```
+Auger     MMMMMMMMMMMMMMxMMH
+Crushing  MMMMMMMMMMMMMMMMMM
+Edge      MxMMMMMMHMHxHHMMHH
+```
+
+Across the 54 windows: `hazard_present` true 51, severity medium 44, high 7, and no low or critical. The model rarely goes below medium, which makes it a sensitive but unspecific flagger. There are no labels yet, so none of this is scored.
+
+## 4d. Cosmos 3 Edge (Google Colab, single NVIDIA T4)
+
+Run from the notebook, not on the 3070. The reasoner tower is loaded in transformers in bf16 (`COSMOS_EDGE_NPRED` above 1,024 tokens). Raw results: `colab_t4_cosmos_edge_results.json`. The file records no hardware, so the T4 is from the run notes.
+
+**Setup:** one clip, `Crushing_Between_Truck_and_Infrastructure`, 18 windows, both prompts, 36 calls, 36 ok. Peak GPU memory 6.96 GB.
+
+**Latency and throughput**
+
+| Prompt | median (s) | mean (s) | min–max | tok/s (median) | gen tokens (median, max) |
+|---|---|---|---|---|---|
+| open | 37.0 | 44.5 | 19.2–113.1 | 13.1 | 486, 1,755 |
+| json | 39.9 | 58.2 | 29.1–104.8 | 13.5 | 538, 1,616 |
+
+Eight calls produced 1,024 or more tokens, so the output cap was higher than 1,024. The longest answer was 1,755 tokens, which suggests 2,048 was in use.
+
+**Output.** Each answer is a reasoning block followed by the JSON. The reasoning takes most of the tokens. The JSON parses once you read only the text after `</think>`, giving 18/18 valid, schema-exact answers. The parser in REPORT section 3 reads the whole response and would fail on these, so this needs handling in the pipeline before any Cosmos 3 Edge run is trusted.
+
+**Severity per window** (json prompt, `?` = no valid severity)
+
+```
+Crushing  ?MLMLMMLLLMHHCCHCC
+```
+
+Across the 18 windows: `hazard_present` true 14, severity low 5, medium 5, high 3, critical 4. This is the only model here to reach critical. Not scored against labels.
+
+**Comparison caveats.** This is transformers on a T4, not vLLM on an Orin. NVIDIA's 44 tok/s figure for Cosmos 3 Edge (BF16, Orin AGX 64 GB) is a different setup, so the two cannot be compared directly.
+
 ## 5. Runs and reproducibility
 
 | Run | Clips | Runtime | Results file |
