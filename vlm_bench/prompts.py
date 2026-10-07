@@ -34,7 +34,14 @@ def json_prompt(frame_count):
         '"trend": "<escalating|stable|de-escalating|unclear>", '
         '"severity": "<low|medium|high|critical>", '
         '"rationale": "<one sentence citing what changes across the frames>"}\n'
-        "</output_format>"
+        "</output_format>\n"
+        "<severity_guide>\n"
+        "high: a worker is within reach of moving or rotating machinery and the distance is closing.\n"
+        "critical: a worker is between machinery and a fixed structure, or is being struck or pinned, "
+        "or contact is imminent.\n"
+        "medium: a worker is near active machinery with no closing motion.\n"
+        "low: no hazard.\n"
+        "</severity_guide>"
     )
 
 
