@@ -170,6 +170,39 @@ Across the 18 windows: `hazard_present` true 14, severity low 5, medium 5, high 
 
 **Comparison caveats.** This is transformers on a T4, not vLLM on an Orin. NVIDIA's 44 tok/s figure for Cosmos 3 Edge (BF16, Orin AGX 64 GB) is a different setup, so the two cannot be compared directly.
 
+## 4e. Clean-state test suite, RTX 3070 (all four models)
+
+This is the current reference. Each model ran after an Ollama restart (no loaded model or prompt cache carried over), with frames re-extracted and a blank warm-up frame. Earlier sections 4 to 4d predate the warm-up fix, so their first-call timings may be cache-affected. Use this section for comparisons.
+
+Every model: 3 clips, 18 windows, both prompts, 108 calls, `num_ctx` 8192. Prompt processing was 0.9 to 1.4 s on every call, so no call came from cache. Raw results: `rtx3070_suite_*_results.json`.
+
+**Latency (per call, seconds)**
+
+| Model | open median | open mean | json median | json mean | Output tokens (json median) | tok/s (json median) |
+|---|---|---|---|---|---|---|
+| qwen3.5:2b | 3.12 | 3.45 | 2.20 | 2.41 | 109 | about 85 |
+| Cosmos Reason 2 2B (Q4 GGUF) | 2.14 | 2.44 | 2.31 | 2.52 | 119 | about 175 |
+| qwen3.5:4b | 4.26 | 4.74 | 2.78 | 3.02 | 88 | about 84 |
+| Cosmos 3 Edge (bf16, transformers) | 34.2 | 38.3 | 28.4 | 31.9 | 536 | 19.8 |
+
+No model finished every call within 1 s. The fastest per-call median is Cosmos Reason 2 2B on the open prompt, at 2.14 s.
+
+**Structured output and hazard flags (json prompt, of 54 windows)**
+
+| Model | Parsed | Hazard flagged | Severity mix |
+|---|---|---|---|
+| qwen3.5:4b | 54 | 45 | critical 3, high 21, medium 15, low 15 |
+| qwen3.5:2b | 54 | 4 | high 4, low 50 |
+| Cosmos Reason 2 2B | 53 | 53 | high 8, medium 44, low 1 |
+| Cosmos 3 Edge | 52 | 38 | critical 4, high 11, medium 12, low 24 |
+
+Cosmos 3 Edge's two failures are one answer that hit the 2,048-token cap and one that didn't parse. Its answers are a reasoning block followed by JSON, and `parse_json_answer` reads the JSON after `</think>`.
+
+**What this does and does not show**
+- Speed: on the 3070, the small models answer in roughly 2 to 3 s per call, and Cosmos 3 Edge takes about 30 s. None meets a 1 s budget.
+- Sensitivity: qwen3.5:2b flags very few windows, Cosmos Reason 2 flags almost all of them, and qwen3.5:4b and Cosmos 3 Edge sit between. Without labelled onsets, none of these is scored.
+- Cosmos 3 Edge fits in the 3070's 8 GB at 5.5 GB peak, so the earlier concern about memory was unfounded for this run.
+
 ## 5. Runs and reproducibility
 
 | Run | Clips | Runtime | Results file |
