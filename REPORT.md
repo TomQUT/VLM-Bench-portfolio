@@ -172,36 +172,56 @@ Across the 18 windows: `hazard_present` true 14, severity low 5, medium 5, high 
 
 ## 4e. Clean-state test suite, RTX 3070 (all four models)
 
-This is the current reference. Each model ran after an Ollama restart (no loaded model or prompt cache carried over), with frames re-extracted and a blank warm-up frame. Earlier sections 4 to 4d predate the warm-up fix, so their first-call timings may be cache-affected. Use this section for comparisons.
+Current reference. Each model ran after an Ollama restart, with frames re-extracted and a blank warm-up frame, so no cached state carried over. Prompt processing was 0.9 to 1.4 s on every call. Sections 4 to 4d predate the warm-up fix and the severity guide, so use this section for comparison.
 
-Every model: 3 clips, 18 windows, both prompts, 108 calls, `num_ctx` 8192. Prompt processing was 0.9 to 1.4 s on every call, so no call came from cache. Raw results: `rtx3070_suite_*_results.json`.
+This run uses the JSON prompt with a `<severity_guide>` block. Before the guide, the same XML prompt rated a worker between an auger and a wall as medium and stable. Raw results: `rtx3070_suite_*_results.json`.
+
+Every model: 3 clips, 18 windows, both prompts, 108 calls, `num_ctx` 8192.
 
 **Latency (per call, seconds)**
 
-| Model | open median | open mean | json median | json mean | Output tokens (json median) | tok/s (json median) |
-|---|---|---|---|---|---|---|
-| qwen3.5:2b | 3.12 | 3.45 | 2.20 | 2.41 | 109 | about 85 |
-| Cosmos Reason 2 2B (Q4 GGUF) | 2.14 | 2.44 | 2.31 | 2.52 | 119 | about 175 |
-| qwen3.5:4b | 4.26 | 4.74 | 2.78 | 3.02 | 88 | about 84 |
-| Cosmos 3 Edge (bf16, transformers) | 34.2 | 38.3 | 28.4 | 31.9 | 536 | 19.8 |
+| Model | open median | open mean | json median | json mean |
+|---|---|---|---|---|
+| Cosmos Reason 2 2B (Q4 GGUF) | 2.09 | 2.54 | 2.35 | 2.58 |
+| qwen3.5:2b | 3.13 | 3.48 | 2.03 | 2.27 |
+| qwen3.5:4b | 4.93 | 5.30 | 3.01 | 3.20 |
+| Cosmos 3 Edge (bf16, transformers) | 34.9 | 37.7 | 27.5 | 33.1 |
 
-No model finished every call within 1 s. The fastest per-call median is Cosmos Reason 2 2B on the open prompt, at 2.14 s.
+No model answers within 1 s per call.
 
-**Structured output and hazard flags (json prompt, of 54 windows)**
+**Structured output and severity (json prompt, 54 windows per model)**
 
 | Model | Parsed | Hazard flagged | Severity mix |
 |---|---|---|---|
-| qwen3.5:4b | 54 | 45 | critical 3, high 21, medium 15, low 15 |
-| qwen3.5:2b | 54 | 4 | high 4, low 50 |
-| Cosmos Reason 2 2B | 53 | 53 | high 8, medium 44, low 1 |
-| Cosmos 3 Edge | 52 | 38 | critical 4, high 11, medium 12, low 24 |
+| qwen3.5:2b | 54 | 35 | low 19, medium 23, high 12 |
+| Cosmos Reason 2 2B | 54 | 54 | low 5, medium 38, high 3 |
+| qwen3.5:4b | 48 | 41 | low 13, medium 5, high 27, critical 3 |
+| Cosmos 3 Edge | 52 | 42 | low 15, medium 18, high 8, critical 11 |
 
-Cosmos 3 Edge's two failures are one answer that hit the 2,048-token cap and one that didn't parse. Its answers are a reasoning block followed by JSON, and `parse_json_answer` reads the JSON after `</think>`.
+Failures:
+- **qwen3.5:4b (6 unparsed):** all on the Edge clip. The answer stops after `"severity": "low"`, with no rationale and no closing brace, at about 80 tokens. This is not the token cap. It's an early stop in the JSON, and the parser can't recover it.
+- **Cosmos 3 Edge (2 unparsed):** one answer hit the 2,048-token cap, and one didn't parse.
+
+**Per-window severity** (json prompt, time order; `x` = unparsed, `?` = no valid severity)
+
+```
+Crushing clip
+  qwen3.5:2b        MMMMMMMMMMMHHHHHHH
+  qwen3.5:4b        MMHHHHHMMLMHHHHCCC
+  Cosmos Reason 2   MMMMMMMMMMMMMMMMHH
+  Cosmos 3 Edge     MMHCMLCCMMCHCCCHCH
+
+Auger clip
+  qwen3.5:2b        LMMMMMMMMMMHMMHHHH
+  qwen3.5:4b        HHHHHHHHHHHHHHHHHH
+  Cosmos Reason 2   MMMMMMMMMMMMHMMMMM
+  Cosmos 3 Edge     HCMMHMLLMLMHHMMMCM
+```
 
 **What this does and does not show**
-- Speed: on the 3070, the small models answer in roughly 2 to 3 s per call, and Cosmos 3 Edge takes about 30 s. None meets a 1 s budget.
-- Sensitivity: qwen3.5:2b flags very few windows, Cosmos Reason 2 flags almost all of them, and qwen3.5:4b and Cosmos 3 Edge sit between. Without labelled onsets, none of these is scored.
-- Cosmos 3 Edge fits in the 3070's 8 GB at 5.5 GB peak, so the earlier concern about memory was unfounded for this run.
+- Speed: the 2B-to-4B models answer in about 2 to 5 s per call on the 3070. Cosmos 3 Edge takes about 30 s.
+- Sensitivity: Cosmos Reason 2 flags almost every window, the two qwen models sit in the middle, and Cosmos 3 Edge is the only one that uses critical often. Without labelled onsets, none of this is scored.
+- The guide moved qwen3.5:4b on the Auger clip from mixed to high throughout, which matches the visible hazard. That is evidence the prompt matters, not evidence of accuracy.
 
 ## 5. Runs and reproducibility
 
