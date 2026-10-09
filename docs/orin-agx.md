@@ -250,6 +250,27 @@ In energy, the Orin looks better: the RTX 3070 alone is rated around 220 W.
   mode change): 90% of samples were at the 816 MHz cap, the rest lower between
   calls. Rerun `jetson_clocks` after `nvpmodel` for steady clocks.
 
+## Smaller frames (480p, 360p)
+
+Prompt reading is ~75% of each Orin call, and its cost scales with the number
+of image tokens, which scales with pixels (Qwen-VL-family encoders use about
+one token per 32x32 px). `benchmark.frame_height` (or `--frame-height`)
+scales frames before sending, keeping the aspect ratio, with a separate
+frame cache per height:
+
+| Config suffix | Frame size | Tokens per frame vs 720p |
+|---|---|---|
+| (none) | 1280x720 | 100% |
+| `-480p` | 854x480 | ~44% |
+| `-360p` | 640x360 | ~25% |
+
+```bash
+scripts/run_orin_suite.sh orin-cosmos-reason2-2b orin-cosmos-reason2-2b-480p orin-cosmos-reason2-2b-360p
+```
+Each record stores `frame_height`, and the summary's `res` column shows it.
+Until the labels have more hazard-free windows, this measures speed only:
+accuracy can't drop when every model already answers "yes" everywhere.
+
 ## vLLM (not yet run on the board)
 
 NVIDIA's recommended way to serve Cosmos Reason 2 on Orin is vLLM with their

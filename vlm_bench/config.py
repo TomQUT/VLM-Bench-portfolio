@@ -47,6 +47,8 @@ DEFAULT_CONFIG = {
         "window_size": 3,
         "stride": 1,
         "force_extract": False,
+        # Scale frames to this height (aspect kept) before sending; null = source size.
+        "frame_height": None,
     },
 }
 
@@ -127,6 +129,7 @@ class BenchmarkSettings:
     window_size: int
     stride: int
     force_extract: bool
+    frame_height: int  # or None
 
 
 @dataclass
@@ -194,6 +197,7 @@ def load_config(path=None, overrides=None):
         window_size=raw_benchmark["window_size"],
         stride=raw_benchmark["stride"],
         force_extract=raw_benchmark["force_extract"],
+        frame_height=raw_benchmark["frame_height"],
     )
 
     return Config(

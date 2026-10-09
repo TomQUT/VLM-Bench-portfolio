@@ -12,8 +12,9 @@ from vlm_bench.report import summarize
 
 
 def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
-                  out_path, force_extract=False):
-    windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract)
+                  out_path, force_extract=False, frame_height=None):
+    windows = build_all_windows(video_paths, frames_dir, fps, window_size, stride, force_extract,
+                                frame_height)
     if not windows:
         raise RuntimeError("No frames extracted from any video.")
 
@@ -24,11 +25,12 @@ def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
 
     for backend in backends:
         print(f"\n{'=' * 70}\n### {backend.name}\n{'=' * 70}", flush=True)
-        warm_up(backend, make_warm_up_frames(os.path.dirname(out_path), window_size))
+        warm_up(backend, make_warm_up_frames(os.path.dirname(out_path), window_size, frame_height))
         for prompt_name, build_prompt in PROMPT_BUILDERS:
             for video_path, frames in windows:
                 record = run_call(backend, prompt_name, build_prompt, video_path, frames,
                                   call_number=len(results) + 1, total_calls=total_calls)
+                record["frame_height"] = frame_height
                 results.append(record)
                 write_results(out_path, results)
 
@@ -37,10 +39,12 @@ def run_benchmark(backends, video_paths, fps, window_size, stride, frames_dir,
     return results
 
 
-def make_warm_up_frames(out_dir, count):
-    path = os.path.join(out_dir, "warm-up-blank.png")
+def make_warm_up_frames(out_dir, count, frame_height=None):
+    height = frame_height or 720
+    width = round(height * 16 / 9 / 2) * 2
+    path = os.path.join(out_dir, f"warm-up-blank-{height}p.png")
     if not os.path.exists(path):
-        run_shell(f'ffmpeg -y -loglevel error -f lavfi -i color=black:s=1280x720 -frames:v 1 "{path}"')
+        run_shell(f'ffmpeg -y -loglevel error -f lavfi -i color=black:s={width}x{height} -frames:v 1 "{path}"')
     return [path] * count
 
 

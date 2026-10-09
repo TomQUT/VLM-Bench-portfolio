@@ -36,6 +36,8 @@ def build_parser():
     shared.add_argument("--fps", type=int, default=None, help="Override benchmark.fps.")
     shared.add_argument("--window-size", type=int, default=None, help="Override benchmark.window_size.")
     shared.add_argument("--stride", type=int, default=None, help="Override benchmark.stride.")
+    shared.add_argument("--frame-height", type=int, default=None,
+                        help="Override benchmark.frame_height, e.g. 480 to send 854x480 frames.")
     shared.add_argument("--force-extract", action="store_true", help="Re-extract frames even if cached.")
     shared.add_argument("--out", default=None, help="Results file name, written under <results_dir>/.")
 
@@ -71,6 +73,8 @@ def apply_cli_overrides(config, args):
         config.benchmark.window_size = args.window_size
     if args.stride is not None:
         config.benchmark.stride = args.stride
+    if args.frame_height is not None:
+        config.benchmark.frame_height = args.frame_height
     if args.force_extract:
         config.benchmark.force_extract = True
     return config
@@ -111,6 +115,7 @@ def run_ollama(config, args):
         stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
         out_path=results_path(config, args, "window_results.json"),
         force_extract=config.benchmark.force_extract,
+        frame_height=config.benchmark.frame_height,
     )
 
 
@@ -126,6 +131,7 @@ def run_vllm(config, args):
         stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
         out_path=results_path(config, args, "vllm_results.json"),
         force_extract=config.benchmark.force_extract,
+        frame_height=config.benchmark.frame_height,
     )
 
 
@@ -141,6 +147,7 @@ def run_cosmos(config, args):
             stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
             out_path=results_path(config, args, "cosmos_edge_results.json"),
             force_extract=config.benchmark.force_extract,
+            frame_height=config.benchmark.frame_height,
         )
     finally:
         backend.unload()

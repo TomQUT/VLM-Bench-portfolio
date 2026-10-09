@@ -21,7 +21,7 @@ import statistics
 from vlm_bench.scoring import (DEFAULT_LABELS_PATH, fmt, load_labels, load_records,
                                metrics_from_counts, score_records)
 
-COLUMNS = ["board", "model", "window", "calls", "failed", "accuracy", "f1", "brier",
+COLUMNS = ["board", "model", "window", "frame_height", "calls", "failed", "accuracy", "f1", "brier",
            "json_s", "open_s", "tok_per_s", "gen_tokens", "peak_mem_gb",
            "avg_w", "peak_w", "gpu_w", "j_per_call", "max_temp_c", "oc_events"]
 RAIL_RE = {rail: re.compile(rf"{rail} (\d+)mW") for rail in ("VDD_GPU_SOC", "VDD_CPU_CV", "VIN_SYS_5V0")}
@@ -82,6 +82,7 @@ def model_row(board, model, records, labels, fps, power_samples=None):
         "board": board,
         "model": model,
         "window": len(records[0]["window"]),
+        "frame_height": records[0].get("frame_height"),
         "calls": len(records),
         "failed": len(records) - len(ok_records),
         "accuracy": scores["accuracy"],
@@ -105,10 +106,11 @@ def board_rows(results_dir, labels, fps):
         tag = os.path.splitext(os.path.basename(path))[0]
         by_run = {}
         for record in load_records([path]):
-            by_run.setdefault((record["model"], len(record["window"])), []).append(record)
+            key = (record["model"], len(record["window"]), record.get("frame_height") or 0)
+            by_run.setdefault(key, []).append(record)
         rows += [model_row(board, model, run_records, labels, fps, power.get(tag))
-                 for (model, _), run_records in sorted(by_run.items())]
-    return sorted(rows, key=lambda row: (row["model"], row["window"]))
+                 for (model, _, _), run_records in sorted(by_run.items())]
+    return sorted(rows, key=lambda row: (row["model"], row["window"], -(row["frame_height"] or 10**6)))
 
 
 def short_name(model):
@@ -117,13 +119,14 @@ def short_name(model):
 
 
 def print_table(rows):
-    header = (f"{'board':<8} {'model':<30} {'win':>3} {'calls':>5} {'fail':>4} {'acc':>5} {'f1':>5} "
+    header = (f"{'board':<9} {'model':<30} {'win':>3} {'res':>4} {'calls':>5} {'fail':>4} {'acc':>5} {'f1':>5} "
               f"{'brier':>5} {'json_s':>6} {'open_s':>6} {'tok/s':>6} {'tokens':>6} {'mem_gb':>6} "
               f"{'avg_w':>6} {'peak_w':>6} {'gpu_w':>6} {'J/call':>7} {'max_C':>5} {'oc':>4}")
     print(header)
     print("-" * len(header))
     for row in rows:
-        print(f"{row['board']:<8} {short_name(row['model']):<30} {row['window']:>3} {row['calls']:>5} "
+        res = f"{row['frame_height']}p" if row["frame_height"] else "src"
+        print(f"{row['board']:<9} {short_name(row['model']):<30} {row['window']:>3} {res:>4} {row['calls']:>5} "
               f"{row['failed']:>4} {fmt(row['accuracy']):>5} {fmt(row['f1']):>5} {fmt(row['brier']):>5} "
               f"{fmt(row['json_s']):>6} {fmt(row['open_s']):>6} {fmt(row['tok_per_s']):>6} "
               f"{fmt(row['gen_tokens']):>6} {fmt(row['peak_mem_gb']):>6} {fmt(row['avg_w']):>6} "
