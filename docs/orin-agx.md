@@ -2,7 +2,7 @@
 
 What it took to run the benchmark on the lab's Jetson AGX Orin, what broke,
 and what the first runs show. Written 2026-10-09 from the first session on the
-board.
+board; the last section lists exactly what was left on it.
 
 ## The board
 
@@ -70,6 +70,12 @@ already-working `~/cosmos-server-env` on the board:
 - its folder on `LD_LIBRARY_PATH` (`scripts/orin_env.sh` sets this)
 
 Result: `torch 2.10.0, cuda available: True, device: Orin`.
+
+**Install cuDSS with `--no-deps`.** Its `cuda-toolkit` dependency installs
+pip `nvidia-cublas-cu12` 12.9, which torch loads instead of JetPack's
+cuBLAS 12.6 and which fails on the first matmul
+(`CUBLAS_STATUS_ALLOC_FAILED when calling cublasCreate(handle)`).
+`is_available()` still says True, so check a real matmul.
 
 ### 5. Ollama without sudo
 Ollama's installer needs `sudo` and installs a board-wide service. Instead,
@@ -308,34 +314,51 @@ Ollama can't take video, so video runs need one of:
   clip (libx264 `-qp 0`, or FFV1 when ffmpeg lacks x264), checked
   pixel-identical to the source frames.
 
-Both use `nvidia/Cosmos-Reason2-2B` (BF16, 4.9 GB), which is gated: accept
-its licence on huggingface.co and log in once. The ollama GGUF was removed
-from the board to make room (2026-10-09).
+Both use `nvidia/Cosmos-Reason2-2B` (BF16, 4.9 GB, gated: accept its
+licence on huggingface.co and log in once). **No image-vs-video results exist
+yet**: the vLLM attempt stopped on a bug (below), and the transformers path
+hasn't been run on the board. The ollama GGUF of Cosmos Reason 2 and the BF16
+download were both removed from the board (2026-10-09); the token counts above
+come from the processor, which needs no model weights.
 
-## vLLM without Docker
+## vLLM: attempted, shelved (2026-10-09)
 
-Docker *is* installed (since 2026-10-07; add yourself with
-`sudo usermod -aG docker nvidia`), but NVIDIA's Orin vLLM image is 9.1 GB
-compressed, ~20 GB unpacked: it doesn't fit the eMMC. NVIDIA's Jetson index
-has vLLM wheels for JetPack 6 / Python 3.10 (0.16-0.20), so vLLM goes in its
-own venv instead (~4-5 GB):
-```bash
-scripts/setup_orin_vllm.sh                 # .venv-vllm: torch 2.11.0 (pinned) + cuDSS + vllm 0.20.0
-.venv-vllm/bin/hf auth login               # once, after accepting the model licence
-scripts/serve_vllm.sh                      # terminal 1: leave running
-scripts/run_orin_vllm.sh                   # terminal 2: 720p, images then video
-scripts/run_orin_vllm.sh --frame-height 480
-```
-The wheel doesn't declare which torch it was built against; it's **2.11**.
-With torch 2.10 (what the main `.venv` uses), `import vllm._C` fails with
-`undefined symbol: _ZN3c1013MessageLoggerC1ENS_14SourceLocationEib`. With
-2.11.0 + torchvision 0.26.0: `vllm 0.20.0 torch 2.11.0 cuda True Orin`. The
-venv is 5.9 GB. The wheel also leaves out `xgrammar`, which the server
-imports at startup (`No module named 'xgrammar'`); the newest xgrammar
-(0.2.8) needs apache-tvm-ffi >= 0.1.11 while vLLM pins 0.1.9, so setup
-installs xgrammar 0.2.5.post1 with apache-tvm-ffi held at 0.1.9. If the board's clock is wrong (after any reboot), download
-wheels on another machine and `pip install --no-deps --no-index` the files. `serve_vllm.sh` sets `--media-io-kwargs` so every
-frame of a clip is decoded, and limits vLLM to 50% of the shared memory.
+vLLM was set up without Docker and got as far as a running server, then
+crashed on the first real request with a bug in vllm 0.20.0's Qwen3-VL code.
+The attempt was stopped there and removed from the board; logs and the
+environment snapshot are in `data/results/orin-vllm-attempt/`. Everything
+below is what it took, so the next attempt starts from the end.
+
+**Why no Docker:** Docker 29.8 is installed (since 2026-10-07; the `nvidia`
+user is now in the `docker` group), but NVIDIA's Orin image
+`ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin` is 9.1 GB compressed, ~20 GB
+unpacked, and didn't fit the eMMC. Instead: NVIDIA's Jetson index
+(`https://pypi.jetson-ai-lab.io/jp6/cu126`) has vLLM wheels for JetPack 6 /
+Python 3.10 (0.16, 0.19, 0.20; the 0.20.0 wheel is 491 MB), installed into
+its own venv by `scripts/setup_orin_vllm.sh` (5.2-5.9 GB installed).
+
+**Problems hit, in order, and their fixes (all in the scripts now):**
+
+| # | Symptom | Cause | Fix |
+|---|---|---|---|
+| 1 | `import vllm._C`: `undefined symbol: _ZN3c1013MessageLoggerC1ENS_14SourceLocationEib` | the wheel is built against torch **2.11**, not 2.10 | torch 2.11.0 + torchvision 0.26.0 from the Jetson index |
+| 2 | `ModuleNotFoundError: No module named 'xgrammar'` at server start | the wheel doesn't declare xgrammar | xgrammar **0.2.5.post1**: newer ones (0.2.8) need apache-tvm-ffi >= 0.1.11, but vLLM pins **0.1.9** (FlashInfer uses it) |
+| 3 | `CUBLAS_STATUS_ALLOC_FAILED when calling cublasCreate(handle)` on the first matmul, **in both venvs** | `nvidia-cudss-cu12` depends on `cuda-toolkit`, which installs pip **`nvidia-cublas-cu12` 12.9.2.10** (a desktop/server build); torch loads it before JetPack's cuBLAS 12.6.1.4, and it can't initialise on the Orin (driver 540.4.0 = CUDA 12.6) | uninstall `nvidia-cublas-cu12`; install cuDSS with `--no-deps`; setup now checks a real bf16 matmul, not just `torch.cuda.is_available()` |
+| 4 | `No module named 'triton'` during engine start (torch.compile, inductor backend) | the wheel doesn't declare Triton | Triton **3.6.0** from the Jetson index |
+| 5 | Triton: `fatal error: cuda.h: No such file or directory` | the Jetson Triton wheel ships no CUDA headers | `CPATH=/usr/local/cuda/include` and `TRITON_PTXAS_PATH=/usr/local/cuda/bin/ptxas` (in `serve_vllm.sh`); test: `torch.compile on GPU ok: True` |
+| 6 | **Server crashes on the first real request**: `ValueError: Requested more deepstack tokens than available in buffer: num_tokens=336 > self.deepstack_input_embeds_num_tokens=323` (in `qwen3_vl.py` `_get_deepstack_input_embeds`, under CUDA-graph replay) | a vllm 0.20.0 bug in Qwen3-VL's deepstack buffer; the 5-blank-image warm-up call succeeded (HTTP 200), the first 5 x 720p images call killed the engine | **not fixed.** Disabling prefix caching didn't help (same error). Untried next steps: `--enforce-eager` (no CUDA graphs), `--no-enable-chunked-prefill` or a larger `--max-num-batched-tokens`, or vllm 0.19.0 from the same index |
+
+**What did work, for reference:**
+- `vllm 0.20.0+cu126`, torch 2.11.0, Triton 3.6.0, xgrammar 0.2.5.post1,
+  apache-tvm-ffi 0.1.9, flashinfer 0.6.8 on the Orin GPU.
+- Server start (50 W mode, `nvidia/Cosmos-Reason2-2B` BF16,
+  `--max-model-len 8192 --gpu-memory-utilization 0.5`): model loads in ~5 s
+  using 4.24 GiB; torch.compile 70.9 s cold / 30.4 s with its cache;
+  26.4 GiB left for the KV cache (247k-261k tokens); CUDA graph capture
+  12 s, 0.64 GiB; total engine init 121 s cold / 76 s warm.
+- The benchmark side (`run-vllm`, images and video, lossless clips,
+  `scripts/run_orin_vllm.sh` with power logging) was tested only against a
+  stand-in server: no real vLLM results exist.
 
 ## Cosmos 3 Edge
 
@@ -355,6 +378,65 @@ frame of a clip is decoded, and limits vLLM to 50% of the shared memory.
   tokens per call (its reasoning), which is ~15 s at 44 tok/s before any
   prompt reading. A shorter answer is the biggest latency lever.
 
+## Environment snapshots
+
+Every run now writes `<results>.env.md` next to its JSON
+(`scripts/snapshot_env.sh`): board model, L4T/kernel, power mode, GPU and CPU
+clocks and governors, fan, over-current counters, temperatures, memory, driver
+and CUDA/cuBLAS versions, every relevant package in both venvs, ffmpeg,
+ollama version and models, Hugging Face model revisions, the vLLM server's
+command and startup figures, other heavy processes, Wi-Fi link, git commit,
+sha256 of every script/module/label file, the full config and each video's
+hash/size/fps. Compare these files line by line against the home setup
+before comparing any numbers. Example: `data/results/orin-vllm-attempt/orin-vllm-cosmos-reason2-2b.env.md`.
+
+Things that differed between the runs so far and are easy to miss:
+- **Power mode and clock locking.** MAXN runs had `jetson_clocks` (GPU locked
+  at 1.3 GHz); the 50 W run didn't (GPU between 306 and 816 MHz, 90% of
+  samples at 816). `jetson_clocks` is lost on every reboot, `nvpmodel` isn't.
+- **Over-current counters reset on reboot.** The 37 MAXN events were since
+  the 01:05 boot; after the later reboot the counter read 0,0,0.
+- **Starting temperature.** qwen3.5:4b started at 55 C, qwen3.5:2b at 62 C
+  (straight after the 4B), Cosmos Reason 2 at 55 C after a cool-down.
+- **Frame source.** All runs used the same three 10 s, 1280x720 clips,
+  extracted at 2 fps with ffmpeg 7.0.2 (static, from imageio-ffmpeg on the
+  board); a different ffmpeg can produce slightly different PNGs.
+- **Prompt cache.** ollama keeps a model loaded for 10 min between calls and
+  reuses the KV cache for an identical prefix; the suite restarts ollama per
+  model, so the first call of each model is never cached, later ones may be.
+- **Network** only matters for downloads; runs are offline.
+- **Model builds.** Cosmos Reason 2 ran as the community Q4_K_M GGUF
+  (`hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M`), not NVIDIA's BF16/FP8.
+
+## State of the board when this session ended (2026-10-09)
+
+Left in place (all inside `~/LeHoangNamKhanh/VLM-Bench` unless noted):
+- the code, configs and results; `.venv` (torch 2.10.0, CUDA + cuBLAS
+  verified); ollama v0.40.2 (Jetson build only) with `qwen3.5:4b` and
+  `qwen3.5:2b`. Nothing runs in the background and nothing starts at boot.
+- `/etc/systemd/timesyncd.conf.d/ntp-servers.conf` (NTP via ntp.ubuntu.com
+  and time.cloudflare.com), so the clock can fix itself where NTP isn't
+  blocked. Harmless for other users.
+- the `nvidia` user's membership of the `docker` group (it already has sudo).
+- this PC's SSH public key in `~/.ssh/authorized_keys` (remove that line to
+  revoke it).
+- **power mode MODE_50W.** The board boots in MODE_30W by default; set it
+  back for other users with `sudo nvpmodel -m 2`.
+
+Removed from the board:
+- the Hugging Face token (`.hf/token`, `.hf/stored_tokens`): it was readable
+  by anyone using the shared account.
+- `.venv-vllm` (5.2 GB), the Cosmos-Reason2-2B BF16 weights (4.9 GB), vLLM's
+  compile/kernel caches and its temp sockets and lock files in `/tmp`.
+- ollama's desktop-GPU CUDA builds (`cuda_v12`, `cuda_v13`, 2.1 GB), the
+  pip download cache (1.6 GB, shared account), the ollama Cosmos Reason 2
+  GGUF (2.1 GB) and the stray processes from the first power logger.
+- the pip-installed cuBLAS 12.9 in `.venv` (see vLLM problem 3).
+
+Disk after cleanup: 18 GB free of 57 GB. Not touched: `~/models`
+(Cosmos 3 Edge weights), `~/cosmos-server-env`, `~/hf-download-env` and the
+2026-10-07 caches in `~/.cache`, which belong to whoever set them up.
+
 ## Open items
 1. Run both Qwen models in 50 W so every model has the same mode
    (`scripts/run_orin_suite.sh orin-qwen35-4b orin-qwen35-2b`), and Cosmos
@@ -364,6 +446,6 @@ frame of a clip is decoded, and limits vLLM to 50% of the shared memory.
    which mode the headline numbers should use.
 4. Accuracy: more hazard-free footage, or balanced accuracy in the scorer.
 5. Merge in the RTX 3070 window-5 results from the other session.
-6. Cosmos Reason 2 as images vs video, in transformers and vLLM, at 720p
-   and 480p.
+6. Cosmos Reason 2 as images vs video: try `run-hf` (transformers) first,
+   which avoids vLLM's deepstack bug; or vLLM with `--enforce-eager`.
 7. Cosmos 3 Edge on the Orin, from the weights already in `~/models`.

@@ -23,6 +23,7 @@ fi
 [ -f "$RESULTS_DIR/power.log" ] && sed -i "/^$NAME /d" "$RESULTS_DIR/power.log"
 scripts/power_log.sh "$RESULTS_DIR/power.log" $$ &
 
+scripts/snapshot_env.sh "$RESULTS_DIR/$NAME.env.md" config/orin-vllm-cosmos-reason2-2b.yaml
 echo "== $NAME"
 vlm-bench run-vllm --config config/orin-vllm-cosmos-reason2-2b.yaml --videos data/videos \
   --force-extract --out "$NAME.json" "${EXTRA_ARGS[@]}"

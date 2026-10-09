@@ -16,9 +16,12 @@ export PIP_NO_CACHE_DIR=1   # the eMMC is small; don't keep a second copy of eve
 pip install -q -U pip
 # Same versions as ~/cosmos-server-env, the setup already working on this board.
 pip install -q "torch==2.10.0" "torchvision==0.25.0" --index-url "$TORCH_INDEX"
-pip install -q "nvidia-cudss-cu12==0.7.1.6"
+# --no-deps: its cuda-toolkit dependency pulls in a desktop cuBLAS 12.9, which
+# torch then loads instead of JetPack's and which fails on the Orin
+# (CUBLAS_STATUS_ALLOC_FAILED in cublasCreate on the first matmul).
+pip install -q --no-deps "nvidia-cudss-cu12==0.7.1.6"
 pip install -q -e ".[cosmos-edge]" zstandard
-python3 -c "import torch; assert torch.cuda.is_available(), 'torch has no CUDA'; print('torch', torch.__version__, 'CUDA ok')"
+python3 -c "import torch; assert torch.cuda.is_available(), 'torch has no CUDA'; x = torch.randn(64, 64, device='cuda', dtype=torch.bfloat16); assert float((x @ x).float().sum()) != 0; print('torch', torch.__version__, 'CUDA + cuBLAS ok')"
 
 echo "== ffmpeg"
 if ! command -v ffmpeg >/dev/null; then

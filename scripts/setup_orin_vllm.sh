@@ -25,16 +25,23 @@ printf 'torch==%s\ntorchvision==%s\napache-tvm-ffi==0.1.9\n' "$TORCH_VERSION" "$
 
 $PIP install -U pip
 $PIP install "torch==$TORCH_VERSION" "torchvision==$TORCHVISION_VERSION" --index-url "$INDEX"
-$PIP install "nvidia-cudss-cu12==0.7.1.6"
+# --no-deps: see setup_orin.sh; a pip cuBLAS 12.9 breaks every matmul on the Orin.
+$PIP install --no-deps "nvidia-cudss-cu12==0.7.1.6"
 $PIP install "vllm==$VLLM_VERSION" -c "$CONSTRAINTS" --index-url "$INDEX"
 # The Jetson wheel doesn't declare xgrammar, but the server imports it at
 # startup. 0.2.5.post1 is the newest that accepts apache-tvm-ffi 0.1.9.
 $PIP install "xgrammar==0.2.5.post1" -c "$CONSTRAINTS" --extra-index-url "$INDEX"
+# Not declared by the wheel either, but vLLM compiles the model through it.
+$PIP install "triton==3.6.0" -c "$CONSTRAINTS" --index-url "$INDEX"
+# vLLM's own dependencies can bring the desktop cuBLAS back; JetPack's must win.
+.venv-vllm/bin/pip uninstall -y -q nvidia-cublas-cu12 2>/dev/null || true
 
 export LD_LIBRARY_PATH="$PWD/.venv-vllm/lib/python3.10/site-packages/nvidia/cu12/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 .venv-vllm/bin/python -c "
 import torch, vllm, vllm._C, vllm.entrypoints.openai.api_server
 assert torch.cuda.is_available(), 'torch has no CUDA'
+x = torch.randn(64, 64, device='cuda', dtype=torch.bfloat16)
+assert float((x @ x).float().sum()) != 0, 'cuBLAS matmul failed'
 print('vllm', vllm.__version__, 'torch', torch.__version__, 'CUDA ok')"
 du -sh .venv-vllm
 df -h . | tail -1

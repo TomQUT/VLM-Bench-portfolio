@@ -62,12 +62,14 @@ for name in "${OLLAMA_MODELS_CONFIGS[@]}"; do
   # transformers configs (hf_vlm, e.g. images vs video) run in-process, no ollama.
   if grep -q "^hf_vlm:" "config/$name.yaml"; then
     stop_ollama
+    scripts/snapshot_env.sh "$RESULTS_DIR/$name.env.md" "config/$name.yaml"
     echo "== $name (transformers)"
     vlm-bench run-hf --config "config/$name.yaml" --videos data/videos --force-extract --out "$name.json"
     continue
   fi
 
   model=$(model_name "$name")
+  scripts/snapshot_env.sh "$RESULTS_DIR/$name.env.md" "config/$name.yaml"
   echo "== $name ($model)"
 
   # Pull only when missing, so a run needs no network once models are local.
