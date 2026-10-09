@@ -13,7 +13,10 @@ ollama:
 
 cosmos_edge:
   enabled: true
-  model_id: "nvidia/Cosmos3-Edge"
+  # The full weights are already on the board (downloaded 2026-10-07 into the
+  # shared ~/models); a local folder skips the Hugging Face login and download.
+  # Use "nvidia/Cosmos3-Edge" on any other machine.
+  model_id: "/home/nvidia/models/Cosmos3-Edge"
   max_tokens: 2048
   dtype: "bfloat16"
 

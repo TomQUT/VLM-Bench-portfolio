@@ -14,7 +14,7 @@ board.
 | Disk | 57 GB eMMC; ~25 GB free before setup, ~12 GB after |
 | Network | Wi-Fi only. The carrier board's Ethernet uses industrial gold contacts, not RJ45 |
 | Account | One shared `nvidia` login, used by other people too |
-| Not installed | Docker, ffmpeg, tmux/screen, ollama |
+| Not installed | ffmpeg, tmux/screen, ollama (Docker is installed, but the `nvidia` user wasn't in the `docker` group) |
 | Power modes | 15 W, 30 W (default at boot), 50 W, MAXN (`/etc/nvpmodel.conf`) |
 
 Everything for this benchmark lives in `~/LeHoangNamKhanh/VLM-Bench` on the
@@ -53,10 +53,13 @@ The IP changes with the network (10.0.0.11 on campus Wi-Fi, 10.0.0.12 on the
 hotspot), so check `ip -br addr show wlan0` after moving it. Download models on
 a good connection; runs are offline after that.
 
-### 3. No Docker, so the repo's Docker setup doesn't apply
-`docker-compose.yml` and both Dockerfiles assume Docker plus the NVIDIA
-container runtime. Installing them needs `sudo` and changes a shared board, so
-this deployment runs bare metal instead (`scripts/setup_orin.sh`).
+### 3. Docker looked missing, and the disk is too small for its images
+Docker 29.8 and the NVIDIA container toolkit were installed on 2026-10-07,
+but `nvidia` wasn't in the `docker` group, so every `docker` command was
+refused. `sudo usermod -aG docker nvidia` fixes that. Its storage is empty,
+and the images this repo or NVIDIA's guides use need more room than the
+board has (see vLLM below), so this deployment runs bare metal
+(`scripts/setup_orin.sh`).
 
 ### 4. NVIDIA's Jetson torch wheels need a library JetPack doesn't ship
 `torch` from `https://pypi.jetson-ai-lab.io/jp6/cu126` (2.10 and 2.11) fails
@@ -271,46 +274,80 @@ Each record stores `frame_height`, and the summary's `res` column shows it.
 Until the labels have more hazard-free windows, this measures speed only:
 accuracy can't drop when every model already answers "yes" everywhere.
 
-## vLLM (not yet run on the board)
+## Feeding the window as a video
 
-NVIDIA's recommended way to serve Cosmos Reason 2 on Orin is vLLM with their
-FP8 build, not ollama with the community Q4_K_M GGUF used above
-(<https://www.jetson-ai-lab.com/tutorials/cosmos-reason2-vlm/>). That guide
-gives setup steps but no tok/s figures. vLLM's prefill path is likely the
-bigger win, since prefill is ~75% of each Orin call.
+Cosmos-Reason2-2B is a Qwen3-VL model, and its video processor encodes
+**consecutive frames in pairs** (`temporal_patch_size = 2`): a 5-frame window
+sent as one video (padded to 6 frames) costs 3 token grids, where 5 separate
+images cost 5. Counted with the real Qwen3-VL processor (transformers 5.19):
 
-The benchmark can now talk to it: `vlm-bench run-vllm` (`vlm_bench/vllm_backend.py`)
-calls vLLM's OpenAI-compatible streaming API, records time-to-first-token as
-`prompt_eval_s` so the two engines line up, and runs the same prompts and
-windows. `scripts/run_orin_vllm.sh` adds the same power logging. It has been
-tested against a stand-in server, not a real vLLM.
+| 5-frame window | as 5 images | as 1 video | saving |
+|---|---|---|---|
+| 720p | 4,400 vision tokens | 2,640 | -40% |
+| 480p | 2,025 | 1,215 | -40% |
+| 360p | 1,100 | 660 | -40% |
 
-Needed on the board first: Docker with the NVIDIA runtime (`sudo`, ask the
-owner), an NGC API key, and ~5 GB of disk. Steps from the guide, plus a
-served model name and an image limit for 5-frame windows:
+480p video is 72% fewer tokens than the 720p images the first runs sent. This
+matches the intended design (a YOLO trigger, then the frames after it go to
+the VLM as one clip), and it's the input the model was trained on.
+
+Two defaults would have spoiled the comparison, so both video paths override
+them: the processor's pixel budget (~786k pixels for the whole clip, which
+would quietly shrink 5 frames at 720p to ~512x288) and its frame resampling.
+Frames keep their resolution (set only by `frame_height`), every frame is
+used, and the real 2 fps is passed so the frame-pair timestamps are right
+(without it the processor assumes 24 fps).
+
+Ollama can't take video, so video runs need one of:
+- **transformers** (`run-hf`, `vlm_bench/hf_vlm_backend.py`): configs
+  `orin-hf-cosmos-reason2-2b-images` / `-video`, run with
+  `scripts/run_orin_suite.sh orin-hf-cosmos-reason2-2b-images orin-hf-cosmos-reason2-2b-video`.
+  Records `vision_tokens` and time to first token.
+- **vLLM** (`run-vllm`): `config/orin-vllm-cosmos-reason2-2b.yaml` runs the
+  same windows as images, then as video. Each window is sent as a lossless
+  clip (libx264 `-qp 0`, or FFV1 when ffmpeg lacks x264), checked
+  pixel-identical to the source frames.
+
+Both use `nvidia/Cosmos-Reason2-2B` (BF16, 4.9 GB), which is gated: accept
+its licence on huggingface.co and log in once. The ollama GGUF was removed
+from the board to make room (2026-10-09).
+
+## vLLM without Docker
+
+Docker *is* installed (since 2026-10-07; add yourself with
+`sudo usermod -aG docker nvidia`), but NVIDIA's Orin vLLM image is 9.1 GB
+compressed, ~20 GB unpacked: it doesn't fit the eMMC. NVIDIA's Jetson index
+has vLLM wheels for JetPack 6 / Python 3.10 (0.16-0.20), so vLLM goes in its
+own venv instead (~4-5 GB):
 ```bash
-mkdir -p ~/Projects/CosmosReason2 && cd ~/Projects/CosmosReason2
-wget -O ngccli_arm64.zip https://api.ngc.nvidia.com/v2/resources/nvidia/ngc-apps/ngc_cli/versions/4.13.0/files/ngccli_arm64.zip
-unzip ngccli_arm64.zip && chmod u+x ngc-cli/ngc && export PATH="$PATH:$(pwd)/ngc-cli"
-ngc config set
-ngc registry model download-version "nim/nvidia/cosmos-reason2-2b:1208-fp8-static-kv8"
-docker pull ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin
-
-MODEL_PATH="$HOME/Projects/CosmosReason2/cosmos-reason2-2b_v1208-fp8-static-kv8"
-docker run --rm -it --runtime nvidia --network host --shm-size=8g \
-  --ulimit memlock=-1 --ulimit stack=67108864 \
-  -v "$MODEL_PATH:/models/cosmos-reason2:ro" \
-  -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-  ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin bash
-# inside the container:
-cd /opt/ && source venv/bin/activate
-vllm serve /models/cosmos-reason2 --served-model-name cosmos-reason2-2b \
-  --max-model-len 8192 --gpu-memory-utilization 0.8 --reasoning-parser qwen3 \
-  --limit-mm-per-prompt '{"image": 5}'
+scripts/setup_orin_vllm.sh                 # .venv-vllm: torch 2.10.0 (pinned) + cuDSS + vllm 0.20.0
+.venv-vllm/bin/hf auth login               # once, after accepting the model licence
+scripts/serve_vllm.sh                      # terminal 1: leave running
+scripts/run_orin_vllm.sh                   # terminal 2: 720p, images then video
+scripts/run_orin_vllm.sh --frame-height 480
 ```
-Then, from the repo on the board: `scripts/run_orin_vllm.sh`. Results go to
-`data/results/orin/orin-vllm-cosmos-reason2-2b.json`, tagged the same way in
-`power.log`.
+The wheel doesn't declare which torch it was built against. If
+`import vllm._C` fails with an undefined symbol, rerun setup with
+`TORCH_VERSION=2.11.0`. `serve_vllm.sh` sets `--media-io-kwargs` so every
+frame of a clip is decoded, and limits vLLM to 50% of the shared memory.
+
+## Cosmos 3 Edge
+
+- **The weights are already on the board** in `~/models/Cosmos3-Edge`
+  (downloaded 2026-10-07 with `~/cosmos-server-env`, a FastAPI setup for the
+  same model). `config/orin-cosmos-edge.yaml` points there, so it runs with
+  no Hugging Face login and no download. Treat that folder as read-only.
+- **It only loads the reasoner**: the vision encoder + 28-layer, 2048-wide
+  text model (4.87 GB in BF16). The VAE and diffusion parts aren't loaded.
+- **Video doesn't save tokens on it**: its video processor has
+  `temporal_patch_size: 1`, so each frame costs its full grid either way.
+- **Why ~44 tok/s**: decoding reads every weight once per token, and the
+  Orin's 204.8 GB/s over ~4.9 GB of BF16 weights caps it near 40-50 tok/s.
+  The only real speed-up is smaller weights (FP8 or 4-bit), which this new
+  architecture may not support in vLLM or llama.cpp yet.
+- **Output length matters more**: on the RTX 3070 it averaged 666 generated
+  tokens per call (its reasoning), which is ~15 s at 44 tok/s before any
+  prompt reading. A shorter answer is the biggest latency lever.
 
 ## Open items
 1. Run both Qwen models in 50 W so every model has the same mode
@@ -321,5 +358,6 @@ Then, from the repo on the board: `scripts/run_orin_vllm.sh`. Results go to
    which mode the headline numbers should use.
 4. Accuracy: more hazard-free footage, or balanced accuracy in the scorer.
 5. Merge in the RTX 3070 window-5 results from the other session.
-6. vLLM + FP8 Cosmos Reason 2 against ollama + Q4_K_M, same prompts and windows.
-7. Cosmos 3 Edge on the Orin: needs the Hugging Face login and ~9 GB of disk.
+6. Cosmos Reason 2 as images vs video, in transformers and vLLM, at 720p
+   and 480p.
+7. Cosmos 3 Edge on the Orin, from the weights already in `~/models`.

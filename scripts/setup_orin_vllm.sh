@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# One-time vLLM setup on the Orin without Docker: NVIDIA's Jetson vLLM wheel
+# in its own venv (.venv-vllm), so the working .venv is never touched.
+# torch is pinned with a constraints file so vLLM's dependencies can't swap it
+# for another build. If `import vllm._C` fails with an undefined symbol, the
+# wheel wants the other torch: TORCH_VERSION=2.11.0 scripts/setup_orin_vllm.sh
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+INDEX="https://pypi.jetson-ai-lab.io/jp6/cu126"
+TORCH_VERSION="${TORCH_VERSION:-2.10.0}"
+VLLM_VERSION="${VLLM_VERSION:-0.20.0}"
+case "$TORCH_VERSION" in
+  2.10.0) TORCHVISION_VERSION=0.25.0 ;;
+  2.11.0) TORCHVISION_VERSION=0.26.0 ;;
+  *) echo "no torchvision mapping for torch $TORCH_VERSION" >&2; exit 2 ;;
+esac
+
+[ -d .venv-vllm ] || python3 -m venv .venv-vllm
+PIP=".venv-vllm/bin/pip --no-cache-dir -q"
+CONSTRAINTS=$(mktemp)
+printf 'torch==%s\ntorchvision==%s\n' "$TORCH_VERSION" "$TORCHVISION_VERSION" > "$CONSTRAINTS"
+
+$PIP install -U pip
+$PIP install "torch==$TORCH_VERSION" "torchvision==$TORCHVISION_VERSION" --index-url "$INDEX"
+$PIP install "nvidia-cudss-cu12==0.7.1.6"
+$PIP install "vllm==$VLLM_VERSION" -c "$CONSTRAINTS" --index-url "$INDEX"
+
+export LD_LIBRARY_PATH="$PWD/.venv-vllm/lib/python3.10/site-packages/nvidia/cu12/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+.venv-vllm/bin/python -c "
+import torch, vllm, vllm._C
+assert torch.cuda.is_available(), 'torch has no CUDA'
+print('vllm', vllm.__version__, 'torch', torch.__version__, 'CUDA ok')"
+du -sh .venv-vllm
+df -h . | tail -1

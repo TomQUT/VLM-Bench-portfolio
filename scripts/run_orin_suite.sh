@@ -5,6 +5,7 @@
 # Cosmos 3 Edge only runs with --cosmos-edge, last, with ollama stopped.
 # Usage: scripts/run_orin_suite.sh [--cosmos-edge] [config ...]
 #   e.g. scripts/run_orin_suite.sh orin-cosmos-reason2-2b   (just that model)
+#        scripts/run_orin_suite.sh orin-hf-cosmos-reason2-2b-images orin-hf-cosmos-reason2-2b-video
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -58,6 +59,14 @@ start_ollama() {
 trap stop_ollama EXIT
 
 for name in "${OLLAMA_MODELS_CONFIGS[@]}"; do
+  # transformers configs (hf_vlm, e.g. images vs video) run in-process, no ollama.
+  if grep -q "^hf_vlm:" "config/$name.yaml"; then
+    stop_ollama
+    echo "== $name (transformers)"
+    vlm-bench run-hf --config "config/$name.yaml" --videos data/videos --force-extract --out "$name.json"
+    continue
+  fi
+
   model=$(model_name "$name")
   echo "== $name ($model)"
 

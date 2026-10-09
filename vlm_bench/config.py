@@ -34,6 +34,15 @@ DEFAULT_CONFIG = {
         "url": "http://127.0.0.1:8000",
         "models": [],
     },
+    "hf_vlm": {
+        # A transformers VLM run in-process, fed each window as N images or
+        # as one N-frame video ("images" | "video"). Gated models need the
+        # Hugging Face login that setup-cosmos-edge does.
+        "model_id": "nvidia/Cosmos-Reason2-2B",
+        "max_tokens": 512,
+        "dtype": "bfloat16",
+        "input_mode": "images",
+    },
     "cosmos_edge": {
         "enabled": True,
         "model_id": "nvidia/Cosmos3-Edge",
@@ -107,12 +116,21 @@ class OllamaConfig:
 class VllmModelSpec:
     name: str
     max_tokens: int
+    input_mode: str  # "images" | "video"
 
 
 @dataclass
 class VllmConfig:
     url: str
     models: list  # list[VllmModelSpec]
+
+
+@dataclass
+class HfVlmConfig:
+    model_id: str
+    max_tokens: int
+    dtype: str
+    input_mode: str
 
 
 @dataclass
@@ -138,6 +156,7 @@ class Config:
     paths: Paths
     ollama: OllamaConfig
     vllm: VllmConfig
+    hf_vlm: HfVlmConfig
     cosmos_edge: CosmosEdgeConfig
     benchmark: BenchmarkSettings
 
@@ -180,7 +199,16 @@ def load_config(path=None, overrides=None):
     raw_vllm = config_dict["vllm"]
     vllm = VllmConfig(
         url=raw_vllm["url"],
-        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"]) for m in raw_vllm["models"]],
+        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"], input_mode=m.get("input_mode", "images"))
+                for m in raw_vllm["models"]],
+    )
+
+    raw_hf_vlm = config_dict["hf_vlm"]
+    hf_vlm = HfVlmConfig(
+        model_id=raw_hf_vlm["model_id"],
+        max_tokens=raw_hf_vlm["max_tokens"],
+        dtype=raw_hf_vlm["dtype"],
+        input_mode=raw_hf_vlm["input_mode"],
     )
 
     raw_cosmos_edge = config_dict["cosmos_edge"]
@@ -205,6 +233,7 @@ def load_config(path=None, overrides=None):
         paths=paths,
         ollama=ollama,
         vllm=vllm,
+        hf_vlm=hf_vlm,
         cosmos_edge=cosmos_edge,
         benchmark=benchmark,
     )

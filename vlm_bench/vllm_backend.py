@@ -1,8 +1,14 @@
 """The vLLM backend: calls a running vLLM server's OpenAI-compatible chat API."""
 import base64
 import json
+import os
+import subprocess
+import tempfile
 import time
 import urllib.request
+
+# Same budget as hf_vlm_backend: video mode never downsizes frames on its own.
+VIDEO_PIXEL_BUDGET = 64 * 1280 * 736
 
 
 def _image_part(path):
@@ -11,13 +17,43 @@ def _image_part(path):
     return {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}}
 
 
-class VllmBackend:
-    """One model served by vLLM; implements warm_up(frame_paths) and call(prompt_text, frame_paths)."""
+# Lossless encodings, in order of preference; not every ffmpeg build has libx264.
+VIDEO_ENCODINGS = [
+    ("mp4", "video/mp4", ["-c:v", "libx264", "-qp", "0", "-pix_fmt", "yuv444p"]),
+    ("mkv", "video/x-matroska", ["-c:v", "ffv1"]),
+]
 
-    def __init__(self, model_name, max_tokens, server_url):
-        self.name = model_name
+
+def _video_part(frame_paths, fps):
+    """The window as one lossless clip at the extraction fps, so frame times are real."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, path in enumerate(frame_paths):
+            os.symlink(os.path.abspath(path), os.path.join(tmp, f"{i:04d}.png"))
+        for extension, mime_type, codec_args in VIDEO_ENCODINGS:
+            clip = os.path.join(tmp, f"window.{extension}")
+            encoded_ok = subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
+                 "-i", os.path.join(tmp, "%04d.png"), *codec_args, clip],
+            ).returncode == 0
+            if encoded_ok:
+                with open(clip, "rb") as clip_file:
+                    encoded = base64.b64encode(clip_file.read()).decode()
+                return {"type": "video_url", "video_url": {"url": f"data:{mime_type};base64,{encoded}"}}
+    raise RuntimeError("ffmpeg could not encode the window with libx264 or ffv1")
+
+
+class VllmBackend:
+    """One model served by vLLM; input_mode "images" sends N images, "video" one N-frame clip."""
+
+    def __init__(self, model_name, max_tokens, server_url, input_mode="images", fps=2):
+        if input_mode not in ("images", "video"):
+            raise ValueError(f"input_mode must be 'images' or 'video', got {input_mode!r}")
+        self.name = f"{model_name} ({input_mode})"
+        self.model_name = model_name
         self.max_tokens = max_tokens
         self.server_url = server_url.rstrip("/")
+        self.input_mode = input_mode
+        self.fps = fps
 
     def warm_up(self, frame_paths):
         # The server loads the model at startup; this pays the first-request
@@ -41,14 +77,18 @@ class VllmBackend:
             "gen_tokens": gen_tokens,
             "gen_s": round(gen_s, 2),
             "tok_per_s": tok_per_s,
-            "extra_note": f"({raw['finish_reason']})",
+            "input_mode": self.input_mode,
+            "extra_note": f"{self.input_mode} ({raw['finish_reason']})",
         }
 
     def _stream(self, prompt_text, frame_paths, max_tokens, timeout_s):
+        if self.input_mode == "video":
+            media = [_video_part(frame_paths, self.fps)]
+        else:
+            media = [_image_part(p) for p in frame_paths]
         payload = {
-            "model": self.name,
-            "messages": [{"role": "user", "content": [_image_part(p) for p in frame_paths]
-                          + [{"type": "text", "text": prompt_text}]}],
+            "model": self.model_name,
+            "messages": [{"role": "user", "content": media + [{"type": "text", "text": prompt_text}]}],
             "max_tokens": max_tokens,
             "temperature": 0,
             "seed": 42,
@@ -57,6 +97,13 @@ class VllmBackend:
             # Matches the ollama backend's think=False.
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        if self.input_mode == "video":
+            # Every frame of the clip, at its own resolution (the server also
+            # needs --media-io-kwargs '{"video": {"num_frames": -1}}').
+            payload["mm_processor_kwargs"] = {
+                "do_sample_frames": False,
+                "size": {"shortest_edge": 128 * 32 * 32, "longest_edge": VIDEO_PIXEL_BUDGET},
+            }
         request = urllib.request.Request(
             f"{self.server_url}/v1/chat/completions", data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json"},
