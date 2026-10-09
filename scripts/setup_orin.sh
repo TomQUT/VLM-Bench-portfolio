@@ -12,6 +12,7 @@ OLLAMA_RELEASE="https://github.com/ollama/ollama/releases/latest/download"
 
 echo "== Python venv"
 [ -d .venv ] || python3 -m venv .venv
+export PIP_NO_CACHE_DIR=1   # the eMMC is small; don't keep a second copy of every wheel
 pip install -q -U pip
 # Same versions as ~/cosmos-server-env, the setup already working on this board.
 pip install -q "torch==2.10.0" "torchvision==0.25.0" --index-url "$TORCH_INDEX"
@@ -36,6 +37,9 @@ with open(sys.argv[1], 'rb') as f, zstandard.ZstdDecompressor().stream_reader(f)
     tarfile.open(fileobj=z, mode='r|').extractall(sys.argv[2])" "ollama/$asset" ollama
     rm "ollama/$asset"
   done
+  # The generic arm64 archive also ships CUDA builds for desktop/server GPUs;
+  # the Orin only uses cuda_jetpack6, so drop the rest (~2.1 GB).
+  rm -rf ollama/lib/ollama/cuda_v12 ollama/lib/ollama/cuda_v13
 fi
 ollama --version 2>/dev/null || true
 

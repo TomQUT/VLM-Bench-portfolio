@@ -2,14 +2,14 @@
 # One-time vLLM setup on the Orin without Docker: NVIDIA's Jetson vLLM wheel
 # in its own venv (.venv-vllm), so the working .venv is never touched.
 # torch is pinned with a constraints file so vLLM's dependencies can't swap it
-# for another build. If `import vllm._C` fails with an undefined symbol, the
-# wheel wants the other torch: TORCH_VERSION=2.11.0 scripts/setup_orin_vllm.sh
+# for another build. vllm 0.20.0's Jetson wheel is built against torch 2.11
+# (with 2.10, `import vllm._C` fails: undefined symbol c10::MessageLogger).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 INDEX="https://pypi.jetson-ai-lab.io/jp6/cu126"
-TORCH_VERSION="${TORCH_VERSION:-2.10.0}"
+TORCH_VERSION="${TORCH_VERSION:-2.11.0}"
 VLLM_VERSION="${VLLM_VERSION:-0.20.0}"
 case "$TORCH_VERSION" in
   2.10.0) TORCHVISION_VERSION=0.25.0 ;;
@@ -18,7 +18,7 @@ case "$TORCH_VERSION" in
 esac
 
 [ -d .venv-vllm ] || python3 -m venv .venv-vllm
-PIP=".venv-vllm/bin/pip --no-cache-dir -q"
+PIP=".venv-vllm/bin/pip --no-cache-dir --progress-bar on"
 CONSTRAINTS=$(mktemp)
 printf 'torch==%s\ntorchvision==%s\n' "$TORCH_VERSION" "$TORCHVISION_VERSION" > "$CONSTRAINTS"
 

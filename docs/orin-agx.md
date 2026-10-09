@@ -320,15 +320,18 @@ compressed, ~20 GB unpacked: it doesn't fit the eMMC. NVIDIA's Jetson index
 has vLLM wheels for JetPack 6 / Python 3.10 (0.16-0.20), so vLLM goes in its
 own venv instead (~4-5 GB):
 ```bash
-scripts/setup_orin_vllm.sh                 # .venv-vllm: torch 2.10.0 (pinned) + cuDSS + vllm 0.20.0
+scripts/setup_orin_vllm.sh                 # .venv-vllm: torch 2.11.0 (pinned) + cuDSS + vllm 0.20.0
 .venv-vllm/bin/hf auth login               # once, after accepting the model licence
 scripts/serve_vllm.sh                      # terminal 1: leave running
 scripts/run_orin_vllm.sh                   # terminal 2: 720p, images then video
 scripts/run_orin_vllm.sh --frame-height 480
 ```
-The wheel doesn't declare which torch it was built against. If
-`import vllm._C` fails with an undefined symbol, rerun setup with
-`TORCH_VERSION=2.11.0`. `serve_vllm.sh` sets `--media-io-kwargs` so every
+The wheel doesn't declare which torch it was built against; it's **2.11**.
+With torch 2.10 (what the main `.venv` uses), `import vllm._C` fails with
+`undefined symbol: _ZN3c1013MessageLoggerC1ENS_14SourceLocationEib`. With
+2.11.0 + torchvision 0.26.0: `vllm 0.20.0 torch 2.11.0 cuda True Orin`. The
+venv is 5.9 GB. If the board's clock is wrong (after any reboot), download
+wheels on another machine and `pip install --no-deps --no-index` the files. `serve_vllm.sh` sets `--media-io-kwargs` so every
 frame of a clip is decoded, and limits vLLM to 50% of the shared memory.
 
 ## Cosmos 3 Edge
