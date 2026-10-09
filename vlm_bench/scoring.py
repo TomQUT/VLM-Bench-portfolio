@@ -55,9 +55,35 @@ def last_frame_number(window_frames):
     return int(match.group(1))
 
 
+def first_frame_number(window_frames):
+    """"frame-0001.png" -> 1, from the first frame in the window."""
+    match = FRAME_NUM_RE.search(window_frames[0])
+    if not match:
+        raise ValueError(f"Can't find a frame number in {window_frames[0]!r}")
+    return int(match.group(1))
+
+
 def frame_time_s(frame_number, fps):
     """1-indexed frame number -> seconds from clip start."""
     return (frame_number - 1) / fps
+
+
+def window_midpoint_s(window_frames, fps):
+    """The time halfway between a window's first and last frame.
+
+    Using the midpoint (not the last frame) keeps the hazard/no-hazard
+    boundary symmetric as window_size changes. The old last-frame rule
+    meant a wider window only had to reach *into* the hazard period with
+    its final frame to count as fully positive — so widening the window
+    mechanically converted "before onset" windows into "hazard" windows
+    without the window's content actually changing, biasing accuracy
+    upward for no model-quality reason. The midpoint rule instead asks
+    "is at least half of what this window shows at or after onset" —
+    the same question regardless of how many frames are in the window.
+    """
+    start_s = frame_time_s(first_frame_number(window_frames), fps)
+    end_s = frame_time_s(last_frame_number(window_frames), fps)
+    return (start_s + end_s) / 2
 
 
 def is_hazard_window(video, window_frames, labels, fps):
@@ -66,10 +92,10 @@ def is_hazard_window(video, window_frames, labels, fps):
     if clip_label is None or clip_label["onset_s"] is None:
         return False  # unlabeled or no-hazard clip: every window is a true negative
 
-    window_end_s = frame_time_s(last_frame_number(window_frames), fps)
-    if window_end_s < clip_label["onset_s"]:
+    midpoint_s = window_midpoint_s(window_frames, fps)
+    if midpoint_s < clip_label["onset_s"]:
         return False
-    if clip_label["end_s"] is not None and window_end_s >= clip_label["end_s"]:
+    if clip_label["end_s"] is not None and midpoint_s >= clip_label["end_s"]:
         return False
     return True
 
