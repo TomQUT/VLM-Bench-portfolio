@@ -27,6 +27,7 @@ def json_prompt(frame_count):
         "<output_format>\n"
         "Reply with ONLY a JSON object, no other text, matching exactly this schema:\n"
         '{"hazard_present": true|false, '
+        '"hazard_probability": <float 0.0-1.0>, '
         '"hazard_type": "<one of: struck_by, caught_in_between, proximity_to_plant, '
         'fall_from_height, ppe_violation, vehicle_collision, none>", '
         '"persons_at_risk": <integer>, '
@@ -41,7 +42,14 @@ def json_prompt(frame_count):
         "or contact is imminent.\n"
         "medium: a worker is near active machinery with no closing motion.\n"
         "low: no hazard.\n"
-        "</severity_guide>"
+        "</severity_guide>\n"
+        "<confidence_guide>\n"
+        "hazard_probability is YOUR OWN calibrated estimate that hazard_present is true, not a "
+        "restatement of hazard_present as 0.0 or 1.0. 0.5 means genuinely unsure; use the full "
+        "range. It should agree with hazard_present (>=0.5 when true, <0.5 when false) but reflect "
+        "how confident you actually are: a clear-cut case should be near 0.0 or 1.0, an ambiguous "
+        "one nearer 0.5.\n"
+        "</confidence_guide>"
     )
 
 

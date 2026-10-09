@@ -147,7 +147,10 @@ class CosmosEdgeBackend:
         torch.cuda.synchronize()
         start = time.time()
         with torch.no_grad():
-            output_ids = self.model.generate(**inputs, max_new_tokens=max_tokens)
+            # Greedy decoding, explicitly — don't rely on the checkpoint's default
+            # generation_config, which may ship do_sample=True. Matches the ollama
+            # backend's temperature=0: same input should give the same call out.
+            output_ids = self.model.generate(**inputs, max_new_tokens=max_tokens, do_sample=False)
         torch.cuda.synchronize()
         return output_ids, time.time() - start
 

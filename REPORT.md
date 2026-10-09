@@ -24,7 +24,7 @@ Last updated 2026-10-07. Model: `qwen3.5:4b`. Hardware: RTX 3070 (8 GB) in a Ryz
 | Prompts | `open` (free text) and `json` (fixed schema), see `vlm_bench/prompts.py` |
 | Settings | `max_tokens` 512, temperature 0, seed 42 |
 | Calls | 3 clips × 18 windows × 2 prompts = 108 |
-| Raw results | `rtx3070_3videos_window_results.json` |
+| Raw results | `data/results/rtx3070/legacy/docker_3clips_qwen354b.json` |
 
 ## 2. Latency and throughput
 
@@ -51,8 +51,8 @@ The open prompt produces about 2.5 times the tokens of the JSON prompt, so it ta
 
 | Run | open mean (s) | json mean (s) | json parsed |
 |---|---|---|---|
-| Native WSL (`rtx3070_window_results.json`) | 4.78 | 3.04 | 18/18 |
-| Docker (`rtx3070_docker_window_results.json`) | 4.59 | 3.05 | 18/18 |
+| Native WSL (`data/results/rtx3070/legacy/native_single_clip.json`) | 4.78 | 3.04 | 18/18 |
+| Docker (`data/results/rtx3070/legacy/docker_single_clip.json`) | 4.59 | 3.05 | 18/18 |
 
 These two match within noise, so the Docker path adds no measurable latency for this workload.
 
@@ -85,7 +85,7 @@ What it does not show:
 
 ## 4b. Second model: `gemma4:e4b`
 
-Same clips, windows, prompts, and settings as above, run through the Docker path on the RTX 3070 (`config/orin-docker-gemma4-e4b.yaml`). Raw results: `rtx3070_gemma4_e4b_3videos_window_results.json`.
+Same clips, windows, prompts, and settings as above, run through the Docker path on the RTX 3070 (`config/orin-docker-gemma4-e4b.yaml`). Raw results: `data/results/rtx3070/legacy/docker_3clips_gemma4_e4b.json`.
 
 **Latency and throughput** (108 calls, 108 ok, no truncation)
 
@@ -116,11 +116,11 @@ What this shows:
 What it does not show:
 - Which model is right. Neither model has been scored against labels, so the difference could be either model being wrong. Hazard-onset labels are needed to settle this, and they are the next step.
 
-**Context check.** The earlier gemma run used ollama's default context. It was rerun with `num_ctx` fixed at 8192 (`rtx3070_gemma4_e4b_ctx8192_window_results.json`). All 108 responses are identical to the default run, and latency is unchanged. The default context was not limiting gemma, and more context does not change its answers.
+**Context check.** The earlier gemma run used ollama's default context. It was rerun with `num_ctx` fixed at 8192 (`data/results/rtx3070/legacy/docker_3clips_gemma4_e4b_ctx8192.json`). All 108 responses are identical to the default run, and latency is unchanged. The default context was not limiting gemma, and more context does not change its answers.
 
 ## 4c. Cosmos-Reason2-2B (community Q4_K_M GGUF, via ollama)
 
-Same clips, windows, prompts, and settings as above, on the RTX 3070, `num_ctx` 8192. Raw results: `rtx3070_cosmos_reason2_2b_3videos_window_results.json`. The model is a quantised community build, so it is not NVIDIA's official checkpoint.
+Same clips, windows, prompts, and settings as above, on the RTX 3070, `num_ctx` 8192. Raw results: `data/results/rtx3070/legacy/docker_3clips_cosmos_reason2_2b.json`. The model is a quantised community build, so it is not NVIDIA's official checkpoint.
 
 **Latency and throughput** (108 calls, 108 ok)
 
@@ -174,7 +174,7 @@ Across the 18 windows: `hazard_present` true 14, severity low 5, medium 5, high 
 
 Current reference. Each model ran after an Ollama restart, with frames re-extracted and a blank warm-up frame, so no cached state carried over. Prompt processing was 0.9 to 1.4 s on every call. Sections 4 to 4d predate the warm-up fix and the severity guide, so use this section for comparison.
 
-This run uses the JSON prompt with a `<severity_guide>` block. Before the guide, the same XML prompt rated a worker between an auger and a wall as medium and stable. Raw results: `rtx3070_suite_*_results.json`.
+This run uses the JSON prompt with a `<severity_guide>` block. Before the guide, the same XML prompt rated a worker between an auger and a wall as medium and stable. Raw results: `data/results/rtx3070/{qwen35-2b,qwen35-4b,cosmos-reason2-2b,cosmos-edge}.json`.
 
 Every model: 3 clips, 18 windows, both prompts, 108 calls, `num_ctx` 8192.
 
@@ -227,9 +227,9 @@ Auger clip
 
 | Run | Clips | Runtime | Results file |
 |---|---|---|---|
-| This report | 3 | Docker, `ollama` sidecar on GPU | `rtx3070_3videos_window_results.json` |
-| Native, single clip | 1 | Host ollama, GPU | `rtx3070_window_results.json` |
-| Docker, single clip | 1 | Docker, GPU | `rtx3070_docker_window_results.json` |
+| This report | 3 | Docker, `ollama` sidecar on GPU | `data/results/rtx3070/legacy/docker_3clips_qwen354b.json` |
+| Native, single clip | 1 | Host ollama, GPU | `data/results/rtx3070/legacy/native_single_clip.json` |
+| Docker, single clip | 1 | Docker, GPU | `data/results/rtx3070/legacy/docker_single_clip.json` |
 
 Commands:
 

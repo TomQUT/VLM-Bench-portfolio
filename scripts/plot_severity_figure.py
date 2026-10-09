@@ -8,10 +8,10 @@ import matplotlib.pyplot as plt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODELS = [
-    ("Cosmos Reason 2 2B", "rtx3070_suite_cosmos_reason2_2b_results.json"),
-    ("qwen3.5:2b", "rtx3070_suite_qwen35_2b_results.json"),
-    ("qwen3.5:4b", "rtx3070_suite_qwen35_4b_results.json"),
-    ("Cosmos 3 Edge", "rtx3070_suite_cosmos_edge_results.json"),
+    ("Cosmos Reason 2 2B", "data/results/rtx3070/cosmos-reason2-2b.json"),
+    ("qwen3.5:2b", "data/results/rtx3070/qwen35-2b.json"),
+    ("qwen3.5:4b", "data/results/rtx3070/qwen35-4b.json"),
+    ("Cosmos 3 Edge", "data/results/rtx3070/cosmos-edge.json"),
 ]
 LEVELS = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 LEVEL_NAMES = ["low", "medium", "high", "critical"]
