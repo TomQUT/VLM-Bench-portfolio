@@ -20,16 +20,20 @@ esac
 [ -d .venv-vllm ] || python3 -m venv .venv-vllm
 PIP=".venv-vllm/bin/pip --no-cache-dir --progress-bar on"
 CONSTRAINTS=$(mktemp)
-printf 'torch==%s\ntorchvision==%s\n' "$TORCH_VERSION" "$TORCHVISION_VERSION" > "$CONSTRAINTS"
+# apache-tvm-ffi: vllm 0.20.0 pins 0.1.9 (FlashInfer uses it).
+printf 'torch==%s\ntorchvision==%s\napache-tvm-ffi==0.1.9\n' "$TORCH_VERSION" "$TORCHVISION_VERSION" > "$CONSTRAINTS"
 
 $PIP install -U pip
 $PIP install "torch==$TORCH_VERSION" "torchvision==$TORCHVISION_VERSION" --index-url "$INDEX"
 $PIP install "nvidia-cudss-cu12==0.7.1.6"
 $PIP install "vllm==$VLLM_VERSION" -c "$CONSTRAINTS" --index-url "$INDEX"
+# The Jetson wheel doesn't declare xgrammar, but the server imports it at
+# startup. 0.2.5.post1 is the newest that accepts apache-tvm-ffi 0.1.9.
+$PIP install "xgrammar==0.2.5.post1" -c "$CONSTRAINTS" --extra-index-url "$INDEX"
 
 export LD_LIBRARY_PATH="$PWD/.venv-vllm/lib/python3.10/site-packages/nvidia/cu12/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 .venv-vllm/bin/python -c "
-import torch, vllm, vllm._C
+import torch, vllm, vllm._C, vllm.entrypoints.openai.api_server
 assert torch.cuda.is_available(), 'torch has no CUDA'
 print('vllm', vllm.__version__, 'torch', torch.__version__, 'CUDA ok')"
 du -sh .venv-vllm
