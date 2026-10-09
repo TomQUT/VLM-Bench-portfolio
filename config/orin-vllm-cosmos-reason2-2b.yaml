@@ -1,0 +1,27 @@
+# Cosmos-Reason2-2B, NVIDIA's FP8 build, served by vLLM in the jetson-ai-lab
+# container (see docs/orin-agx.md for starting the server). Same window,
+# max_tokens and prompts as config/orin-cosmos-reason2-2b.yaml (ollama, Q4_K_M
+# GGUF), so the two engines compare like for like.
+#   vlm-bench run-vllm --config config/orin-vllm-cosmos-reason2-2b.yaml --videos data/videos
+platform: orin
+
+paths:
+  root: "./data"
+  results_dir: "./data/results/orin"
+
+ollama:
+  models: []
+
+vllm:
+  url: "http://127.0.0.1:8000"
+  models:
+    - name: "cosmos-reason2-2b"   # must match the server's --served-model-name
+      max_tokens: 512
+
+cosmos_edge:
+  enabled: false
+
+benchmark:
+  fps: 2
+  window_size: 5
+  stride: 1

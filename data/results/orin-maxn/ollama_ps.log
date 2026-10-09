@@ -1,0 +1,6 @@
+== orin-qwen35-4b
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen3.5:4b    d8b0f5e9760c    3.3 GB    100% GPU     8192       llamacpp    9 minutes from now    
+== orin-qwen35-2b
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen3.5:2b    0689d44085e0    2.5 GB    100% GPU     8192       llamacpp    9 minutes from now    

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the benchmark against a vLLM server that is already up on port 8000
+# (see docs/orin-agx.md), with the same power logging as run_orin_suite.sh.
+# Usage: scripts/run_orin_vllm.sh [config, default: orin-vllm-cosmos-reason2-2b]
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+source scripts/orin_env.sh
+
+NAME="${1:-orin-vllm-cosmos-reason2-2b}"
+RESULTS_DIR="data/results/orin"
+
+mkdir -p "$RESULTS_DIR"
+exec > >(tee -a "$RESULTS_DIR/suite.log") 2>&1
+
+if ! curl -fsS http://127.0.0.1:8000/v1/models >/dev/null; then
+  echo "No vLLM server on port 8000; start it first (docs/orin-agx.md)." >&2
+  exit 1
+fi
+
+[ -f "$RESULTS_DIR/power.log" ] && sed -i "/^$NAME /d" "$RESULTS_DIR/power.log"
+scripts/power_log.sh "$RESULTS_DIR/power.log" $$ &
+
+echo "== $NAME"
+vlm-bench run-vllm --config "config/$NAME.yaml" --videos data/videos --force-extract --out "$NAME.json"
+echo "Done. Results are in $RESULTS_DIR/."

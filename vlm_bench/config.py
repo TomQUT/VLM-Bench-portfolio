@@ -28,6 +28,12 @@ DEFAULT_CONFIG = {
             {"name": "qwen3.5:4b", "max_tokens": 512, "num_ctx": 8192},
         ],
     },
+    "vllm": {
+        # A vLLM server you start separately (see docs/orin-agx.md); `run-vllm`
+        # only talks to it. Each name must match the server's --served-model-name.
+        "url": "http://127.0.0.1:8000",
+        "models": [],
+    },
     "cosmos_edge": {
         "enabled": True,
         "model_id": "nvidia/Cosmos3-Edge",
@@ -96,6 +102,18 @@ class OllamaConfig:
 
 
 @dataclass
+class VllmModelSpec:
+    name: str
+    max_tokens: int
+
+
+@dataclass
+class VllmConfig:
+    url: str
+    models: list  # list[VllmModelSpec]
+
+
+@dataclass
 class CosmosEdgeConfig:
     enabled: bool
     model_id: str
@@ -116,6 +134,7 @@ class Config:
     platform: str
     paths: Paths
     ollama: OllamaConfig
+    vllm: VllmConfig
     cosmos_edge: CosmosEdgeConfig
     benchmark: BenchmarkSettings
 
@@ -155,6 +174,12 @@ def load_config(path=None, overrides=None):
         models=ollama_models,
     )
 
+    raw_vllm = config_dict["vllm"]
+    vllm = VllmConfig(
+        url=raw_vllm["url"],
+        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"]) for m in raw_vllm["models"]],
+    )
+
     raw_cosmos_edge = config_dict["cosmos_edge"]
     cosmos_edge = CosmosEdgeConfig(
         enabled=raw_cosmos_edge["enabled"],
@@ -175,6 +200,7 @@ def load_config(path=None, overrides=None):
         platform=platform_name,
         paths=paths,
         ollama=ollama,
+        vllm=vllm,
         cosmos_edge=cosmos_edge,
         benchmark=benchmark,
     )

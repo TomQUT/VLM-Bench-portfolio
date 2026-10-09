@@ -1,0 +1,304 @@
+# Jetson AGX Orin: deployment notes, quirks and first results
+
+What it took to run the benchmark on the lab's Jetson AGX Orin, what broke,
+and what the first runs show. Written 2026-10-09 from the first session on the
+board.
+
+## The board
+
+| | |
+|---|---|
+| Module | Jetson AGX Orin 64GB (`/proc/device-tree/model`) |
+| Software | L4T R36.4.4 = JetPack 6.2.1, CUDA 12.6, Python 3.10.12 |
+| Memory | 61 GiB shared CPU/GPU |
+| Disk | 57 GB eMMC; ~25 GB free before setup, ~12 GB after |
+| Network | Wi-Fi only. The carrier board's Ethernet uses industrial gold contacts, not RJ45 |
+| Account | One shared `nvidia` login, used by other people too |
+| Not installed | Docker, ffmpeg, tmux/screen, ollama |
+| Power modes | 15 W, 30 W (default at boot), 50 W, MAXN (`/etc/nvpmodel.conf`) |
+
+Everything for this benchmark lives in `~/LeHoangNamKhanh/VLM-Bench` on the
+board and needs no `sudo`: a Python venv, ollama's Jetson build, the ollama
+models and the Hugging Face cache all sit inside that folder.
+
+## Quirks, and what to do about each
+
+### 1. The clock resets to 1970 on every boot
+The board has no working RTC backup battery (`RTC time: 1970-02-20` after a
+reboot), and its time sync is pointed at `1.pool.ntp.org`, which doesn't
+resolve on the networks tried. With the clock wrong, **every HTTPS download
+fails** (`x509: certificate ... is not yet valid`): pip, ollama pulls,
+Hugging Face, GitHub.
+
+- `ntp.ubuntu.com` does answer. Permanent fix (needs `sudo`, run once):
+  ```bash
+  sudo mkdir -p /etc/systemd/timesyncd.conf.d
+  printf '[Time]\nNTP=ntp.ubuntu.com time.cloudflare.com\n' | sudo tee /etc/systemd/timesyncd.conf.d/ntp-servers.conf
+  sudo systemctl restart systemd-timesyncd
+  timedatectl   # want: System clock synchronized: yes
+  ```
+- Quick fix when NTP is blocked (the campus Wi-Fi appeared to block it): plain HTTP
+  still works, so take the time from a web server's `Date` header:
+  ```bash
+  sudo date -s "$(curl -sI http://google.com | grep -i '^date:' | cut -d' ' -f2-)"
+  ```
+- A benchmark run itself doesn't need the right time once the models are
+  downloaded: call timings are differences, and `run_orin_suite.sh` only pulls
+  models that are missing.
+
+### 2. Wi-Fi is weak and the IP changes
+On the campus Wi-Fi the board sat at -79 dBm (link quality 31/70): downloads fell from
+8 MB/s to ~100 KB/s and SSH dropped. A phone hotspot gave -51 dBm and 7+ MB/s.
+The IP changes with the network (10.0.0.11 on campus Wi-Fi, 10.0.0.12 on the
+hotspot), so check `ip -br addr show wlan0` after moving it. Download models on
+a good connection; runs are offline after that.
+
+### 3. No Docker, so the repo's Docker setup doesn't apply
+`docker-compose.yml` and both Dockerfiles assume Docker plus the NVIDIA
+container runtime. Installing them needs `sudo` and changes a shared board, so
+this deployment runs bare metal instead (`scripts/setup_orin.sh`).
+
+### 4. NVIDIA's Jetson torch wheels need a library JetPack doesn't ship
+`torch` from `https://pypi.jetson-ai-lab.io/jp6/cu126` (2.10 and 2.11) fails
+with `ImportError: libcudss.so.0`. The setup that works, copied from the
+already-working `~/cosmos-server-env` on the board:
+- `torch==2.10.0`, `torchvision==0.25.0` from that index
+- `nvidia-cudss-cu12==0.7.1.6` from PyPI
+- its folder on `LD_LIBRARY_PATH` (`scripts/orin_env.sh` sets this)
+
+Result: `torch 2.10.0, cuda available: True, device: Orin`.
+
+### 5. Ollama without sudo
+Ollama's installer needs `sudo` and installs a board-wide service. Instead,
+`setup_orin.sh` unpacks the release archives into `./ollama`:
+`ollama-linux-arm64.tar.zst` plus `ollama-linux-arm64-jetpack6.tar.zst`
+(v0.40.2). It uses Python's `zstandard` to unpack, in case `zstd` is missing.
+`orin_env.sh` runs it on **port 11435**, with models in `./ollama/models`, so
+it can't clash with anyone else's ollama on 11434. Its log confirms it found
+the GPU:
+```
+inference compute ... library=CUDA compute=8.7 description=Orin libdirs=ollama,cuda_jetpack6
+load_tensors: offloaded 33/33 layers to GPU
+```
+Harmless warnings: `failed to hydrate cloud model show cache` (ollama trying
+to reach its online catalogue) and `could not connect to a running Ollama
+instance` from `ollama --version` when the server isn't up.
+
+### 6. No ffmpeg
+`setup_orin.sh` installs `imageio-ffmpeg` (a static ffmpeg 7.0.2) into the venv
+and links it as `.venv/bin/ffmpeg`.
+
+### 7. Power modes cap clocks; they don't measure watts
+The mode names are design budgets, enforced with fixed clock and core limits
+(from `/etc/nvpmodel.conf`):
+
+| Mode | GPU max clock | GPU TPCs on | Note |
+|---|---|---|---|
+| 15 W | 408 MHz | 3 of 8 | |
+| 30 W | 612 MHz | 4 of 8 | **default at boot**; the first run was accidentally in this mode |
+| 50 W | 816 MHz | 8 of 8 | |
+| MAXN | uncapped (1.3 GHz) | 8 of 8 | **no power budget at all** |
+
+`nvpmodel -m <id>` persists across reboots; `jetson_clocks` (locks clocks at
+the mode's max) does not, so rerun it after a reboot. Check with `nvpmodel -q`.
+Changing modes affects everyone on the board.
+
+### 8. MAXN trips the over-current protection
+In MAXN the hardware over-current throttle fired **37 times** during the two
+Qwen runs (`/sys/class/hwmon/hwmon6/oc3_event_cnt`, with `oc3_throt_en = 1`;
+the desktop shows "System throttled due to over-current"). This is a hardware
+clock cut that the devfreq GPU clock reading does **not** show, and the spikes
+are shorter than tegrastats' 500 ms samples, so the power log never shows more
+than ~46 W. In 50 W mode the same counter stayed at **0** for a whole run.
+`power_log.sh` now records the counter on every sample, and `summary.py`
+reports the number of events per model (`oc` column).
+
+### 9. Thermals
+This carrier board's first passive (throttling) trip point is **70 °C**
+(cpu/gpu zones), lower than NVIDIA's dev kit; 99 °C is heavy throttling and
+104 °C shutdown. The fan already ran at 100% (`pwm1 = 255`). Observed maxima:
+64 °C in MAXN, 58 °C in 50 W, so no thermal throttling. Temperature climbs
+over a run (55 → 62 °C over 18 min for qwen3.5:4b) and carries over into the
+next model (qwen3.5:2b started at 62 °C), so let the board cool to ~55 °C
+between modes for comparable starts.
+
+### 10. Smaller gotchas
+- `pkill -f <pattern>` over SSH can kill the SSH command itself when the
+  pattern appears in it; use `pkill -f "[r]un_orin_suite.sh"`.
+- Don't overwrite a bash script while it's running: bash reads scripts as it
+  goes, so the run can break.
+- The `!` prefix in Claude Code has no terminal, so `sudo` password prompts
+  fail there; run `sudo` in a real terminal on the board.
+- Paste commands one line at a time; two lines merged into one gave
+  `cd: too many arguments`.
+
+## How to run it
+
+One-time setup on the board (downloads ~2.5 GB, then ~8 GB of models):
+```bash
+cd ~/LeHoangNamKhanh/VLM-Bench
+scripts/setup_orin.sh            # venv + CUDA torch + ollama + ffmpeg; must print "CUDA ok"
+source scripts/orin_env.sh
+ollama serve &                   # only for pulling
+ollama pull qwen3.5:4b
+ollama pull qwen3.5:2b
+ollama pull hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M
+kill %1
+```
+
+Each run:
+```bash
+sudo nvpmodel -m 3 && sudo jetson_clocks   # pick the mode first: 0 = MAXN, 3 = 50 W
+scripts/run_orin_suite.sh                  # all three ollama models
+scripts/run_orin_suite.sh orin-cosmos-reason2-2b   # or just the named ones
+scripts/run_orin_suite.sh --cosmos-edge    # also Cosmos 3 Edge (needs the HF login first)
+```
+The suite restarts ollama before each model, skips downloads for models that
+are already there, and writes to `data/results/orin/`:
+
+| File | Contents |
+|---|---|
+| `orin-<model>.json` | one record per call: response, wall time, prompt/generation tokens and times |
+| `power.log` | every 500 ms: model tag, GPU clock, over-current count, tegrastats line |
+| `power.log.info` | power mode and GPU max clock at the start of each run |
+| `ollama_ps.log` | `ollama ps` after each model; must say `100% GPU` |
+| `suite.log` | console output |
+
+The run takes ~15–20 min per model at window size 5 (96 calls). Move
+`data/results/orin` aside before switching power mode, or the next run's files
+will mix with it.
+
+Watching it from the board:
+```bash
+cd ~/LeHoangNamKhanh/VLM-Bench/data/results/orin
+tail -f suite.log
+tail -f power.log
+cat ollama_ps.log
+tegrastats
+```
+
+Summaries and figures, on any machine with the results copied over:
+```bash
+scp -r nvidia@<orin-ip>:LeHoangNamKhanh/VLM-Bench/data/results/orin data/results/orin-50w
+python3 -m vlm_bench.summary data/results/rtx3070 data/results/orin-maxn data/results/orin-50w
+python3 -m vlm_bench.scoring --labels labels/clips.csv data/results/orin-50w/*.json
+python3 scripts/plot_power_figure.py data/results/orin-50w     # needs matplotlib
+```
+
+## First results (window size 5, fps 2, stride 1)
+
+Data: `data/results/orin-maxn/`, `data/results/orin-50w/`, combined table in
+`data/results/summary.csv`. Figures: `figures/orin-maxn_*.png`,
+`figures/orin-50w_*.png`.
+
+| Board / mode | Model | s per call (json / open) | gen tok/s | avg W | peak W* | J per call | max °C | over-current events |
+|---|---|---|---|---|---|---|---|---|
+| Orin MAXN | qwen3.5:4b | 11.0 / 15.3 | 32.1 | 40.2 | 45.5 | 529 | 61.9 | 37 across both Qwen runs |
+| Orin MAXN | qwen3.5:2b | 6.8 / 9.2 | 48.5 | 38.0 | 43.9 | 304 | 64.0 | (see above) |
+| Orin 50 W | Cosmos-Reason2-2B Q4_K_M | 12.6 / 10.2 | 46.1 | 22.2 | 29.5 | 253 | 57.8 | **0** |
+| RTX 3070 (window 3) | qwen3.5:4b | 3.2 / 5.3 | 84.6 | – | – | – | – | – |
+| RTX 3070 (window 3) | qwen3.5:2b | 2.3 / 3.5 | 108.3 | – | – | – | – | – |
+| RTX 3070 (window 3) | Cosmos-Reason2-2B Q4_K_M | 2.6 / 2.5 | 175.1 | – | – | – | – | – |
+
+\* Highest 500 ms sample. Module power = VDD_GPU_SOC + VDD_CPU_CV + VIN_SYS_5V0,
+so it excludes the carrier board, fan and Wi-Fi; energy per call = mean
+module power × mean call time. Every call succeeded (96/96 per model), and
+every ollama model ran 100% on the GPU.
+
+**Not yet comparable across rows:** the Qwen models ran in MAXN and Cosmos
+Reason 2 in 50 W, and the RTX 3070 rows are window size 3. The RTX 3070's
+window-5 results exist in another session and haven't been pushed yet.
+
+### Accuracy at window size 5 is not measuring anything yet
+At window size 5 only **6 of 48** windows are hazard-free under the labels in
+`labels/clips.csv`, and **no model ever answered "no hazard"**:
+
+| Model | said yes | said no | unparsed |
+|---|---|---|---|
+| qwen3.5:4b (MAXN) | 48 | 0 | 0 |
+| qwen3.5:2b (MAXN) | 48 | 0 | 0 |
+| Cosmos-Reason2-2B (50 W) | 45 | 0 | 3 (hit the 512-token cap) |
+
+So the accuracy/F1 in the summary (0.88/0.93, 0.91/0.95) is the share of
+hazard windows, the score of a model that always says yes. Report these as
+"never gave the all-clear", not as accuracy. A real measurement needs clips
+with more hazard-free footage, or balanced accuracy (scoring safe and
+hazardous windows separately).
+
+### Why the Orin is ~3x slower than the RTX 3070
+Per qwen3.5:4b call (Orin MAXN, window 5, vs RTX 3070, window 3):
+- **Prompt** (5 images, ~4,900 tokens vs ~3,000): ~700 tok/s on the Orin vs
+  ~2,080 tok/s on the RTX. Prefill is compute-bound: a ~40 W module against a
+  ~220 W desktop GPU. This is ~65–75% of each Orin call.
+- **Generation**: 32 vs 85 tok/s. Decoding is memory-bandwidth-bound: 204.8 GB/s
+  (Orin) vs 448 GB/s (RTX 3070), a 2.2x gap.
+- Window size 5 sends 63% more prompt tokens than window size 3, so part of
+  the gap is the setting, not the hardware.
+
+In energy, the Orin looks better: the RTX 3070 alone is rated around 220 W.
+
+### MAXN vs 50 W
+- MAXN had no power budget: ~40 W average and short current spikes that
+  tripped the over-current protection 37 times, so its timings include
+  hardware throttling we can't place in time.
+- 50 W stayed far under its budget (29.5 W peak sample, 22 W average) with zero
+  over-current events. For Cosmos Reason 2's open-prompt calls, 50 W took
+  10.2 s at 22.2 W (~226 J) against MAXN's 7.1 s at 34.0 W (~240 J, from the
+  15-call partial run in `data/results/orin-maxn/partial/`): about 45% slower
+  for about 6% less energy. A full MAXN run is needed to confirm it.
+- In 50 W the GPU clock wasn't locked (`jetson_clocks` wasn't rerun after the
+  mode change): 90% of samples were at the 816 MHz cap, the rest lower between
+  calls. Rerun `jetson_clocks` after `nvpmodel` for steady clocks.
+
+## vLLM (not yet run on the board)
+
+NVIDIA's recommended way to serve Cosmos Reason 2 on Orin is vLLM with their
+FP8 build, not ollama with the community Q4_K_M GGUF used above
+(<https://www.jetson-ai-lab.com/tutorials/cosmos-reason2-vlm/>). That guide
+gives setup steps but no tok/s figures. vLLM's prefill path is likely the
+bigger win, since prefill is ~75% of each Orin call.
+
+The benchmark can now talk to it: `vlm-bench run-vllm` (`vlm_bench/vllm_backend.py`)
+calls vLLM's OpenAI-compatible streaming API, records time-to-first-token as
+`prompt_eval_s` so the two engines line up, and runs the same prompts and
+windows. `scripts/run_orin_vllm.sh` adds the same power logging. It has been
+tested against a stand-in server, not a real vLLM.
+
+Needed on the board first: Docker with the NVIDIA runtime (`sudo`, ask the
+owner), an NGC API key, and ~5 GB of disk. Steps from the guide, plus a
+served model name and an image limit for 5-frame windows:
+```bash
+mkdir -p ~/Projects/CosmosReason2 && cd ~/Projects/CosmosReason2
+wget -O ngccli_arm64.zip https://api.ngc.nvidia.com/v2/resources/nvidia/ngc-apps/ngc_cli/versions/4.13.0/files/ngccli_arm64.zip
+unzip ngccli_arm64.zip && chmod u+x ngc-cli/ngc && export PATH="$PATH:$(pwd)/ngc-cli"
+ngc config set
+ngc registry model download-version "nim/nvidia/cosmos-reason2-2b:1208-fp8-static-kv8"
+docker pull ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin
+
+MODEL_PATH="$HOME/Projects/CosmosReason2/cosmos-reason2-2b_v1208-fp8-static-kv8"
+docker run --rm -it --runtime nvidia --network host --shm-size=8g \
+  --ulimit memlock=-1 --ulimit stack=67108864 \
+  -v "$MODEL_PATH:/models/cosmos-reason2:ro" \
+  -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+  ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin bash
+# inside the container:
+cd /opt/ && source venv/bin/activate
+vllm serve /models/cosmos-reason2 --served-model-name cosmos-reason2-2b \
+  --max-model-len 8192 --gpu-memory-utilization 0.8 --reasoning-parser qwen3 \
+  --limit-mm-per-prompt '{"image": 5}'
+```
+Then, from the repo on the board: `scripts/run_orin_vllm.sh`. Results go to
+`data/results/orin/orin-vllm-cosmos-reason2-2b.json`, tagged the same way in
+`power.log`.
+
+## Open items
+1. Run both Qwen models in 50 W so every model has the same mode
+   (`scripts/run_orin_suite.sh orin-qwen35-4b orin-qwen35-2b`), and Cosmos
+   Reason 2 in MAXN with the over-current counter logged.
+2. Fix the clock permanently (quirk 1), or ask the owner for an RTC battery.
+3. Decide the latency and power budgets for the deployment; they decide
+   which mode the headline numbers should use.
+4. Accuracy: more hazard-free footage, or balanced accuracy in the scorer.
+5. Merge in the RTX 3070 window-5 results from the other session.
+6. vLLM + FP8 Cosmos Reason 2 against ollama + Q4_K_M, same prompts and windows.
+7. Cosmos 3 Edge on the Orin: needs the Hugging Face login and ~9 GB of disk.

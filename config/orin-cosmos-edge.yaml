@@ -1,0 +1,23 @@
+# Orin AGX (no Docker) counterpart of config/rtx3070-cosmos-edge.yaml, at
+# window_size 5 (the RTX 3070 suite used 3), otherwise the same model and settings.
+# Log in once, then run via scripts/run_orin_suite.sh:
+#   source scripts/orin_env.sh && vlm-bench setup-cosmos-edge --config config/orin-cosmos-edge.yaml
+platform: orin
+
+paths:
+  root: "./data"
+  results_dir: "./data/results/orin"
+
+ollama:
+  models: []
+
+cosmos_edge:
+  enabled: true
+  model_id: "nvidia/Cosmos3-Edge"
+  max_tokens: 2048
+  dtype: "bfloat16"
+
+benchmark:
+  fps: 2
+  window_size: 5
+  stride: 1

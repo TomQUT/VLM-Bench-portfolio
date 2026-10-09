@@ -1,0 +1,25 @@
+# Orin AGX (no Docker) counterpart of config/rtx3070-cosmos-reason2-2b.yaml, at
+# window_size 5 (the RTX 3070 suite used 3), otherwise the same model and settings.
+# Run via scripts/run_orin_suite.sh, which also starts ollama on port 11435.
+platform: orin
+
+paths:
+  root: "./data"
+  results_dir: "./data/results/orin"
+  ollama_models_dir: "./ollama/models"
+
+ollama:
+  url: "http://127.0.0.1:11435"
+  log_path: "./data/results/orin/ollama_serve.log"
+  models:
+    - name: "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M"
+      max_tokens: 512
+      num_ctx: 8192
+
+cosmos_edge:
+  enabled: false
+
+benchmark:
+  fps: 2
+  window_size: 5
+  stride: 1

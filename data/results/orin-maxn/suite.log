@@ -1,0 +1,774 @@
+== orin-qwen35-4b (qwen3.5:4b)
+platform: orin   root: ./data
+3 video(s): ['Auger_to_Worker_Collision.mp4', 'Crushing_Between_Truck_and_Infrastructure.mp4', 'Edge_and_Rollover_Hazard__.mp4']
+$ ffmpeg -y -i "data/videos/Auger_to_Worker_Collision.mp4" -vf fps=2 "./data/frames/Auger_to_Worker_Collision/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Auger_to_Worker_Collision.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2243 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2104 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c02f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c03e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c04d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c05bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c06aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c0796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c0a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c0b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c0c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff9c0127d0] [swscaler @ 0xffff9c0d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Auger_to_Worker_Collision/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x3167e5b0] video:22629KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=24.3x    
+Extracted 20 frames from Auger_to_Worker_Collision.mp4 -> ./data/frames/Auger_to_Worker_Collision
+  Auger_to_Worker_Collision.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Crushing_Between_Truck_and_Infrastructure.mp4" -vf fps=2 "./data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Crushing_Between_Truck_and_Infrastructure.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2151 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2012 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c02f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c03e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c04d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c05bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c06aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c0796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c0a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c0b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c0c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff6c0127d0] [swscaler @ 0xffff6c0d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x3404e340] video:27196KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=24.3x    
+Extracted 20 frames from Crushing_Between_Truck_and_Infrastructure.mp4 -> ./data/frames/Crushing_Between_Truck_and_Infrastructure
+  Crushing_Between_Truck_and_Infrastructure.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Edge_and_Rollover_Hazard__.mp4" -vf fps=2 "./data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Edge_and_Rollover_Hazard__.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2096 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1957 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff88020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff8802f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff8803e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff8804d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff8805bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff8806aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff880796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff88088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff88096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff880a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff880b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff880c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff880127d0] [swscaler @ 0xffff880d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x280c8880] video:21600KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=24.7x    
+Extracted 20 frames from Edge_and_Rollover_Hazard__.mp4 -> ./data/frames/Edge_and_Rollover_Hazard__
+  Edge_and_Rollover_Hazard__.mp4: 20 frames -> 16 window(s)
+
+======================================================================
+### qwen3.5:4b
+======================================================================
+[ 1/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     14.4s   218tok @ 32.25t/s  (stop)
+[ 2/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     15.6s   255tok @ 31.83t/s  (stop)
+[ 3/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     15.7s   256tok @ 30.83t/s  (stop)
+[ 4/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     15.6s   241tok @ 30.79t/s  (stop)
+[ 5/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     14.3s   211tok @ 31.23t/s  (stop)
+[ 6/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     19.1s   354tok @ 31.13t/s  (stop)
+[ 7/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     16.7s   288tok @ 31.83t/s  (stop)
+[ 8/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     14.9s   238tok @ 32.16t/s  (stop)
+[ 9/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     13.0s   179tok @ 32.27t/s  (stop)
+[10/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     15.0s   243tok @ 32.14t/s  (stop)
+[11/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     16.9s   302tok @ 31.99t/s  (stop)
+[12/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     15.6s   260tok @ 32.15t/s  (stop)
+[13/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     13.8s   194tok @ 32.15t/s  (stop)
+[14/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     12.3s   156tok @ 32.14t/s  (stop)
+[15/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     12.4s   161tok @ 32.13t/s  (stop)
+[16/96] qwen3.5:4b               open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     13.5s   194tok @ 32.09t/s  (stop)
+[17/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     15.7s   262tok @ 32.08t/s  (stop)
+[18/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     14.7s   229tok @ 32.07t/s  (stop)
+[19/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     15.8s   264tok @ 32.09t/s  (stop)
+[20/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     15.6s   259tok @ 32.08t/s  (stop)
+[21/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     15.7s   261tok @ 32.04t/s  (stop)
+[22/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     15.8s   266tok @ 32.16t/s  (stop)
+[23/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     16.9s   300tok @ 32.07t/s  (stop)
+[24/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     15.1s   241tok @ 32.12t/s  (stop)
+[25/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     17.7s   324tok @ 32.06t/s  (stop)
+[26/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     14.9s   236tok @ 32.11t/s  (stop)
+[27/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     15.7s   263tok @ 32.19t/s  (stop)
+[28/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     16.4s   285tok @ 32.12t/s  (stop)
+[29/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     13.8s   202tok @ 32.14t/s  (stop)
+[30/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     15.5s   258tok @ 32.13t/s  (stop)
+[31/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     13.2s   183tok @ 32.11t/s  (stop)
+[32/96] qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     13.0s   178tok @ 32.19t/s  (stop)
+[33/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     16.2s   271tok @ 30.66t/s  (stop)
+[34/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     14.6s   221tok @ 31.25t/s  (stop)
+[35/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     12.5s   165tok @ 32.12t/s  (stop)
+[36/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     15.2s   249tok @ 32.09t/s  (stop)
+[37/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     15.7s   260tok @ 31.57t/s  (stop)
+[38/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     16.1s   280tok @ 32.06t/s  (stop)
+[39/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     16.4s   288tok @ 32.08t/s  (stop)
+[40/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     14.7s   235tok @ 32.11t/s  (stop)
+[41/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     15.4s   256tok @ 32.05t/s  (stop)
+[42/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     17.9s   335tok @ 32.02t/s  (stop)
+[43/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     16.6s   295tok @ 32.06t/s  (stop)
+[44/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     17.0s   307tok @ 32.02t/s  (stop)
+[45/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     15.7s   264tok @ 32.05t/s  (stop)
+[46/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     14.2s   218tok @ 32.11t/s  (stop)
+[47/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     16.4s   284tok @ 32.13t/s  (stop)
+[48/96] qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     14.9s   242tok @ 32.14t/s  (stop)
+[49/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     11.1s   110tok @ 31.86t/s  (stop)
+[50/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     11.3s   114tok @ 30.79t/s  (stop)
+[51/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     10.9s   104tok @ 31.27t/s  (stop)
+[52/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     10.8s   103tok @ 32.32t/s  (stop)
+[53/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     11.2s   114tok @ 32.27t/s  (stop)
+[54/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     11.1s   112tok @ 32.38t/s  (stop)
+[55/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     11.0s   110tok @ 32.37t/s  (stop)
+[56/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     11.1s   109tok @ 31.16t/s  (stop)
+[57/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     11.1s   109tok @ 32.03t/s  (stop)
+[58/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     11.1s   109tok @ 32.26t/s  (stop)
+[59/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     11.1s   109tok @ 32.15t/s  (stop)
+[60/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     11.1s   111tok @ 32.25t/s  (stop)
+[61/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     11.1s   109tok @ 32.36t/s  (stop)
+[62/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     10.8s   101tok @ 32.29t/s  (stop)
+[63/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     11.1s   110tok @ 32.15t/s  (stop)
+[64/96] qwen3.5:4b               json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     11.0s   110tok @ 32.29t/s  (stop)
+[65/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     11.1s   108tok @ 32.36t/s  (stop)
+[66/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     10.9s   101tok @ 32.34t/s  (stop)
+[67/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     10.8s    99tok @ 32.37t/s  (stop)
+[68/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     11.1s   108tok @ 32.21t/s  (stop)
+[69/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     11.3s   115tok @ 32.38t/s  (stop)
+[70/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     10.9s   103tok @ 32.37t/s  (stop)
+[71/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     11.2s   111tok @ 32.33t/s  (stop)
+[72/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     11.2s   113tok @ 32.26t/s  (stop)
+[73/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     11.3s   113tok @ 32.36t/s  (stop)
+[74/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     11.0s   105tok @ 32.33t/s  (stop)
+[75/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     11.4s   113tok @ 31.86t/s  (stop)
+[76/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     11.2s   113tok @ 32.33t/s  (stop)
+[77/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     11.1s   111tok @ 32.33t/s  (stop)
+[78/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     11.2s   116tok @ 32.28t/s  (stop)
+[79/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     10.9s   107tok @ 32.46t/s  (stop)
+[80/96] qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     11.0s   106tok @ 32.36t/s  (stop)
+[81/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     10.8s   103tok @ 32.4t/s  (stop)
+[82/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     10.8s   105tok @ 32.3t/s  (stop)
+[83/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     10.9s   108tok @ 32.38t/s  (stop)
+[84/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     11.3s   121tok @ 32.54t/s  (stop)
+[85/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']     11.0s   105tok @ 30.76t/s  (stop)
+[86/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     10.8s   101tok @ 32.31t/s  (stop)
+[87/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']     11.0s   109tok @ 32.48t/s  (stop)
+[88/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     10.7s    99tok @ 32.38t/s  (stop)
+[89/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     10.6s    97tok @ 32.67t/s  (stop)
+[90/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     11.1s   112tok @ 32.37t/s  (stop)
+[91/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     10.9s   107tok @ 32.28t/s  (stop)
+[92/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']     10.9s   107tok @ 32.45t/s  (stop)
+[93/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']     10.6s    98tok @ 32.39t/s  (stop)
+[94/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']     10.6s    97tok @ 32.68t/s  (stop)
+[95/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     10.6s    97tok @ 32.46t/s  (stop)
+[96/96] qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     10.9s   105tok @ 32.4t/s  (stop)
+
+DONE in 21.5 min -> ./data/results/orin/orin-qwen35-4b.json
+
+--- summary (mean wall time per call) ---
+qwen3.5:4b               json Auger_to_Worker_Collision.mp4  mean   11.1s  n=16
+qwen3.5:4b               json Crushing_Between_Truck_and_Infrastructure.mp4  mean   11.1s  n=16
+qwen3.5:4b               json Edge_and_Rollover_Hazard__.mp4  mean   10.8s  n=16
+qwen3.5:4b               open Auger_to_Worker_Collision.mp4  mean   14.9s  n=16
+qwen3.5:4b               open Crushing_Between_Truck_and_Infrastructure.mp4  mean   15.3s  n=16
+qwen3.5:4b               open Edge_and_Rollover_Hazard__.mp4  mean   15.6s  n=16
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen3.5:4b    d8b0f5e9760c    3.3 GB    100% GPU     8192       llamacpp    9 minutes from now    
+== orin-qwen35-2b (qwen3.5:2b)
+platform: orin   root: ./data
+3 video(s): ['Auger_to_Worker_Collision.mp4', 'Crushing_Between_Truck_and_Infrastructure.mp4', 'Edge_and_Rollover_Hazard__.mp4']
+$ ffmpeg -y -i "data/videos/Auger_to_Worker_Collision.mp4" -vf fps=2 "./data/frames/Auger_to_Worker_Collision/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Auger_to_Worker_Collision.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2243 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2104 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa802f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa803e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa804d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa805bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa806aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Auger_to_Worker_Collision/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x3fd675b0] video:22629KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=24.3x    
+Extracted 20 frames from Auger_to_Worker_Collision.mp4 -> ./data/frames/Auger_to_Worker_Collision
+  Auger_to_Worker_Collision.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Crushing_Between_Truck_and_Infrastructure.mp4" -vf fps=2 "./data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Crushing_Between_Truck_and_Infrastructure.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2151 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2012 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa802f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa803e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa804d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa805bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa806aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa8096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa80127d0] [swscaler @ 0xffffa80d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x345fc340] video:27196KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=23.4x    
+Extracted 20 frames from Crushing_Between_Truck_and_Infrastructure.mp4 -> ./data/frames/Crushing_Between_Truck_and_Infrastructure
+  Crushing_Between_Truck_and_Infrastructure.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Edge_and_Rollover_Hazard__.mp4" -vf fps=2 "./data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Edge_and_Rollover_Hazard__.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2096 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1957 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff98020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff9802f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff9803e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff9804d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff9805bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff9806aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff980796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff98088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff98096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff980a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff980b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff980c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff980127d0] [swscaler @ 0xffff980d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x3d8b2880] video:21600KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=24.1x    
+Extracted 20 frames from Edge_and_Rollover_Hazard__.mp4 -> ./data/frames/Edge_and_Rollover_Hazard__
+  Edge_and_Rollover_Hazard__.mp4: 20 frames -> 16 window(s)
+
+======================================================================
+### qwen3.5:2b
+======================================================================
+[ 1/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      9.2s   213tok @ 47.64t/s  (stop)
+[ 2/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      7.5s   131tok @ 48.81t/s  (stop)
+[ 3/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      9.6s   226tok @ 48.0t/s  (stop)
+[ 4/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      8.1s   165tok @ 48.75t/s  (stop)
+[ 5/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      7.6s   141tok @ 48.73t/s  (stop)
+[ 6/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      7.7s   145tok @ 48.75t/s  (stop)
+[ 7/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      9.4s   225tok @ 48.72t/s  (stop)
+[ 8/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     10.5s   282tok @ 48.87t/s  (stop)
+[ 9/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     10.4s   278tok @ 49.09t/s  (stop)
+[10/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     10.1s   263tok @ 48.83t/s  (stop)
+[11/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      7.1s   115tok @ 48.58t/s  (stop)
+[12/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      9.9s   254tok @ 48.91t/s  (stop)
+[13/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      7.0s   111tok @ 48.64t/s  (stop)
+[14/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      9.7s   229tok @ 46.13t/s  (stop)
+[15/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      8.1s   120tok @ 40.8t/s  (stop)
+[16/96] qwen3.5:2b               open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      7.6s   120tok @ 48.8t/s  (stop)
+[17/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      9.7s   236tok @ 48.62t/s  (stop)
+[18/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']     12.4s   369tok @ 48.52t/s  (stop)
+[19/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']     11.5s   323tok @ 48.52t/s  (stop)
+[20/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']     12.1s   351tok @ 48.52t/s  (stop)
+[21/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      9.9s   247tok @ 48.4t/s  (stop)
+[22/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']     11.4s   318tok @ 48.62t/s  (stop)
+[23/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      9.6s   233tok @ 48.48t/s  (stop)
+[24/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']     11.0s   301tok @ 48.49t/s  (stop)
+[25/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']     11.0s   301tok @ 48.9t/s  (stop)
+[26/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']     10.3s   268tok @ 48.67t/s  (stop)
+[27/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']     10.2s   262tok @ 48.32t/s  (stop)
+[28/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      9.8s   243tok @ 48.68t/s  (stop)
+[29/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      8.3s   171tok @ 48.68t/s  (stop)
+[30/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      9.5s   225tok @ 47.64t/s  (stop)
+[31/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']     10.2s   263tok @ 48.33t/s  (stop)
+[32/96] qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      9.9s   248tok @ 48.2t/s  (stop)
+[33/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']     10.4s   276tok @ 48.39t/s  (stop)
+[34/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      7.3s   126tok @ 48.67t/s  (stop)
+[35/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      9.7s   243tok @ 48.44t/s  (stop)
+[36/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      7.2s   122tok @ 48.73t/s  (stop)
+[37/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      9.9s   252tok @ 48.32t/s  (stop)
+[38/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      8.2s   168tok @ 48.29t/s  (stop)
+[39/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      9.9s   252tok @ 48.37t/s  (stop)
+[40/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      7.2s   120tok @ 48.02t/s  (stop)
+[41/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      7.9s   153tok @ 48.3t/s  (stop)
+[42/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      7.8s   150tok @ 48.68t/s  (stop)
+[43/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      7.2s   118tok @ 48.11t/s  (stop)
+[44/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      7.2s   118tok @ 48.2t/s  (stop)
+[45/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      7.9s   153tok @ 48.18t/s  (stop)
+[46/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      9.7s   242tok @ 48.34t/s  (stop)
+[47/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      7.4s   127tok @ 48.25t/s  (stop)
+[48/96] qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']     10.6s   284tok @ 48.34t/s  (stop)
+[49/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      7.4s   125tok @ 48.84t/s  (stop)
+[50/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      7.4s   125tok @ 48.59t/s  (stop)
+[51/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      7.5s   132tok @ 49.13t/s  (stop)
+[52/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      7.5s   132tok @ 48.54t/s  (stop)
+[53/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      7.5s   130tok @ 48.91t/s  (stop)
+[54/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      7.2s   117tok @ 48.77t/s  (stop)
+[55/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      7.5s   131tok @ 48.67t/s  (stop)
+[56/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      6.6s    85tok @ 48.94t/s  (stop)
+[57/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      7.5s   128tok @ 48.77t/s  (stop)
+[58/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      6.7s    87tok @ 48.56t/s  (stop)
+[59/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      6.7s    89tok @ 48.75t/s  (stop)
+[60/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      6.8s    96tok @ 48.95t/s  (stop)
+[61/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      6.6s    87tok @ 49.22t/s  (stop)
+[62/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      6.7s    89tok @ 48.19t/s  (stop)
+[63/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      6.7s    91tok @ 48.65t/s  (stop)
+[64/96] qwen3.5:2b               json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      6.7s    90tok @ 49.16t/s  (stop)
+[65/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      6.7s    86tok @ 48.82t/s  (stop)
+[66/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      6.7s    87tok @ 48.65t/s  (stop)
+[67/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      6.7s    87tok @ 48.56t/s  (stop)
+[68/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      7.0s    87tok @ 44.02t/s  (stop)
+[69/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      7.0s    87tok @ 49.11t/s  (stop)
+[70/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      7.0s    92tok @ 48.76t/s  (stop)
+[71/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      6.8s    92tok @ 48.88t/s  (stop)
+[72/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      6.9s    93tok @ 48.7t/s  (stop)
+[73/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      6.8s    91tok @ 48.77t/s  (stop)
+[74/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      6.8s    91tok @ 49.11t/s  (stop)
+[75/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      6.8s    92tok @ 48.76t/s  (stop)
+[76/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      6.8s    92tok @ 48.76t/s  (stop)
+[77/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      6.8s    92tok @ 48.92t/s  (stop)
+[78/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      6.8s    93tok @ 48.86t/s  (stop)
+[79/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      6.7s    87tok @ 49.41t/s  (stop)
+[80/96] qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      6.7s    89tok @ 48.81t/s  (stop)
+[81/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      6.5s    87tok @ 48.76t/s  (stop)
+[82/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      6.6s    89tok @ 49.25t/s  (stop)
+[83/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      6.6s    90tok @ 48.89t/s  (stop)
+[84/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      6.6s    88tok @ 48.92t/s  (stop)
+[85/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      6.6s    88tok @ 49.35t/s  (stop)
+[86/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      6.6s    88tok @ 48.88t/s  (stop)
+[87/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      6.6s    89tok @ 48.62t/s  (stop)
+[88/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      6.6s    88tok @ 48.9t/s  (stop)
+[89/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      6.6s    90tok @ 48.7t/s  (stop)
+[90/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      6.6s    88tok @ 48.64t/s  (stop)
+[91/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      6.6s    88tok @ 48.73t/s  (stop)
+[92/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      6.6s    88tok @ 48.82t/s  (stop)
+[93/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      6.6s    88tok @ 49.1t/s  (stop)
+[94/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      6.6s    88tok @ 48.66t/s  (stop)
+[95/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      6.7s    88tok @ 48.45t/s  (stop)
+[96/96] qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      6.7s    93tok @ 49.12t/s  (stop)
+
+DONE in 13.2 min -> ./data/results/orin/orin-qwen35-2b.json
+
+--- summary (mean wall time per call) ---
+qwen3.5:2b               json Auger_to_Worker_Collision.mp4  mean    7.1s  n=16
+qwen3.5:2b               json Crushing_Between_Truck_and_Infrastructure.mp4  mean    6.8s  n=16
+qwen3.5:2b               json Edge_and_Rollover_Hazard__.mp4  mean    6.6s  n=16
+qwen3.5:2b               open Auger_to_Worker_Collision.mp4  mean    8.7s  n=16
+qwen3.5:2b               open Crushing_Between_Truck_and_Infrastructure.mp4  mean   10.4s  n=16
+qwen3.5:2b               open Edge_and_Rollover_Hazard__.mp4  mean    8.5s  n=16
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen3.5:2b    0689d44085e0    2.5 GB    100% GPU     8192       llamacpp    9 minutes from now    
+== orin-cosmos-reason2-2b (hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M)
+platform: orin   root: ./data
+3 video(s): ['Auger_to_Worker_Collision.mp4', 'Crushing_Between_Truck_and_Infrastructure.mp4', 'Edge_and_Rollover_Hazard__.mp4']
+$ ffmpeg -y -i "data/videos/Auger_to_Worker_Collision.mp4" -vf fps=2 "./data/frames/Auger_to_Worker_Collision/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Auger_to_Worker_Collision.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2243 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2104 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8402f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8403e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8404d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8405bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8406aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Auger_to_Worker_Collision/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x328ba5b0] video:22629KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=22.8x    
+Extracted 20 frames from Auger_to_Worker_Collision.mp4 -> ./data/frames/Auger_to_Worker_Collision
+  Auger_to_Worker_Collision.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Crushing_Between_Truck_and_Infrastructure.mp4" -vf fps=2 "./data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Crushing_Between_Truck_and_Infrastructure.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2151 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2012 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c02f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c03e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c04d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c05bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c06aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c0796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c0a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c0b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c0c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff8c0127d0] [swscaler @ 0xffff8c0d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x33ab9340] video:27196KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=23.8x    
+Extracted 20 frames from Crushing_Between_Truck_and_Infrastructure.mp4 -> ./data/frames/Crushing_Between_Truck_and_Infrastructure
+  Crushing_Between_Truck_and_Infrastructure.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Edge_and_Rollover_Hazard__.mp4" -vf fps=2 "./data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Edge_and_Rollover_Hazard__.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2096 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1957 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff74020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff7402f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff7403e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff7404d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff7405bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff7406aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff740796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff74088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff74096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff740a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff740b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff740c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff740127d0] [swscaler @ 0xffff740d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x2fddd880] video:21600KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=  24x    
+Extracted 20 frames from Edge_and_Rollover_Hazard__.mp4 -> ./data/frames/Edge_and_Rollover_Hazard__
+  Edge_and_Rollover_Hazard__.mp4: 20 frames -> 16 window(s)
+
+======================================================================
+### hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M
+======================================================================
+[ 1/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      8.0s   125tok @ 60.27t/s  (stop)
+[ 2/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      6.7s    47tok @ 61.23t/s  (stop)
+[ 3/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      6.7s    49tok @ 61.98t/s  (stop)
+[ 4/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      6.5s    39tok @ 60.69t/s  (stop)
+[ 5/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      6.7s    48tok @ 61.95t/s  (stop)
+[ 6/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      6.7s    48tok @ 61.2t/s  (stop)
+[ 7/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      7.0s    50tok @ 60.02t/s  (stop)
+[ 8/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      6.8s    51tok @ 61.55t/s  (stop)
+[ 9/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      7.2s    51tok @ 51.57t/s  (stop)
+[10/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      9.2s   170tok @ 61.15t/s  (stop)
+[11/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      7.0s    51tok @ 61.91t/s  (stop)
+[12/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      6.8s    50tok @ 60.32t/s  (stop)
+[13/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      6.9s    57tok @ 60.99t/s  (stop)
+[14/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      6.8s    51tok @ 60.47t/s  (stop)
+[15/96] hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      7.0s    52tok @ 50.44t/s  (stop)
