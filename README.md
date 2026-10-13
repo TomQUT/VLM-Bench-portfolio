@@ -81,6 +81,13 @@ the default runtime (`docker info | grep -i "default runtime"`).
    docker compose down
    ```
 
+## Jetson AGX Orin without Docker
+
+The lab's Orin has no Docker, so it runs bare metal from one folder, no sudo:
+`scripts/setup_orin.sh` once, then `scripts/run_orin_suite.sh`. Board quirks
+(clock reset, torch/libcudss, power modes, over-current throttling), how to
+run and monitor it, and first results: [docs/orin-agx.md](docs/orin-agx.md).
+
 ## Running without Docker (bare metal)
 
 Requires Python 3 (the Docker images use 3.12), ffmpeg, and (for Cosmos Edge) a CUDA-enabled torch.

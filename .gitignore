@@ -6,3 +6,5 @@ venv/
 vlm-bench-data/
 data/frames/
 .venv-vllm/
+ollama/
+.hf/

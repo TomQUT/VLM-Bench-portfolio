@@ -1,0 +1,32 @@
+# Cosmos-Reason2-2B served by vLLM (Jetson wheel in .venv-vllm, no Docker;
+# see docs/orin-agx.md), run twice over the same windows: as 5 images, then as
+# one 5-frame video at 2 fps (frames encoded in pairs: ~40% fewer vision
+# tokens). Same prompts, window and max_tokens as the ollama runs.
+#   scripts/run_orin_vllm.sh                 (720p)
+#   scripts/run_orin_vllm.sh --frame-height 480
+platform: orin
+
+paths:
+  root: "./data"
+  results_dir: "./data/results/orin"
+
+ollama:
+  models: []
+
+vllm:
+  url: "http://127.0.0.1:8000"
+  models:   # names must match the server's --served-model-name
+    - name: "cosmos-reason2-2b"
+      max_tokens: 512
+      input_mode: "images"
+    - name: "cosmos-reason2-2b"
+      max_tokens: 512
+      input_mode: "video"
+
+cosmos_edge:
+  enabled: false
+
+benchmark:
+  fps: 2
+  window_size: 5
+  stride: 1

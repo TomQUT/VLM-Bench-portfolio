@@ -1,0 +1,27 @@
+# Cosmos-Reason2-2B (BF16, transformers) fed each 5-frame window as
+# one 5-frame video at 2 fps: frames are encoded in pairs, so ~40% fewer
+# vision tokens than 5 images at the same resolution.
+# Gated on Hugging Face: accept the licence, log in once with setup-cosmos-edge.
+# Run via scripts/run_orin_suite.sh orin-hf-cosmos-reason2-2b-video
+platform: orin
+
+paths:
+  root: "./data"
+  results_dir: "./data/results/orin"
+
+ollama:
+  models: []
+
+hf_vlm:
+  model_id: "nvidia/Cosmos-Reason2-2B"
+  max_tokens: 512
+  dtype: "bfloat16"
+  input_mode: "video"
+
+cosmos_edge:
+  enabled: false
+
+benchmark:
+  fps: 2
+  window_size: 5
+  stride: 1

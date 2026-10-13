@@ -28,6 +28,21 @@ DEFAULT_CONFIG = {
             {"name": "qwen3.5:4b", "max_tokens": 512, "num_ctx": 8192},
         ],
     },
+    "vllm": {
+        # A vLLM server you start separately (see docs/orin-agx.md); `run-vllm`
+        # only talks to it. Each name must match the server's --served-model-name.
+        "url": "http://127.0.0.1:8000",
+        "models": [],
+    },
+    "hf_vlm": {
+        # A transformers VLM run in-process, fed each window as N images or
+        # as one N-frame video ("images" | "video"). Gated models need the
+        # Hugging Face login that setup-cosmos-edge does.
+        "model_id": "nvidia/Cosmos-Reason2-2B",
+        "max_tokens": 512,
+        "dtype": "bfloat16",
+        "input_mode": "images",
+    },
     "cosmos_edge": {
         "enabled": True,
         "model_id": "nvidia/Cosmos3-Edge",
@@ -41,6 +56,8 @@ DEFAULT_CONFIG = {
         "window_size": 3,
         "stride": 1,
         "force_extract": False,
+        # Scale frames to this height (aspect kept) before sending; null = source size.
+        "frame_height": None,
     },
 }
 
@@ -96,6 +113,27 @@ class OllamaConfig:
 
 
 @dataclass
+class VllmModelSpec:
+    name: str
+    max_tokens: int
+    input_mode: str  # "images" | "video"
+
+
+@dataclass
+class VllmConfig:
+    url: str
+    models: list  # list[VllmModelSpec]
+
+
+@dataclass
+class HfVlmConfig:
+    model_id: str
+    max_tokens: int
+    dtype: str
+    input_mode: str
+
+
+@dataclass
 class CosmosEdgeConfig:
     enabled: bool
     model_id: str
@@ -109,6 +147,7 @@ class BenchmarkSettings:
     window_size: int
     stride: int
     force_extract: bool
+    frame_height: int  # or None
 
 
 @dataclass
@@ -116,6 +155,8 @@ class Config:
     platform: str
     paths: Paths
     ollama: OllamaConfig
+    vllm: VllmConfig
+    hf_vlm: HfVlmConfig
     cosmos_edge: CosmosEdgeConfig
     benchmark: BenchmarkSettings
 
@@ -155,6 +196,21 @@ def load_config(path=None, overrides=None):
         models=ollama_models,
     )
 
+    raw_vllm = config_dict["vllm"]
+    vllm = VllmConfig(
+        url=raw_vllm["url"],
+        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"], input_mode=m.get("input_mode", "images"))
+                for m in raw_vllm["models"]],
+    )
+
+    raw_hf_vlm = config_dict["hf_vlm"]
+    hf_vlm = HfVlmConfig(
+        model_id=raw_hf_vlm["model_id"],
+        max_tokens=raw_hf_vlm["max_tokens"],
+        dtype=raw_hf_vlm["dtype"],
+        input_mode=raw_hf_vlm["input_mode"],
+    )
+
     raw_cosmos_edge = config_dict["cosmos_edge"]
     cosmos_edge = CosmosEdgeConfig(
         enabled=raw_cosmos_edge["enabled"],
@@ -169,12 +225,15 @@ def load_config(path=None, overrides=None):
         window_size=raw_benchmark["window_size"],
         stride=raw_benchmark["stride"],
         force_extract=raw_benchmark["force_extract"],
+        frame_height=raw_benchmark["frame_height"],
     )
 
     return Config(
         platform=platform_name,
         paths=paths,
         ollama=ollama,
+        vllm=vllm,
+        hf_vlm=hf_vlm,
         cosmos_edge=cosmos_edge,
         benchmark=benchmark,
     )

@@ -35,15 +35,17 @@ def resolve_videos(source, default_dir):
     return paths
 
 
-def frames_dir_for_video(video_path, frames_root):
+def frames_dir_for_video(video_path, frames_root, frame_height=None):
     video_file_name = os.path.basename(video_path)          # "clip-01.mp4"
     video_stem, _extension = os.path.splitext(video_file_name)  # "clip-01", ".mp4"
-    return os.path.join(frames_root, video_stem)
+    # Each resolution gets its own cache, so a 480p run never reuses 720p frames.
+    suffix = f"-{frame_height}p" if frame_height else ""
+    return os.path.join(frames_root, video_stem + suffix)
 
 
-def extract_frames(video_path, frames_root, fps, force=False):
-    """Extracts frames via ffmpeg, cached per video; force=True re-extracts."""
-    out_dir = frames_dir_for_video(video_path, frames_root)
+def extract_frames(video_path, frames_root, fps, force=False, frame_height=None):
+    """Extracts frames via ffmpeg, cached per video and height; force=True re-extracts."""
+    out_dir = frames_dir_for_video(video_path, frames_root, frame_height)
     os.makedirs(out_dir, exist_ok=True)
 
     existing_frames = sorted(glob.glob(f"{out_dir}/*.png"))
@@ -56,7 +58,9 @@ def extract_frames(video_path, frames_root, fps, force=False):
     for frame_file in existing_frames:
         os.remove(frame_file)
 
-    run_shell(f'ffmpeg -y -i "{video_path}" -vf fps={fps} "{out_dir}/frame-%04d.png"')
+    # scale=-2:H keeps the aspect ratio with an even width (1280x720 -> 854x480).
+    video_filter = f"fps={fps},scale=-2:{frame_height}" if frame_height else f"fps={fps}"
+    run_shell(f'ffmpeg -y -i "{video_path}" -vf {video_filter} "{out_dir}/frame-%04d.png"')
 
     new_frames = sorted(glob.glob(f"{out_dir}/*.png"))
     print(f"Extracted {len(new_frames)} frames from {os.path.basename(video_path)} -> {out_dir}")
@@ -79,11 +83,11 @@ def sliding_windows(frame_files, window_size, stride):
     return windows
 
 
-def build_all_windows(video_paths, frames_root, fps, window_size, stride, force_extract):
+def build_all_windows(video_paths, frames_root, fps, window_size, stride, force_extract, frame_height=None):
     """Extracts + windows every video; a window never mixes frames from two clips."""
     all_windows = []  # list of (video_path, [frame_paths])
     for video_path in video_paths:
-        frames = extract_frames(video_path, frames_root, fps, force=force_extract)
+        frames = extract_frames(video_path, frames_root, fps, force=force_extract, frame_height=frame_height)
         if not frames:
             print(f"  no frames extracted from {video_path}, skipping")
             continue
