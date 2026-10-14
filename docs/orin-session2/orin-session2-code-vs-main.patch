@@ -1,0 +1,607 @@
+diff --git a/config/orin-vllm-cosmos-reason2-2b-clip-rep.yaml b/config/orin-vllm-cosmos-reason2-2b-clip-rep.yaml
+new file mode 100644
+index 0000000..42bccfe
+--- /dev/null
++++ b/config/orin-vllm-cosmos-reason2-2b-clip-rep.yaml
+@@ -0,0 +1,28 @@
++# orin-vllm-cosmos-reason2-2b-clip.yaml plus repetition_penalty 1.1, ollama's
++# default repeat_penalty, to curb the 512-token repeat loops seen at 1.0.
++# Clip mode only: each 5-frame window is cut straight from the source video.
++#   VLLM_CONFIG=config/orin-vllm-cosmos-reason2-2b-clip-rep.yaml scripts/run_orin_vllm.sh
++platform: orin
++
++paths:
++  root: "./data"
++  results_dir: "./data/results/orin"
++
++ollama:
++  models: []
++
++vllm:
++  url: "http://127.0.0.1:8000"
++  models:   # names must match the server's --served-model-name
++    - name: "cosmos-reason2-2b"
++      max_tokens: 512
++      input_mode: "clip"
++      repetition_penalty: 1.1
++
++cosmos_edge:
++  enabled: false
++
++benchmark:
++  fps: 2
++  window_size: 5
++  stride: 1
+diff --git a/config/orin-vllm-cosmos-reason2-2b-clip.yaml b/config/orin-vllm-cosmos-reason2-2b-clip.yaml
+new file mode 100644
+index 0000000..8d75a1c
+--- /dev/null
++++ b/config/orin-vllm-cosmos-reason2-2b-clip.yaml
+@@ -0,0 +1,28 @@
++# config/orin-vllm-cosmos-reason2-2b.yaml in "clip" mode only: each 5-frame
++# window is cut straight from the source video with ffmpeg (H.264, resampled
++# to 2 fps so it holds the same 5 frames) instead of being rebuilt from the
++# extracted PNGs. Same prompts, window and max_tokens as the other runs.
++#   VLLM_CONFIG=config/orin-vllm-cosmos-reason2-2b-clip.yaml scripts/run_orin_vllm.sh
++platform: orin
++
++paths:
++  root: "./data"
++  results_dir: "./data/results/orin"
++
++ollama:
++  models: []
++
++vllm:
++  url: "http://127.0.0.1:8000"
++  models:   # names must match the server's --served-model-name
++    - name: "cosmos-reason2-2b"
++      max_tokens: 512
++      input_mode: "clip"
++
++cosmos_edge:
++  enabled: false
++
++benchmark:
++  fps: 2
++  window_size: 5
++  stride: 1
+diff --git a/config/orin-vllm-cosmos-reason2-2b-video-rep.yaml b/config/orin-vllm-cosmos-reason2-2b-video-rep.yaml
+new file mode 100644
+index 0000000..51e9461
+--- /dev/null
++++ b/config/orin-vllm-cosmos-reason2-2b-video-rep.yaml
+@@ -0,0 +1,30 @@
++# Video mode only: each 5-frame window is rebuilt from the extracted PNG
++# frames into one lossless clip (the "glued frames" method), to compare with
++# the clip config, which cuts the same window straight from the source video.
++# repetition_penalty 1.1, ollama's default repeat_penalty, to curb the
++# 512-token repeat loops seen at 1.0.
++#   VLLM_CONFIG=config/orin-vllm-cosmos-reason2-2b-video-rep.yaml scripts/run_orin_vllm.sh
++platform: orin
++
++paths:
++  root: "./data"
++  results_dir: "./data/results/orin"
++
++ollama:
++  models: []
++
++vllm:
++  url: "http://127.0.0.1:8000"
++  models:   # names must match the server's --served-model-name
++    - name: "cosmos-reason2-2b"
++      max_tokens: 512
++      input_mode: "video"
++      repetition_penalty: 1.1
++
++cosmos_edge:
++  enabled: false
++
++benchmark:
++  fps: 2
++  window_size: 5
++  stride: 1
+diff --git a/config/orin-vllm-cosmos-reason2-2b-video.yaml b/config/orin-vllm-cosmos-reason2-2b-video.yaml
+new file mode 100644
+index 0000000..6fc5bbe
+--- /dev/null
++++ b/config/orin-vllm-cosmos-reason2-2b-video.yaml
+@@ -0,0 +1,27 @@
++# Video mode only: each 5-frame window is rebuilt from the extracted PNG
++# frames into one lossless clip (the "glued frames" method), to compare with
++# the clip config, which cuts the same window straight from the source video.
++#   VLLM_CONFIG=config/orin-vllm-cosmos-reason2-2b-video.yaml scripts/run_orin_vllm.sh
++platform: orin
++
++paths:
++  root: "./data"
++  results_dir: "./data/results/orin"
++
++ollama:
++  models: []
++
++vllm:
++  url: "http://127.0.0.1:8000"
++  models:   # names must match the server's --served-model-name
++    - name: "cosmos-reason2-2b"
++      max_tokens: 512
++      input_mode: "video"
++
++cosmos_edge:
++  enabled: false
++
++benchmark:
++  fps: 2
++  window_size: 5
++  stride: 1
+diff --git a/scripts/run_orin_vllm.sh b/scripts/run_orin_vllm.sh
+index dfb1c7f..95e78a7 100755
+--- a/scripts/run_orin_vllm.sh
++++ b/scripts/run_orin_vllm.sh
+@@ -2,11 +2,13 @@
+ # Runs the benchmark against a vLLM server that is already up on port 8000
+ # (see docs/orin-agx.md), with the same power logging as run_orin_suite.sh.
+ # Usage: scripts/run_orin_vllm.sh [--frame-height N]   (start scripts/serve_vllm.sh first)
++# VLLM_CONFIG picks another config, e.g. config/orin-vllm-cosmos-reason2-2b-clip.yaml.
+ set -euo pipefail
+ 
+ cd "$(dirname "$0")/.."
+ source scripts/orin_env.sh
+ 
++CONFIG="${VLLM_CONFIG:-config/orin-vllm-cosmos-reason2-2b.yaml}"
+ NAME="orin-vllm-cosmos-reason2-2b"
+ EXTRA_ARGS=("$@")
+ if [ "${1:-}" = "--frame-height" ]; then NAME="$NAME-${2}p"; fi
+@@ -23,8 +25,10 @@ fi
+ [ -f "$RESULTS_DIR/power.log" ] && sed -i "/^$NAME /d" "$RESULTS_DIR/power.log"
+ scripts/power_log.sh "$RESULTS_DIR/power.log" $$ &
+ 
+-scripts/snapshot_env.sh "$RESULTS_DIR/$NAME.env.md" config/orin-vllm-cosmos-reason2-2b.yaml
+-echo "== $NAME"
+-vlm-bench run-vllm --config config/orin-vllm-cosmos-reason2-2b.yaml --videos data/videos \
+-  --force-extract --out "$NAME.json" "${EXTRA_ARGS[@]}"
++scripts/snapshot_env.sh "$RESULTS_DIR/$NAME.env.md" "$CONFIG"
++echo "== $NAME ($CONFIG)"
++# Frames are cached per video and height in data/frames/, so they're only
++# extracted the first time (the extraction fps is fixed in the config).
++vlm-bench run-vllm --config "$CONFIG" --videos data/videos \
++  --out "$NAME.json" "${EXTRA_ARGS[@]}"
+ echo "Done. Results are in $RESULTS_DIR/."
+diff --git a/scripts/serve_vllm.sh b/scripts/serve_vllm.sh
+index 2e1da4d..1c73e1c 100755
+--- a/scripts/serve_vllm.sh
++++ b/scripts/serve_vllm.sh
+@@ -20,12 +20,15 @@ export TRITON_PTXAS_PATH=/usr/local/cuda/bin/ptxas
+ #   trigger would, and vllm 0.20.0 crashes on Qwen3-VL when a cached prefix
+ #   shortens a multimodal prefill ("Requested more deepstack tokens than
+ #   available in buffer: num_tokens=336 > ...=323").
++# No --reasoning-parser: with thinking off the model writes no <think> tags,
++#   and vllm 0.20.0's qwen3 parser then files the whole answer as reasoning.
++# VLLM_EXTRA_ARGS: extra flags, e.g. VLLM_EXTRA_ARGS=--enforce-eager (turns off
++#   CUDA graphs; avoids the deepstack crash but cuts generation speed a lot).
+ exec .venv-vllm/bin/vllm serve "${1:-nvidia/Cosmos-Reason2-2B}" \
+   --served-model-name cosmos-reason2-2b \
+   --host 127.0.0.1 --port 8000 \
+   --max-model-len 8192 \
+   --gpu-memory-utilization 0.5 \
+-  --reasoning-parser qwen3 \
+   --limit-mm-per-prompt '{"image": 5, "video": 1}' \
+   --media-io-kwargs '{"video": {"num_frames": -1}}' \
+-  --no-enable-prefix-caching
++  --no-enable-prefix-caching ${VLLM_EXTRA_ARGS:-}
+diff --git a/scripts/setup_orin_vllm.sh b/scripts/setup_orin_vllm.sh
+index ba13035..b64f409 100755
+--- a/scripts/setup_orin_vllm.sh
++++ b/scripts/setup_orin_vllm.sh
+@@ -18,7 +18,7 @@ case "$TORCH_VERSION" in
+ esac
+ 
+ [ -d .venv-vllm ] || python3 -m venv .venv-vllm
+-PIP=".venv-vllm/bin/pip --no-cache-dir --progress-bar on"
++PIP=".venv-vllm/bin/pip --no-cache-dir"
+ CONSTRAINTS=$(mktemp)
+ # apache-tvm-ffi: vllm 0.20.0 pins 0.1.9 (FlashInfer uses it).
+ printf 'torch==%s\ntorchvision==%s\napache-tvm-ffi==0.1.9\n' "$TORCH_VERSION" "$TORCHVISION_VERSION" > "$CONSTRAINTS"
+diff --git a/scripts/thermal_summary.py b/scripts/thermal_summary.py
+new file mode 100644
+index 0000000..012e4f9
+--- /dev/null
++++ b/scripts/thermal_summary.py
+@@ -0,0 +1,49 @@
++"""Thermal and clock summary of one run from power.log (tegrastats samples).
++Usage: python3 scripts/thermal_summary.py <power.log> <run name prefix>
++"""
++import collections
++import re
++import sys
++
++
++def value(pattern, line, cast=float):
++    match = re.search(pattern, line)
++    return cast(match.group(1)) if match else None
++
++
++def main(path, prefix):
++    rows = [line for line in open(path) if line.startswith(prefix)]
++    if not rows:
++        print(f"No samples starting with {prefix!r} in {path}")
++        return
++    # Older power logs have no gpu_hz= field; those samples are left out of the clock share.
++    hz = [value(r"gpu_hz=(\d+)", line, int) for line in rows]
++    clocks = collections.Counter(h // 1_000_000 for h in hz if h is not None)
++    busy = [b for b in (value(r"GR3D_FREQ (\d+)%", line, int) for line in rows) if b is not None]
++    gpu_mw = [p for p in (value(r"VDD_GPU_SOC (\d+)mW", line, int) for line in rows) if p is not None]
++    print(f"Thermals and clocks for {prefix} ({len(rows)} samples, every 0.5 s)")
++    for sensor in ("tj", "gpu", "cpu", "soc0"):
++        temps = [value(rf"{sensor}@([\d.]+)C", line) for line in rows]
++        temps = [t for t in temps if t is not None]
++        if temps:
++            print(f"  {sensor:4} temp  start {temps[0]:5.1f}C  max {max(temps):5.1f}C  end {temps[-1]:5.1f}C")
++    clock_samples = sum(clocks.values())
++    if clock_samples:
++        print("  GPU clock, share of time: "
++              + ", ".join(f"{mhz} MHz {count * 100 // clock_samples}%" for mhz, count in sorted(clocks.items())))
++    else:
++        print("  GPU clock: not recorded in this log")
++    if busy and gpu_mw:
++        print(f"  GPU busy on average: {sum(busy) // len(busy)}%   "
++              f"GPU+SoC power on average: {sum(gpu_mw) // len(gpu_mw)} mW, peak {max(gpu_mw)} mW")
++    # The oc counters count since boot, so the run's own events are end - start.
++    start_oc = value(r"oc=(\S+)", rows[0], str)
++    end_oc = value(r"oc=(\S+)", rows[-1], str)
++    if start_oc and end_oc:
++        during = [int(e) - int(s) for s, e in zip(start_oc.split(","), end_oc.split(","))]
++        print(f"  over-current events during this run (oc1,oc2,oc3): {','.join(map(str, during))}"
++              f"   (since boot: {end_oc})")
++
++
++if __name__ == "__main__":
++    main(sys.argv[1], sys.argv[2])
+diff --git a/scripts/vllm_benchmark.sh b/scripts/vllm_benchmark.sh
+new file mode 100755
+index 0000000..4623206
+--- /dev/null
++++ b/scripts/vllm_benchmark.sh
+@@ -0,0 +1,105 @@
++#!/usr/bin/env bash
++# Starts the vLLM server, checks the model gives sensible answers, runs the
++# benchmark at the current power mode, saves the results, then stops the server.
++# Run scripts/vllm_setup.sh once first.
++#
++# Usage:  bash scripts/vllm_benchmark.sh flashhead  (embedl's 4-bit + FlashHead, fastest)
++#         bash scripts/vllm_benchmark.sh w4a16      (4-bit model, matches ollama's Q4)
++#         bash scripts/vllm_benchmark.sh bf16       (NVIDIA's full-precision model)
++# By default CUDA graphs are used only while writing the answer (decode).
++# Full CUDA graphs crash vLLM 0.20.0 on Qwen3-VL models: they pad the
++# image-reading step past the "deepstack" buffer (num_tokens=336 > 323).
++# Optional extra words, in any order:
++#   clip   - send each window as a clip cut from the source video (only that mode)
++#   video  - send each window as a clip rebuilt from the extracted frames (only that mode)
++#   rep    - with clip or video: repetition_penalty 1.1, like ollama's default
++#   eager  - no CUDA graphs at all (--enforce-eager): safest, much slower
++#   full   - all CUDA graphs (vLLM default): fastest, but crashes as above
++#   e.g.  bash scripts/vllm_benchmark.sh flashhead clip rep
++# The results folder is named after the current power mode (50w, maxn, ...).
++set -euo pipefail
++cd "$(dirname "$0")/.."
++
++case "${1:-}" in
++  flashhead) MODEL="embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead" ;;
++  w4a16)     MODEL="embedl/Cosmos-Reason2-2B-W4A16" ;;
++  bf16)      MODEL="nvidia/Cosmos-Reason2-2B" ;;
++  *) echo "Say which model: bash scripts/vllm_benchmark.sh flashhead  (or w4a16, bf16)" >&2; exit 1 ;;
++esac
++# "NV Power Mode: MODE_50W" -> "50w", "NV Power Mode: MAXN" -> "maxn"
++POWER_MODE=$(nvpmodel -q | head -1 | sed -E 's/.*: *//; s/^MODE_//' | tr 'A-Z' 'a-z')
++OUT="data/results/orin-vllm-$1-$POWER_MODE"
++export VLLM_EXTRA_ARGS='--compilation-config {"cudagraph_mode":"FULL_DECODE_ONLY"}'
++INPUT=""   # "" = images + video (the original config), or clip / video only
++REP=""
++for word in "${@:2}"; do
++  case "$word" in
++    clip|video) INPUT="-$word" ;;
++    rep)   REP="-rep" ;;
++    eager) export VLLM_EXTRA_ARGS="--enforce-eager"; OUT="$OUT-eager" ;;
++    full)  export VLLM_EXTRA_ARGS=""; OUT="$OUT-fullgraphs" ;;
++    *) echo "Unknown option '$word': use clip, video, rep, eager or full" >&2; exit 1 ;;
++  esac
++done
++if [ -n "$REP" ] && [ -z "$INPUT" ]; then
++  echo "rep only works with clip or video, e.g. bash scripts/vllm_benchmark.sh $1 clip rep" >&2; exit 1
++fi
++export VLLM_CONFIG="config/orin-vllm-cosmos-reason2-2b$INPUT$REP.yaml"
++OUT="$OUT$INPUT$REP"
++mkdir -p "$OUT"
++SERVER_LOG="$OUT/vllm_serve.log"
++
++echo "== Power mode (results go to $OUT):"
++nvpmodel -q | head -1
++echo "== GPU clock now: $(cat /sys/devices/platform/bus@0/17000000.gpu/devfreq/17000000.gpu/cur_freq 2>/dev/null || echo unknown) Hz"
++echo "== Extra vLLM flags: ${VLLM_EXTRA_ARGS:-none}"
++echo "== Config: $VLLM_CONFIG"
++
++echo "== Starting the vLLM server with $MODEL (log: $SERVER_LOG)"
++bash scripts/serve_vllm.sh "$MODEL" > "$SERVER_LOG" 2>&1 &
++SERVER_PID=$!
++# Stop the server when this script ends, however it ends.
++trap 'kill $SERVER_PID 2>/dev/null; wait $SERVER_PID 2>/dev/null || true' EXIT
++
++echo "== Waiting for the server (first time also downloads the model)"
++until curl -fsS http://127.0.0.1:8000/v1/models >/dev/null 2>&1; do
++  if ! kill -0 $SERVER_PID 2>/dev/null; then
++    echo "The server stopped. Last lines of its log:" >&2
++    tail -30 "$SERVER_LOG" >&2
++    exit 1
++  fi
++  sleep 5
++done
++echo "Server is up."
++
++echo "== Quick check: the reply below should be readable, not one word repeated"
++curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' \
++  -d '{"model":"cosmos-reason2-2b","messages":[{"role":"user","content":"Reply with the word ready"}],"max_tokens":50}'
++echo
++
++echo "== Running the benchmark"
++# If the server dies mid-run, stop the benchmark instead of sending every
++# remaining request to a dead server.
++(
++  while kill -0 $SERVER_PID 2>/dev/null; do sleep 2; done
++  echo "!! The vLLM server died during the run; stopping. Last lines of its log:"
++  tail -15 "$SERVER_LOG"
++  pkill -f "vlm-bench run-vllm" || true
++) &
++WATCHDOG_PID=$!
++BENCH_STATUS=0
++PYTHONPATH="$PWD" bash scripts/run_orin_vllm.sh || BENCH_STATUS=$?
++kill $WATCHDOG_PID 2>/dev/null || true
++if ! kill -0 $SERVER_PID 2>/dev/null; then
++  echo "Run failed: the server crashed. Results are incomplete; see $SERVER_LOG" >&2
++  exit 1
++fi
++[ "$BENCH_STATUS" -eq 0 ] || { echo "The benchmark exited with an error ($BENCH_STATUS)." >&2; exit 1; }
++
++echo "== Saving results to $OUT"
++cp data/results/orin/orin-vllm-cosmos-reason2-2b* data/results/orin/power.log* \
++   data/results/orin/suite.log "$OUT"/
++
++echo "== Thermal report (also saved to $OUT/thermals.txt)"
++python3 scripts/thermal_summary.py "$OUT/power.log" orin-vllm-cosmos-reason2-2b | tee "$OUT/thermals.txt"
++echo "Done. Results are in $OUT"
+diff --git a/scripts/vllm_compare.sh b/scripts/vllm_compare.sh
+new file mode 100755
+index 0000000..1f5a6ad
+--- /dev/null
++++ b/scripts/vllm_compare.sh
+@@ -0,0 +1,22 @@
++#!/usr/bin/env bash
++# Runs both video methods back to back at the current power mode:
++#   clip  - each window cut straight from the source video
++#   video - each window rebuilt from the extracted frames ("glued" frames)
++# Results: data/results/orin-vllm-<model>-<power mode>-{clip,video}/
++# No repetition penalty: FlashHead picks each token inside the model, so
++# vLLM's repetition_penalty never applies to it (identical output at 1.0 and 1.1).
++# Usage:  bash scripts/vllm_compare.sh            (FlashHead model)
++#         bash scripts/vllm_compare.sh w4a16
++set -uo pipefail
++cd "$(dirname "$0")/.."
++
++MODEL_KEY="${1:-flashhead}"
++for method in clip video; do
++  echo
++  echo "################ $method ################"
++  bash scripts/vllm_benchmark.sh "$MODEL_KEY" "$method" || echo "!! The $method run failed; see its log above."
++  # Let the board cool and clocks settle so one run doesn't heat the next.
++  sleep 60
++done
++echo
++echo "Both runs finished."
+diff --git a/scripts/vllm_setup.sh b/scripts/vllm_setup.sh
+new file mode 100755
+index 0000000..f3f005c
+--- /dev/null
++++ b/scripts/vllm_setup.sh
+@@ -0,0 +1,68 @@
++#!/usr/bin/env bash
++# One-time vLLM setup that changes nothing on the Orin's system.
++# Everything (vLLM, the models, the download cache) goes into one folder on
++# the NVMe drive. To undo it all, delete that folder.
++#
++# Usage:  bash scripts/vllm_setup.sh
++set -euo pipefail
++cd "$(dirname "$0")/.."
++
++NVME_DEVICE=/dev/nvme0n1p1
++
++echo "== Step 1/5: Make sure the NVMe drive is mounted"
++NVME=$(findmnt -no TARGET "$NVME_DEVICE" || true)
++if [ -z "$NVME" ]; then
++  echo "The NVMe isn't mounted. Mounting it now (same as clicking it in Files)."
++  if ! udisksctl mount -b "$NVME_DEVICE" 2>/dev/null; then
++    # Over SSH that's often refused, so mount it with your password instead.
++    # Temporary: it's gone after a reboot and nothing in the system is changed.
++    sudo mkdir -p /media/$USER/nvme
++    sudo mount "$NVME_DEVICE" /media/$USER/nvme
++  fi
++  NVME=$(findmnt -no TARGET "$NVME_DEVICE")
++fi
++echo "NVMe is at: $NVME"
++
++echo "== Step 2/5: Make a 'vllm' folder on the NVMe"
++WORK="$NVME/vllm"
++if ! mkdir -p "$WORK" 2>/dev/null; then
++  echo "The drive belongs to root, so this one folder needs your password."
++  sudo mkdir -p "$WORK"
++  sudo chown "$USER:$USER" "$WORK"
++fi
++mkdir -p "$WORK/hf" "$WORK/tmp"
++
++echo "== Step 3/5: Install vLLM onto the NVMe (several GB, takes a while)"
++if [ ! -d "$WORK/venv" ]; then
++  python3 -m venv "$WORK/venv"
++fi
++# The venv starts with Ubuntu's old pip, which rejects options the install uses.
++"$WORK/venv/bin/python" -m pip install -q -U pip
++# Shortcuts so the repo's scripts find vLLM and the model cache on the NVMe.
++[ -e .venv-vllm ] || ln -s "$WORK/venv" .venv-vllm
++[ -e .hf ] || ln -s "$WORK/hf" .hf
++TMPDIR="$WORK/tmp" bash scripts/setup_orin_vllm.sh
++# vLLM add-on for embedl's FlashHead models. --no-deps: it must not swap torch or vLLM.
++.venv-vllm/bin/pip install --no-cache-dir --no-deps flash-head
++# Needed to load 4-bit (W4A16) models; the Jetson vLLM wheel doesn't declare it.
++# 0.15.0.1 is the version vLLM 0.20.0 pins upstream.
++.venv-vllm/bin/pip install --no-cache-dir --no-deps compressed-tensors==0.15.0.1 loguru
++# Needed to decode video input; also left out by the Jetson wheel. vLLM 0.20.0 wants 4.x.
++.venv-vllm/bin/pip install --no-cache-dir "opencv-python-headless>=4.13,<5" numpy==2.2.6
++
++echo "== Step 4/5: Log in to Hugging Face"
++echo "Before this, accept the licence in your browser on both pages:"
++echo "  https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead"
++echo "  https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16"
++echo "  https://huggingface.co/nvidia/Cosmos-Reason2-2B"
++echo "Then paste a read token (huggingface.co > Settings > Access Tokens)."
++HF_HOME="$PWD/.hf" .venv-vllm/bin/hf auth login
++
++echo "== Step 5/5: Turn on the fix for last time's crash (--enforce-eager)"
++if ! grep -q -- "--enforce-eager" scripts/serve_vllm.sh; then
++  sed -i 's/--no-enable-prefix-caching$/--no-enable-prefix-caching --enforce-eager/' scripts/serve_vllm.sh
++fi
++grep -q -- "--enforce-eager" scripts/serve_vllm.sh && echo "Fix is on."
++
++echo
++echo "Setup done. Next:  bash scripts/vllm_benchmark.sh w4a16"
+diff --git a/vlm_bench/cli.py b/vlm_bench/cli.py
+index 128327d..52082f4 100644
+--- a/vlm_bench/cli.py
++++ b/vlm_bench/cli.py
+@@ -149,7 +149,8 @@ def run_ollama_live(config, args):
+ def run_vllm(config, args):
+     video_paths = video_paths_for(config, args)
+     backends = [vllm_backend.VllmBackend(spec.name, spec.max_tokens, config.vllm.url, spec.input_mode,
+-                                         fps=config.benchmark.fps)
++                                         fps=config.benchmark.fps, source_videos=video_paths,
++                                         repetition_penalty=spec.repetition_penalty)
+                 for spec in config.vllm.models]
+     if not backends:
+         raise SystemExit("No vllm.models in the config; nothing to run.")
+diff --git a/vlm_bench/config.py b/vlm_bench/config.py
+index 550b282..f51a07a 100644
+--- a/vlm_bench/config.py
++++ b/vlm_bench/config.py
+@@ -116,7 +116,9 @@ class OllamaConfig:
+ class VllmModelSpec:
+     name: str
+     max_tokens: int
+-    input_mode: str  # "images" | "video"
++    input_mode: str  # "images" | "video" | "clip"
++    # 1.0 = off (vLLM's default); ollama's default repeat_penalty is 1.1.
++    repetition_penalty: float = 1.0
+ 
+ 
+ @dataclass
+@@ -199,7 +201,8 @@ def load_config(path=None, overrides=None):
+     raw_vllm = config_dict["vllm"]
+     vllm = VllmConfig(
+         url=raw_vllm["url"],
+-        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"], input_mode=m.get("input_mode", "images"))
++        models=[VllmModelSpec(name=m["name"], max_tokens=m["max_tokens"], input_mode=m.get("input_mode", "images"),
++                              repetition_penalty=m.get("repetition_penalty", 1.0))
+                 for m in raw_vllm["models"]],
+     )
+ 
+diff --git a/vlm_bench/vllm_backend.py b/vlm_bench/vllm_backend.py
+index b0dee0f..6cb7dbd 100644
+--- a/vlm_bench/vllm_backend.py
++++ b/vlm_bench/vllm_backend.py
+@@ -42,18 +42,57 @@ def _video_part(frame_paths, fps):
+     raise RuntimeError("ffmpeg could not encode the window with libx264 or ffv1")
+ 
+ 
++def _frame_number(frame_path):
++    """'frame-0005.png' -> 5 (1-based, as extract_frames names them)."""
++    return int(os.path.splitext(os.path.basename(frame_path))[0].split("-")[-1])
++
++
++def _clip_part(source_video, frame_paths, fps):
++    """The window cut straight from the source video (no PNG round trip), resampled
++    to the extraction fps so it holds the same frames the other modes send.
++    Frame n of the extraction sits at (n - 1) / fps seconds."""
++    start_s = (_frame_number(frame_paths[0]) - 1) / fps
++    duration_s = len(frame_paths) / fps
++    with tempfile.TemporaryDirectory() as tmp:
++        clip = os.path.join(tmp, "window.mp4")
++        subprocess.run(
++            ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_s:.3f}", "-t", f"{duration_s:.3f}",
++             "-i", source_video, "-vf", f"fps={fps}", "-an",
++             "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", clip],
++            check=True,
++        )
++        with open(clip, "rb") as clip_file:
++            encoded = base64.b64encode(clip_file.read()).decode()
++    return {"type": "video_url", "video_url": {"url": f"data:video/mp4;base64,{encoded}"}}
++
++
+ class VllmBackend:
+-    """One model served by vLLM; input_mode "images" sends N images, "video" one N-frame clip."""
++    """One model served by vLLM. input_mode "images" sends N images, "video" one clip
++    rebuilt from the N extracted frames, "clip" the same window cut from the source video."""
+ 
+-    def __init__(self, model_name, max_tokens, server_url, input_mode="images", fps=2):
+-        if input_mode not in ("images", "video"):
+-            raise ValueError(f"input_mode must be 'images' or 'video', got {input_mode!r}")
++    def __init__(self, model_name, max_tokens, server_url, input_mode="images", fps=2,
++                 source_videos=(), repetition_penalty=1.0):
++        if input_mode not in ("images", "video", "clip"):
++            raise ValueError(f"input_mode must be 'images', 'video' or 'clip', got {input_mode!r}")
+         self.name = f"{model_name} ({input_mode})"
++        if repetition_penalty != 1.0:
++            self.name = f"{model_name} ({input_mode}, rep {repetition_penalty})"
++        self.repetition_penalty = repetition_penalty
+         self.model_name = model_name
+         self.max_tokens = max_tokens
+         self.server_url = server_url.rstrip("/")
+         self.input_mode = input_mode
+         self.fps = fps
++        # Frames live in <frames_root>/<video stem>[-<height>p]/, so the folder
++        # name leads back to the source video.
++        self.source_videos = {os.path.splitext(os.path.basename(p))[0]: p for p in source_videos}
++
++    def _source_video_for(self, frame_paths):
++        folder = os.path.basename(os.path.dirname(os.path.abspath(frame_paths[0])))
++        for stem in sorted(self.source_videos, key=len, reverse=True):
++            if folder == stem or folder.startswith(stem + "-"):
++                return self.source_videos[stem]
++        return None
+ 
+     def warm_up(self, frame_paths):
+         # The server loads the model at startup; this pays the first-request
+@@ -82,7 +121,12 @@ class VllmBackend:
+         }
+ 
+     def _stream(self, prompt_text, frame_paths, max_tokens, timeout_s):
+-        if self.input_mode == "video":
++        source_video = self._source_video_for(frame_paths) if self.input_mode == "clip" else None
++        if source_video:
++            media = [_clip_part(source_video, frame_paths, self.fps)]
++        elif self.input_mode in ("video", "clip"):
++            # Clip mode falls back to rebuilt frames when there's no source
++            # video, e.g. the blank warm-up frames.
+             media = [_video_part(frame_paths, self.fps)]
+         else:
+             media = [_image_part(p) for p in frame_paths]
+@@ -92,12 +136,13 @@ class VllmBackend:
+             "max_tokens": max_tokens,
+             "temperature": 0,
+             "seed": 42,
++            "repetition_penalty": self.repetition_penalty,
+             "stream": True,
+             "stream_options": {"include_usage": True},
+             # Matches the ollama backend's think=False.
+             "chat_template_kwargs": {"enable_thinking": False},
+         }
+-        if self.input_mode == "video":
++        if self.input_mode in ("video", "clip"):
+             # Every frame of the clip, at its own resolution (the server also
+             # needs --media-io-kwargs '{"video": {"num_frames": -1}}').
+             payload["mm_processor_kwargs"] = {
