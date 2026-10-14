@@ -9,6 +9,8 @@ Examples:
     python -m vlm_bench.cli unload-ollama --config config/orin.yaml
     python -m vlm_bench.cli setup-cosmos-edge --config config/orin.yaml
     python -m vlm_bench.cli run-cosmos-edge --config config/orin.yaml --videos /data/clips
+    python -m vlm_bench.cli run-vllm --config config/orin-vllm-cosmos-reason2-2b.yaml
+    python -m vlm_bench.cli run-hf --config config/orin-hf-cosmos-reason2-2b-video.yaml
 
 Cosmos Edge note: each CLI call is its own process, so a loaded model is
 gone by the next command. 'setup-cosmos-edge' only verifies login and
@@ -20,7 +22,7 @@ a Python/Jupyter session instead.
 import argparse
 import os
 
-from vlm_bench import colab_glue, cosmos_backend, ollama_backend
+from vlm_bench import colab_glue, cosmos_backend, hf_vlm_backend, ollama_backend, vllm_backend
 from vlm_bench.config import load_config
 from vlm_bench.frames import resolve_videos
 from vlm_bench.runner import run_benchmark
@@ -35,6 +37,8 @@ def build_parser():
     shared.add_argument("--fps", type=int, default=None, help="Override benchmark.fps.")
     shared.add_argument("--window-size", type=int, default=None, help="Override benchmark.window_size.")
     shared.add_argument("--stride", type=int, default=None, help="Override benchmark.stride.")
+    shared.add_argument("--frame-height", type=int, default=None,
+                        help="Override benchmark.frame_height, e.g. 480 to send 854x480 frames.")
     shared.add_argument("--force-extract", action="store_true", help="Re-extract frames even if cached.")
     shared.add_argument("--out", default=None, help="Results file name, written under <results_dir>/.")
 
@@ -48,6 +52,10 @@ def build_parser():
                           help="Run the benchmark over every configured ollama model.")
     subparsers.add_parser("unload-ollama", parents=[shared],
                           help="Evict all configured ollama models from VRAM.")
+    subparsers.add_parser("run-vllm", parents=[shared],
+                          help="Run the benchmark over every configured model on a running vLLM server.")
+    subparsers.add_parser("run-hf", parents=[shared],
+                          help="Load the hf_vlm model with transformers, run it on images or video, free its VRAM.")
     subparsers.add_parser("setup-cosmos-edge", parents=[shared],
                           help="Verify Hugging Face login and dependencies, smoke-test loading the reasoner.")
     subparsers.add_parser("run-cosmos-edge", parents=[shared],
@@ -68,6 +76,8 @@ def apply_cli_overrides(config, args):
         config.benchmark.window_size = args.window_size
     if args.stride is not None:
         config.benchmark.stride = args.stride
+    if args.frame_height is not None:
+        config.benchmark.frame_height = args.frame_height
     if args.force_extract:
         config.benchmark.force_extract = True
     return config
@@ -90,8 +100,10 @@ def cosmos_backend_for(config):
     )
 
 
-def prepare_cosmos_environment():
-    cosmos_backend.hf_login()
+def prepare_cosmos_environment(model_id):
+    # Weights already on disk (e.g. a shared ~/models folder) need no login.
+    if not os.path.isdir(model_id):
+        cosmos_backend.hf_login()
     cosmos_backend.ensure_torch_with_cuda()
     cosmos_backend.ensure_transformers()
 
@@ -108,12 +120,30 @@ def run_ollama(config, args):
         stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
         out_path=results_path(config, args, "window_results.json"),
         force_extract=config.benchmark.force_extract,
+        frame_height=config.benchmark.frame_height,
+    )
+
+
+def run_vllm(config, args):
+    video_paths = video_paths_for(config, args)
+    backends = [vllm_backend.VllmBackend(spec.name, spec.max_tokens, config.vllm.url, spec.input_mode,
+                                         fps=config.benchmark.fps)
+                for spec in config.vllm.models]
+    if not backends:
+        raise SystemExit("No vllm.models in the config; nothing to run.")
+    run_benchmark(
+        backends, video_paths,
+        fps=config.benchmark.fps, window_size=config.benchmark.window_size,
+        stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
+        out_path=results_path(config, args, "vllm_results.json"),
+        force_extract=config.benchmark.force_extract,
+        frame_height=config.benchmark.frame_height,
     )
 
 
 def run_cosmos(config, args):
     video_paths = video_paths_for(config, args)
-    prepare_cosmos_environment()
+    prepare_cosmos_environment(config.cosmos_edge.model_id)
     backend = cosmos_backend_for(config)
     backend.load()
     try:
@@ -123,13 +153,35 @@ def run_cosmos(config, args):
             stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
             out_path=results_path(config, args, "cosmos_edge_results.json"),
             force_extract=config.benchmark.force_extract,
+            frame_height=config.benchmark.frame_height,
+        )
+    finally:
+        backend.unload()
+
+
+def run_hf(config, args):
+    video_paths = video_paths_for(config, args)
+    prepare_cosmos_environment(config.hf_vlm.model_id)
+    backend = hf_vlm_backend.HfVlmBackend(
+        config.hf_vlm.model_id, config.hf_vlm.max_tokens, config.hf_vlm.dtype,
+        config.hf_vlm.input_mode, fps=config.benchmark.fps,
+    )
+    backend.load()
+    try:
+        run_benchmark(
+            [backend], video_paths,
+            fps=config.benchmark.fps, window_size=config.benchmark.window_size,
+            stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
+            out_path=results_path(config, args, "hf_vlm_results.json"),
+            force_extract=config.benchmark.force_extract,
+            frame_height=config.benchmark.frame_height,
         )
     finally:
         backend.unload()
 
 
 def check_cosmos(config):
-    prepare_cosmos_environment()
+    prepare_cosmos_environment(config.cosmos_edge.model_id)
     backend = cosmos_backend_for(config)
     backend.load()
     backend.unload()
@@ -156,6 +208,10 @@ def main(argv=None):
         ollama_backend.unload_all(config.ollama.models, config.ollama.url)
     elif args.command == "run":
         run_ollama(config, args)
+    elif args.command == "run-vllm":
+        run_vllm(config, args)
+    elif args.command == "run-hf":
+        run_hf(config, args)
     elif args.command == "setup-cosmos-edge":
         check_cosmos(config)
     elif args.command == "run-cosmos-edge":
