@@ -1,0 +1,499 @@
+[
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Auger_to_Worker_Collision.mp4",
+  "window": [
+   "frame-0001.png",
+   "frame-0002.png",
+   "frame-0003.png",
+   "frame-0004.png",
+   "frame-0005.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "drill rig",
+   "trend": "stable",
+   "severity": "low",
+   "rationale": "no workers are visible in the frames."
+  },
+  "t": [
+   0.0,
+   2.0
+  ],
+  "gate_p": 0.6204,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1973,
+  "gen_tokens": 72,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"drill rig\", \"trend\": \"stable\", \"severity\": \"low\", \"rationale\": \"no workers are visible in the frames.\"}",
+  "wall_s": 14.3,
+  "peak_mem_gb": 12.24
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Auger_to_Worker_Collision.mp4",
+  "window": [
+   "frame-0005.png",
+   "frame-0006.png",
+   "frame-0007.png",
+   "frame-0008.png",
+   "frame-0009.png"
+  ],
+  "answer": null,
+  "t": [
+   2.0,
+   4.0
+  ],
+  "gate_p": 0.3012,
+  "gate_fired": false,
+  "canvases": 8,
+  "prompt_tokens": 1946
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Auger_to_Worker_Collision.mp4",
+  "window": [
+   "frame-0009.png",
+   "frame-0010.png",
+   "frame-0011.png",
+   "frame-0012.png",
+   "frame-0013.png"
+  ],
+  "answer": {
+   "hazard_present": true,
+   "hazard_probability": 0.9,
+   "hazard_type": "struck_by",
+   "persons_at_risk": 1,
+   "equipment_involved": "drill bit",
+   "trend": "escalating",
+   "severity": "critical",
+   "rationale": "the drill bit is moving closer to the worker who is walking towards the vehicle."
+  },
+  "t": [
+   4.0,
+   6.0
+  ],
+  "gate_p": 0.4189,
+  "gate_fired": true,
+  "canvases": 12,
+  "prompt_tokens": 2549,
+  "gen_tokens": 83,
+  "ok": true,
+  "response": "{\"hazard_present\": true, \"hazard_probability\": 0.9, \"hazard_type\": \"struck_by\", \"persons_at_risk\": 1, \"equipment_involved\": \"drill bit\", \"trend\": \"escalating\", \"severity\": \"critical\", \"rationale\": \"the drill bit is moving closer to the worker who is walking towards the vehicle.\"}",
+  "wall_s": 19.61,
+  "peak_mem_gb": 13.14
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Auger_to_Worker_Collision.mp4",
+  "window": [
+   "frame-0013.png",
+   "frame-0014.png",
+   "frame-0015.png",
+   "frame-0016.png",
+   "frame-0017.png"
+  ],
+  "answer": {
+   "hazard_present": true,
+   "hazard_probability": 0.9,
+   "hazard_type": "proximity_to_plant",
+   "persons_at_risk": 1,
+   "equipment_involved": "rotating drill bit",
+   "trend": "de-escalating",
+   "severity": "medium",
+   "rationale": "the worker is walking directly in the path of the rotating drill bit, which is moving closer to him over time."
+  },
+  "t": [
+   6.0,
+   8.0
+  ],
+  "gate_p": 0.6132,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1973,
+  "gen_tokens": 95,
+  "ok": true,
+  "response": "{\"hazard_present\": true, \"hazard_probability\": 0.9, \"hazard_type\": \"proximity_to_plant\", \"persons_at_risk\": 1, \"equipment_involved\": \"rotating drill bit\", \"trend\": \"de-escalating\", \"severity\": \"medium\", \"rationale\": \"the worker is walking directly in the path of the rotating drill bit, which is moving closer to him over time.\"}",
+  "wall_s": 16.49,
+  "peak_mem_gb": 12.24
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Auger_to_Worker_Collision.mp4",
+  "window": [
+   "frame-0017.png",
+   "frame-0018.png",
+   "frame-0019.png",
+   "frame-0020.png",
+   "frame-0021.png"
+  ],
+  "answer": null,
+  "t": [
+   8.0,
+   10.0
+  ],
+  "gate_p": 0.2854,
+  "gate_fired": false,
+  "canvases": 16,
+  "prompt_tokens": 3125
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+  "window": [
+   "frame-0001.png",
+   "frame-0002.png",
+   "frame-0003.png",
+   "frame-0004.png",
+   "frame-0005.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "the worker is standing safely away from the moving machinery"
+  },
+  "t": [
+   0.0,
+   2.0
+  ],
+  "gate_p": 0.4999,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1955,
+  "gen_tokens": 70,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"the worker is standing safely away from the moving machinery\"}",
+  "wall_s": 14.12,
+  "peak_mem_gb": 12.21
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+  "window": [
+   "frame-0005.png",
+   "frame-0006.png",
+   "frame-0007.png",
+   "frame-0008.png",
+   "frame-0009.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "the worker is standing safely away from the rotating bucket of the dump truck"
+  },
+  "t": [
+   2.0,
+   4.0
+  ],
+  "gate_p": 0.6343,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1937,
+  "gen_tokens": 74,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"the worker is standing safely away from the rotating bucket of the dump truck\"}",
+  "wall_s": 14.39,
+  "peak_mem_gb": 12.18
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+  "window": [
+   "frame-0009.png",
+   "frame-0010.png",
+   "frame-0011.png",
+   "frame-0012.png",
+   "frame-0013.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "none",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "the worker is standing still and not in motion, and the machinery is not moving"
+  },
+  "t": [
+   4.0,
+   6.0
+  ],
+  "gate_p": 0.4529,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1946,
+  "gen_tokens": 78,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"none\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"the worker is standing still and not in motion, and the machinery is not moving\"}",
+  "wall_s": 14.91,
+  "peak_mem_gb": 12.2
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+  "window": [
+   "frame-0013.png",
+   "frame-0014.png",
+   "frame-0015.png",
+   "frame-0016.png",
+   "frame-0017.png"
+  ],
+  "answer": {
+   "hazard_present": true,
+   "hazard_probability": 0.9,
+   "hazard_type": "proximity_to_plant",
+   "persons_at_risk": 1,
+   "equipment_involved": "drill rig",
+   "trend": "de-escalating",
+   "severity": "medium",
+   "rationale": "the worker is moving away from the drill rig as the drill is retracted."
+  },
+  "t": [
+   6.0,
+   8.0
+  ],
+  "gate_p": 0.7944,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1973,
+  "gen_tokens": 87,
+  "ok": true,
+  "response": "{\"hazard_present\": true, \"hazard_probability\": 0.9, \"hazard_type\": \"proximity_to_plant\", \"persons_at_risk\": 1, \"equipment_involved\": \"drill rig\", \"trend\": \"de-escalating\", \"severity\": \"medium\", \"rationale\": \"the worker is moving away from the drill rig as the drill is retracted.\"}",
+  "wall_s": 15.96,
+  "peak_mem_gb": 12.23
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+  "window": [
+   "frame-0017.png",
+   "frame-0018.png",
+   "frame-0019.png",
+   "frame-0020.png",
+   "frame-0021.png"
+  ],
+  "answer": {
+   "hazard_present": true,
+   "hazard_probability": 0.9,
+   "hazard_type": "proximity_to_plant",
+   "persons_at_risk": 1,
+   "equipment_involved": "excavator bucket",
+   "trend": "escalating",
+   "severity": "high",
+   "rationale": "the excavator bucket is moving closer to the worker, reducing the distance between them and increasing the risk of being struck."
+  },
+  "t": [
+   8.0,
+   10.0
+  ],
+  "gate_p": 0.7106,
+  "gate_fired": true,
+  "canvases": 12,
+  "prompt_tokens": 2540,
+  "gen_tokens": 94,
+  "ok": true,
+  "response": "{\"hazard_present\": true, \"hazard_probability\": 0.9, \"hazard_type\": \"proximity_to_plant\", \"persons_at_risk\": 1, \"equipment_involved\": \"excavator bucket\", \"trend\": \"escalating\", \"severity\": \"high\", \"rationale\": \"the excavator bucket is moving closer to the worker, reducing the distance between them and increasing the risk of being struck.\"}",
+  "wall_s": 22.28,
+  "peak_mem_gb": 13.12
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Edge_and_Rollover_Hazard__.mp4",
+  "window": [
+   "frame-0001.png",
+   "frame-0002.png",
+   "frame-0003.png",
+   "frame-0004.png",
+   "frame-0005.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "none",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "no hazards present in the video sequence"
+  },
+  "t": [
+   0.0,
+   2.0
+  ],
+  "gate_p": 0.767,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1964,
+  "gen_tokens": 69,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"none\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"no hazards present in the video sequence\"}",
+  "wall_s": 14.8,
+  "peak_mem_gb": 12.22
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Edge_and_Rollover_Hazard__.mp4",
+  "window": [
+   "frame-0005.png",
+   "frame-0006.png",
+   "frame-0007.png",
+   "frame-0008.png",
+   "frame-0009.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "large mining truck",
+   "trend": "stable",
+   "severity": "low",
+   "rationale": "no workers or hazards are visible in the sequence of frames."
+  },
+  "t": [
+   2.0,
+   4.0
+  ],
+  "gate_p": 0.849,
+  "gate_fired": true,
+  "canvases": 12,
+  "prompt_tokens": 2549,
+  "gen_tokens": 76,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"large mining truck\", \"trend\": \"stable\", \"severity\": \"low\", \"rationale\": \"no workers or hazards are visible in the sequence of frames.\"}",
+  "wall_s": 20.56,
+  "peak_mem_gb": 13.14
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Edge_and_Rollover_Hazard__.mp4",
+  "window": [
+   "frame-0009.png",
+   "frame-0010.png",
+   "frame-0011.png",
+   "frame-0012.png",
+   "frame-0013.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "none",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "no persons or equipment are visible in the frames"
+  },
+  "t": [
+   4.0,
+   6.0
+  ],
+  "gate_p": 0.8534,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1955,
+  "gen_tokens": 71,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"none\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"no persons or equipment are visible in the frames\"}",
+  "wall_s": 15.77,
+  "peak_mem_gb": 12.21
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Edge_and_Rollover_Hazard__.mp4",
+  "window": [
+   "frame-0013.png",
+   "frame-0014.png",
+   "frame-0015.png",
+   "frame-0016.png",
+   "frame-0017.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "none",
+   "trend": "none",
+   "severity": "none",
+   "rationale": "no persons or equipment are visible in the frames"
+  },
+  "t": [
+   6.0,
+   8.0
+  ],
+  "gate_p": 0.6889,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1928,
+  "gen_tokens": 71,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"none\", \"trend\": \"none\", \"severity\": \"none\", \"rationale\": \"no persons or equipment are visible in the frames\"}",
+  "wall_s": 14.97,
+  "peak_mem_gb": 12.17
+ },
+ {
+  "model": "microsoft/Mage-VL (streaming codec)",
+  "prompt": "json",
+  "video": "Edge_and_Rollover_Hazard__.mp4",
+  "window": [
+   "frame-0017.png",
+   "frame-0018.png",
+   "frame-0019.png",
+   "frame-0020.png",
+   "frame-0021.png"
+  ],
+  "answer": {
+   "hazard_present": false,
+   "hazard_probability": 0.0,
+   "hazard_type": "none",
+   "persons_at_risk": 0,
+   "equipment_involved": "large mining vehicle",
+   "trend": "stable",
+   "severity": "low",
+   "rationale": "no workers or hazards are visible in the frames."
+  },
+  "t": [
+   8.0,
+   10.0
+  ],
+  "gate_p": 0.711,
+  "gate_fired": true,
+  "canvases": 8,
+  "prompt_tokens": 1928,
+  "gen_tokens": 74,
+  "ok": true,
+  "response": "{\"hazard_present\": false, \"hazard_probability\": 0.0, \"hazard_type\": \"none\", \"persons_at_risk\": 0, \"equipment_involved\": \"large mining vehicle\", \"trend\": \"stable\", \"severity\": \"low\", \"rationale\": \"no workers or hazards are visible in the frames.\"}",
+  "wall_s": 14.99,
+  "peak_mem_gb": 12.17
+ }
+]
