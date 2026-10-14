@@ -125,7 +125,7 @@ patches = [
      '            "-i", str(src_video),\n'
      '            "-ss", f"{max(0.0, start):.3f}",\n'
      '            "-t", f"{duration:.3f}",\n'
-     '            "-an", "-c:v", "libx264", "-qp", "0",\n'),
+     '            "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18",\n'),
     ('''@torch.inference_mode()
 def generate_current_segment(model, processor, inputs: dict, max_new_tokens: int) -> str:
     output = model.generate(
@@ -248,6 +248,19 @@ LIVE_MAIN = '''    reader = VideoReader(args.video, ctx=cpu(0), num_threads=1)
     clip_dir.mkdir(parents=True, exist_ok=True)
     window = args.segment_sec
 
+    # Warm-up before the camera starts: the gate loads its weights on first call
+    # (13-15 s in the first live run), and the first generate pays CUDA warm-up.
+    t_warm = time.time()
+    warm = to_device(build_segment_inputs(processor, args.video, 0.5, 0.5 + window, args.video_backend,
+                                          clip_dir, args.num_frames, args.cur_fps), args.device, model.dtype)
+    with torch.inference_mode():
+        model.streammind_gate_forward_segments([gate_inputs(warm)])
+        model.generate(**warm, max_new_tokens=1, do_sample=False)
+    torch.cuda.synchronize()
+    warmup_s = time.time() - t_warm
+    del warm
+    torch.cuda.empty_cache()
+
     T_s = time.time()  # camera starts streaming
     while True:
         now = time.time() - T_s
@@ -296,6 +309,7 @@ LIVE_MAIN = '''    reader = VideoReader(args.video, ctx=cpu(0), num_threads=1)
         if end >= duration:
             break
     print("TIMING " + json.dumps({"clip_s": round(duration, 2), "load_s": round(load_s, 2),
+                                  "warmup_s": round(warmup_s, 2),
                                   "stream_wall_s": round(time.time() - T_s, 2)}), flush=True)
 
 
@@ -451,8 +465,8 @@ LIVE_CONFIGS = [(2, 150000), (4, 150000)]  # (window_sec, max_pixels)
 ONSET_S = {"Auger_to_Worker_Collision.mp4": 2.0,  # labels/clips.csv
            "Crushing_Between_Truck_and_Infrastructure.mp4": 0.0,
            "Edge_and_Rollover_Hazard__.mp4": 3.0}
-LIVE_PATH = "/kaggle/working/mage_vl_live.json"
-LIVE_SUMMARY_PATH = "/kaggle/working/mage_vl_live_summary.json"
+LIVE_PATH = "/kaggle/working/mage_vl_live_v2.json"
+LIVE_SUMMARY_PATH = "/kaggle/working/mage_vl_live_summary_v2.json"
 
 live = json.load(open(LIVE_PATH)) if os.path.exists(LIVE_PATH) else []
 live_summary = json.load(open(LIVE_SUMMARY_PATH)) if os.path.exists(LIVE_SUMMARY_PATH) else []
@@ -563,7 +577,8 @@ def run_live_gpu(gpu):
         live_clip(clip_name, clip_paths[clip_name], gpu, seg, mp)
 
 
-threads = [threading.Thread(target=run_live_gpu, args=(g,)) for g in range(2)]
+LIVE_PARALLEL = 1  # 1 = one live clip at a time, so CPU-side cut/encode timings aren't shared
+threads = [threading.Thread(target=run_live_gpu, args=(g,)) for g in range(LIVE_PARALLEL)]
 for t in threads:
     t.start()
 for t in threads:
