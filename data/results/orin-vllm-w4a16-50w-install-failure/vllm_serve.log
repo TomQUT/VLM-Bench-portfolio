@@ -1,0 +1,88 @@
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299] 
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299]        █     █     █▄   ▄█
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.20.0
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299]   █▄█▀ █     █     █     █  model   embedl/Cosmos-Reason2-2B-W4A16
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:299] 
+(APIServer pid=47723) INFO 10-14 14:13:55 [utils.py:233] non-default args: {'model_tag': 'embedl/Cosmos-Reason2-2B-W4A16', 'host': '127.0.0.1', 'model': 'embedl/Cosmos-Reason2-2B-W4A16', 'max_model_len': 8192, 'enforce_eager': True, 'served_model_name': ['cosmos-reason2-2b'], 'reasoning_parser': 'qwen3', 'gpu_memory_utilization': 0.5, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 5, 'video': 1}, 'media_io_kwargs': {'video': {'num_frames': -1}}}
+(APIServer pid=47723) Traceback (most recent call last):
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 403, in hf_raise_for_status
+(APIServer pid=47723)     response.raise_for_status()
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/requests/models.py", line 1167, in raise_for_status
+(APIServer pid=47723)     raise HTTPError(http_error_msg, response=self)
+(APIServer pid=47723) requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16/resolve/main/config.json
+(APIServer pid=47723) 
+(APIServer pid=47723) The above exception was the direct cause of the following exception:
+(APIServer pid=47723) 
+(APIServer pid=47723) Traceback (most recent call last):
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 479, in cached_files
+(APIServer pid=47723)     hf_hub_download(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+(APIServer pid=47723)     return fn(*args, **kwargs)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1014, in hf_hub_download
+(APIServer pid=47723)     return _hf_hub_download_to_cache_dir(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1121, in _hf_hub_download_to_cache_dir
+(APIServer pid=47723)     _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1662, in _raise_on_head_call_error
+(APIServer pid=47723)     raise head_call_error
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1550, in _get_metadata_or_catch_error
+(APIServer pid=47723)     metadata = get_hf_file_metadata(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+(APIServer pid=47723)     return fn(*args, **kwargs)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1467, in get_hf_file_metadata
+(APIServer pid=47723)     r = _request_wrapper(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+(APIServer pid=47723)     response = _request_wrapper(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 307, in _request_wrapper
+(APIServer pid=47723)     hf_raise_for_status(response)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 420, in hf_raise_for_status
+(APIServer pid=47723)     raise _format(GatedRepoError, message, response) from e
+(APIServer pid=47723) huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6acf017f-30d83424760e09590aa8e0d3;457ebee7-8f63-47f1-a42e-f8bd90a470cc)
+(APIServer pid=47723) 
+(APIServer pid=47723) Cannot access gated repo for url https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16/resolve/main/config.json.
+(APIServer pid=47723) Access to model embedl/Cosmos-Reason2-2B-W4A16 is restricted and you are not in the authorized list. Visit https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16 to ask for access.
+(APIServer pid=47723) 
+(APIServer pid=47723) The above exception was the direct cause of the following exception:
+(APIServer pid=47723) 
+(APIServer pid=47723) Traceback (most recent call last):
+(APIServer pid=47723)   File "/home/nvidia/LeHoangNamKhanh/VLM-Bench-orin-live/.venv-vllm/bin/vllm", line 6, in <module>
+(APIServer pid=47723)     sys.exit(main())
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/cli/main.py", line 92, in main
+(APIServer pid=47723)     args.dispatch_function(args)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/cli/serve.py", line 122, in cmd
+(APIServer pid=47723)     uvloop.run(run_server(args))
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/uvloop/__init__.py", line 69, in run
+(APIServer pid=47723)     return loop.run_until_complete(wrapper())
+(APIServer pid=47723)   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=47723)     return await main
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/openai/api_server.py", line 678, in run_server
+(APIServer pid=47723)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/openai/api_server.py", line 692, in run_server_worker
+(APIServer pid=47723)     async with build_async_engine_client(
+(APIServer pid=47723)   File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+(APIServer pid=47723)     return await anext(self.gen)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/openai/api_server.py", line 100, in build_async_engine_client
+(APIServer pid=47723)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=47723)   File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+(APIServer pid=47723)     return await anext(self.gen)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/entrypoints/openai/api_server.py", line 124, in build_async_engine_client_from_engine_args
+(APIServer pid=47723)     vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/engine/arg_utils.py", line 1617, in create_engine_config
+(APIServer pid=47723)     maybe_override_with_speculators(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/vllm/transformers_utils/config.py", line 598, in maybe_override_with_speculators
+(APIServer pid=47723)     config_dict, _ = PretrainedConfig.get_config_dict(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/transformers/configuration_utils.py", line 662, in get_config_dict
+(APIServer pid=47723)     config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/transformers/configuration_utils.py", line 721, in _get_config_dict
+(APIServer pid=47723)     resolved_config_file = cached_file(
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 322, in cached_file
+(APIServer pid=47723)     file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+(APIServer pid=47723)   File "/media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 543, in cached_files
+(APIServer pid=47723)     raise OSError(
+(APIServer pid=47723) OSError: You are trying to access a gated repo.
+(APIServer pid=47723) Make sure to have access to it at https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16.
+(APIServer pid=47723) 403 Client Error. (Request ID: Root=1-6acf017f-30d83424760e09590aa8e0d3;457ebee7-8f63-47f1-a42e-f8bd90a470cc)
+(APIServer pid=47723) 
+(APIServer pid=47723) Cannot access gated repo for url https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16/resolve/main/config.json.
+(APIServer pid=47723) Access to model embedl/Cosmos-Reason2-2B-W4A16 is restricted and you are not in the authorized list. Visit https://huggingface.co/embedl/Cosmos-Reason2-2B-W4A16 to ask for access.

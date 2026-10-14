@@ -154,6 +154,8 @@ All are in `scripts/vllm_setup.sh` / `scripts/setup_orin_vllm.sh` now:
   were already handled.
 - Model download from Hugging Face stalled once at 72 MB; `hf download`
   resumes it.
+- `data/results/orin-vllm-w4a16-50w-install-failure/vllm_serve.log` is the
+  first server start, failing with `No module named 'compressed_tensors'`.
 
 Not pursued: NVIDIA's NGC FP8 checkpoint (`nim/nvidia/cosmos-reason2-2b:1208-fp8-static-kv8`)
 returned 402 (subscription) on this account, and a forum report says FP8 on
@@ -193,6 +195,8 @@ reboot, so each mode was set with `nvpmodel` and a restart.
 | 50W clip | open | 4.68 s | 7.78 s | 1.85 s | 88.5 tok/s | 15 | 15.6 W / 21.2 W | ~73 J | 55.1 C | 0 |
 | 30W clip | json | **7.00 s** | 10.27 s | 3.67 s | 46.4 tok/s | 0 | 8.5 W / 9.7 W | **~60 J** | 52.2 C | 0 |
 | 30W clip | open | 9.29 s | 14.85 s | 3.80 s | 46.7 tok/s | 17 | 8.5 W / 9.7 W | ~79 J | 52.2 C | 0 |
+| 30W video (glued frames) | json | 7.25 s | 14.91 s | 3.84 s | 46.4 tok/s | 2 | 8.4 W / 9.7 W | ~61 J | 52.5 C | 0 |
+| 30W video (glued frames) | open | 9.02 s | 14.96 s | 3.95 s | 46.9 tok/s | 14 | 8.4 W / 9.7 W | ~76 J | 52.5 C | 0 |
 | ollama 50W (images) | json | 12.58 s | 19.93 s | 7.58 s | 45.7 tok/s | 3 | 13.3 W / 16.2 W | ~167 J | 57.8 C | 0 |
 
 (Energy per call = run-average GPU+SoC power x mean time per call; an estimate.)
@@ -203,8 +207,12 @@ reboot, so each mode was set with `nvpmodel` and a restart.
   protect decode speed as expected.
 - 30W draws 45% less power but each call takes 2.1x longer, so energy per
   detection goes **up** (~60 J vs ~53 J). The lower mode is not more efficient.
-- Accuracy is unchanged (json: 0.88, every window answered "hazard"), as
-  expected: the power mode changes speed, not the answers.
+- Accuracy is unchanged (json: clip 0.88, video 0.83 with 2 unparsed; every
+  parsed window answered "hazard"), as expected: the power mode changes
+  speed, not the answers.
+- Clip and glued-frame video again perform the same (json 7.00 s vs 7.25 s,
+  46.4 tok/s both), matching 50W (3.40 s vs 3.47 s), so the choice between
+  them rests on fit with the camera pipeline, which favours clip.
 
 **Decision: 50W.** The latency budget for a hazard alert is under ~6 s after
 the trigger; in a safety system an alert that arrives late is as bad as none.

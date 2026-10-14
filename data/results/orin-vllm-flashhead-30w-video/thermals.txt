@@ -1,0 +1,8 @@
+Thermals and clocks for orin-vllm-cosmos-reason2-2b (1662 samples, every 0.5 s)
+  tj   temp  start  49.2C  max  52.5C  end  51.8C
+  gpu  temp  start  43.6C  max  48.3C  end  47.9C
+  cpu  temp  start  49.2C  max  52.5C  end  51.8C
+  soc0 temp  start  46.4C  max  48.4C  end  48.2C
+  GPU clock, share of time: 306 MHz 6%, 408 MHz 1%, 510 MHz 1%, 612 MHz 90%
+  GPU busy on average: 86%   GPU+SoC power on average: 8437 mW, peak 9664 mW
+  over-current events during this run (oc1,oc2,oc3): 0,0,0   (since boot: 0,0,0)
