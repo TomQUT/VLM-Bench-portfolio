@@ -1,0 +1,41 @@
+[
+  {
+    "model": "qwen3.5:4b live",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "onset_s": 2.0,
+    "first_alert_s": 31.18,
+    "detection_delay_s": 29.18,
+    "windows_processed": 2,
+    "windows_correct": 1,
+    "false_alerts": 1,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 17.0,
+    "stream_wall_s": 35.58
+  },
+  {
+    "model": "qwen3.5:4b live",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "onset_s": 0.0,
+    "first_alert_s": 14.64,
+    "detection_delay_s": 14.64,
+    "windows_processed": 2,
+    "windows_correct": 2,
+    "false_alerts": 0,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 17.33,
+    "stream_wall_s": 35.81
+  },
+  {
+    "model": "qwen3.5:4b live",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "onset_s": 3.0,
+    "first_alert_s": 30.74,
+    "detection_delay_s": 27.74,
+    "windows_processed": 2,
+    "windows_correct": 1,
+    "false_alerts": 1,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 16.75,
+    "stream_wall_s": 35.03
+  }
+]

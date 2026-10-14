@@ -1,0 +1,41 @@
+[
+  {
+    "model": "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M live",
+    "video": "Auger_to_Worker_Collision.mp4",
+    "onset_s": 2.0,
+    "first_alert_s": 25.88,
+    "detection_delay_s": 23.88,
+    "windows_processed": 2,
+    "windows_correct": 1,
+    "false_alerts": 1,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 12.85,
+    "stream_wall_s": 28.64
+  },
+  {
+    "model": "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M live",
+    "video": "Crushing_Between_Truck_and_Infrastructure.mp4",
+    "onset_s": 0.0,
+    "first_alert_s": 11.4,
+    "detection_delay_s": 11.4,
+    "windows_processed": 2,
+    "windows_correct": 2,
+    "false_alerts": 0,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 11.42,
+    "stream_wall_s": 25.66
+  },
+  {
+    "model": "hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M live",
+    "video": "Edge_and_Rollover_Hazard__.mp4",
+    "onset_s": 3.0,
+    "first_alert_s": 25.84,
+    "detection_delay_s": 22.84,
+    "windows_processed": 2,
+    "windows_correct": 1,
+    "false_alerts": 1,
+    "frames_never_seen": 10,
+    "alert_latency_after_window_s_median": 12.78,
+    "stream_wall_s": 28.89
+  }
+]

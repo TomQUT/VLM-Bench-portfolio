@@ -1,0 +1,6 @@
+== orin-cosmos-reason2-2b
+NAME                                            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+hf.co/apolo13x/Cosmos-Reason2-2B-GGUF:Q4_K_M    5b13749607f2    2.5 GB    100% GPU     8192       llamacpp    9 minutes from now    
+== orin-qwen35-4b
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen3.5:4b    d8b0f5e9760c    3.3 GB    100% GPU     8192       llamacpp    9 minutes from now    
