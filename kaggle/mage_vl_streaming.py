@@ -1,5 +1,6 @@
 import json
 import os
+import queue
 import shutil
 import subprocess
 import threading
@@ -102,7 +103,13 @@ UPSTREAM_URL = ("https://raw.githubusercontent.com/microsoft/Mage/"
 src = urllib.request.urlopen(UPSTREAM_URL).read().decode()
 patches = [
     ('USER_PROMPT = "Please describe the video content in detail based on the provided information."',
-     f"USER_PROMPT = {JSON_PROMPT!r}"),
+     f"USER_PROMPT = {JSON_PROMPT!r}\n"
+     'MAX_PIXELS = int(os.environ.get("MAGE_MAX_PIXELS", "150000"))\n'
+     'FORCE_GENERATE = os.environ.get("MAGE_FORCE_GENERATE") == "1"'),
+    ('            codec_config={"patch": 16, "max_pixels": 150000},\n'
+     '            max_pixels=150000,\n',
+     '            codec_config={"patch": 16, "max_pixels": MAX_PIXELS},\n'
+     '            max_pixels=MAX_PIXELS,\n'),
     ('            "-ss", f"{max(0.0, start):.3f}",\n'
      '            "-t", f"{duration:.3f}",\n'
      '            "-i", str(src_video),\n'
@@ -127,7 +134,7 @@ patches = [
                "gate_fired": probability >= args.gate_threshold,
                "canvases": int(inputs["image_grid_thw"][:, 0].sum()),
                "prompt_tokens": int(inputs["input_ids"].shape[1])}
-        if not rec["gate_fired"]:
+        if not rec["gate_fired"] and not FORCE_GENERATE:
             print(f"[t={start:.1f}-{end:.1f}s] gate=silence (p={probability:.2f})")
         else:
             torch.cuda.reset_peak_memory_stats()
@@ -165,22 +172,30 @@ def parse_json_answer(response):
         return None
 
 
-results = []
+# (segment_sec, max_pixels). Cheapest first; 4s @ 300k may OOM on a T4 (fine on the Orin).
+CONFIGS = [(2, 150000), (2, 300000), (4, 150000), (4, 300000)]
+RESULTS_PATH = "/kaggle/working/mage_vl_sweep.json"
+
+results = json.load(open(RESULTS_PATH)) if os.path.exists(RESULTS_PATH) else []
+lock = threading.Lock()
 
 
-def stream_clip(clip_name, path, gpu):
-    tag = f"gpu{gpu} {clip_name[:20]}"
-    cache = WRITABLE_VIDEO_DIR / f".cache_{Path(clip_name).stem}"
-    shutil.rmtree(cache, ignore_errors=True)
-    shutil.rmtree(WRITABLE_VIDEO_DIR / ".streammind_clips", ignore_errors=True)  # bad cuts from the old run
+def model_name(seg, mp):
+    return f"microsoft/Mage-VL (codec {seg}s {mp // 1000}k)"
 
-    print(f"\n{'='*75}\nSTREAMING FULL CLIP: {clip_name} on GPU {gpu}\n{'='*75}", flush=True)
+
+def stream_clip(clip_name, path, gpu, seg, mp):
+    tag = f"gpu{gpu} {seg}s/{mp // 1000}k {clip_name[:20]}"
+    cache = WRITABLE_VIDEO_DIR / f".cache_{Path(clip_name).stem}_{seg}s_{mp}"
+    shutil.rmtree(cache / "codec", ignore_errors=True)
+
+    print(f"\n{'='*75}\nSTREAMING FULL CLIP: {clip_name} on GPU {gpu} ({seg}s, {mp} px)\n{'='*75}", flush=True)
     cmd = [
         "python", "-u", str(PATCHED_SCRIPT),
         "--checkpoint", MODEL_PATH,
         "--video", path,
         "--video_backend", "codec",
-        "--segment_sec", "2",
+        "--segment_sec", str(seg),
         "--gate_threshold", "0.4",
         "--max_new_tokens", "512",
         "--attn_impl", "sdpa",
@@ -188,7 +203,9 @@ def stream_clip(clip_name, path, gpu):
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu),
            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
            "STREAMMIND_CLIP_CACHE": str(cache / "clips"),
-           "ONLINE_CODEC_CACHE_DIR": str(cache / "codec")}
+           "ONLINE_CODEC_CACHE_DIR": str(cache / "codec"),
+           "MAGE_MAX_PIXELS": str(mp),
+           "MAGE_FORCE_GENERATE": "1"}
     proc = subprocess.Popen(
         cmd,
         stdin=subprocess.PIPE,
@@ -202,34 +219,52 @@ def stream_clip(clip_name, path, gpu):
     proc.stdin.write("y\ny\ny\n")
     proc.stdin.close()
 
+    clip_results = []
     for line in proc.stdout:
         if line.startswith("RESULT "):
             rec = json.loads(line[len("RESULT "):])
             k = int(round(rec["t"][0] * 2)) + 1
-            results.append({
-                "model": "microsoft/Mage-VL (streaming codec)", "prompt": "json", "video": clip_name,
-                "window": [f"frame-{n:04d}.png" for n in range(k, k + 5)],
+            n = int(round((rec["t"][1] - rec["t"][0]) * 2)) + 1
+            clip_results.append({
+                "model": model_name(seg, mp), "prompt": "json", "video": clip_name,
+                "window": [f"frame-{i:04d}.png" for i in range(k, k + n)],
+                "segment_sec": seg, "max_pixels": mp,
                 "answer": parse_json_answer(rec["response"]) if rec.get("ok") else None,
                 **rec,
             })
         elif "warn" not in line.lower():
             print(f"[{tag}] {line}", end="", flush=True)
     proc.wait()
+    if proc.returncode != 0:
+        print(f"[{tag}] process exited with code {proc.returncode} (likely OOM) - no results saved for this clip")
+        return
+    with lock:
+        results.extend(clip_results)
+        json.dump(results, open(RESULTS_PATH, "w"), indent=1)
 
 
-def run_gpu(gpu, clips):
-    for clip_name in clips:
-        stream_clip(clip_name, clip_paths[clip_name], gpu)
+done = {(r["model"], r["video"]) for r in results}
+jobs = queue.Queue()
+for seg, mp in CONFIGS:
+    for clip_name in TARGET_CLIPS:
+        if (model_name(seg, mp), clip_name) not in done:
+            jobs.put((clip_name, seg, mp))
+print(f"{jobs.qsize()} clip runs to do ({len(done)} already saved)")
 
 
-n_gpus = 2
-threads = [threading.Thread(target=run_gpu, args=(g, TARGET_CLIPS[g::n_gpus])) for g in range(n_gpus)]
+def run_gpu(gpu):
+    while True:
+        try:
+            clip_name, seg, mp = jobs.get_nowait()
+        except queue.Empty:
+            return
+        stream_clip(clip_name, clip_paths[clip_name], gpu, seg, mp)
+
+
+threads = [threading.Thread(target=run_gpu, args=(g,)) for g in range(2)]
 for t in threads:
     t.start()
 for t in threads:
     t.join()
 
-RESULTS_PATH = "/kaggle/working/mage_vl_streaming.json"
-results.sort(key=lambda r: (r["video"], r["t"][0]))
-json.dump(results, open(RESULTS_PATH, "w"), indent=1)
-print(f"\nStreaming evaluation completed. {len(results)} segments -> {RESULTS_PATH}")
+print(f"\nSweep completed. {len(results)} segments -> {RESULTS_PATH}")
