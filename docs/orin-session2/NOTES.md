@@ -113,6 +113,36 @@ call 3.7x sooner, so energy per JSON call is roughly 15.6 W x 3.4 s = 53 J vs
    temperature 0.7 / top_k 20 / top_p 0.8; every request overrides it with
    temperature 0 for repeatable verdicts (same clip -> same answer).
 
+## Accuracy: what the current clips can and can't tell us
+
+Scored with `python -m vlm_bench.scoring` against `labels/clips.csv`
+(`docs/orin-session2/scoring_50w.csv`, per window: `scoring_50w_windows.csv`).
+
+| Run (json prompt, 48 windows) | Accuracy | Always-"hazard" baseline | Recall | Unparsed |
+|---|---|---|---|---|
+| ollama, images | 0.85 | 0.88 | 0.98 | 3 |
+| vLLM, images | 0.81 | 0.88 | 0.93 | 3 |
+| vLLM, video | 0.85 | 0.88 | 0.98 | 1 |
+| vLLM, clip | 0.85 | 0.88 | 0.98 | 1 |
+
+- **Both engines answered "hazard present" on every window they answered.**
+  All 3 clips are hazard clips; only 6 of 48 windows are labelled safe (before
+  onset), so answering "yes" every time already scores 0.88. Every run sits at
+  or below that line, so these clips cannot show whether the model separates
+  safe from unsafe, whichever engine, input or power mode. They do show that
+  vLLM + FlashHead + clip input gives the same verdicts as ollama.
+- The earlier 0.91 for ollama vs 0.87 for vLLM was a scoring artefact: the
+  scorer left unparsed answers out, and ollama's 3 parse failures happened to
+  include 2 of the 6 safe windows. The scorer now counts an unparsed answer as
+  wrong (a miss on a hazard window, a false alarm on a safe one), so every run
+  is scored on the same 48 windows; `--skip-unparsed` gives the old behaviour.
+- The parser now accepts a trailing comma before `}` (vLLM's FlashHead model
+  wrote valid-looking JSON with one), recovering 2 of the clip run's 3 failures.
+- FlashHead's answers rate almost everything "high" severity (43/45) and often
+  misspell the field as `hazards_probability`; ollama spread medium/high.
+- Next step before tuning prompts or settings: add hazard-free clips
+  (`veo_negative_clip_prompts.md`) so accuracy can be measured at all.
+
 ## Install problems hit (pip route) and fixes
 
 All are in `scripts/vllm_setup.sh` / `scripts/setup_orin_vllm.sh` now:
