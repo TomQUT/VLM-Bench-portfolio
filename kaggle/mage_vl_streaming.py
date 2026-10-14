@@ -4,6 +4,7 @@ import queue
 import shutil
 import subprocess
 import threading
+import time
 from pathlib import Path
 from huggingface_hub import snapshot_download
 
@@ -105,7 +106,13 @@ patches = [
     ('USER_PROMPT = "Please describe the video content in detail based on the provided information."',
      f"USER_PROMPT = {JSON_PROMPT!r}\n"
      'MAX_PIXELS = int(os.environ.get("MAGE_MAX_PIXELS", "150000"))\n'
-     'FORCE_GENERATE = os.environ.get("MAGE_FORCE_GENERATE") == "1"'),
+     'FORCE_GENERATE = os.environ.get("MAGE_FORCE_GENERATE") == "1"\n'
+     'import re\nimport time\n'
+     'CUT_TIMES = {}'),
+    ('        extract_subclip(video_path, start, duration, clip_path)\n',
+     '        _t = time.time()\n'
+     '        extract_subclip(video_path, start, duration, clip_path)\n'
+     '        CUT_TIMES[round(start, 3)] = time.time() - _t\n'),
     ('            codec_config={"patch": 16, "max_pixels": 150000},\n'
      '            max_pixels=150000,\n',
      '            codec_config={"patch": 16, "max_pixels": MAX_PIXELS},\n'
@@ -119,8 +126,47 @@ patches = [
      '            "-ss", f"{max(0.0, start):.3f}",\n'
      '            "-t", f"{duration:.3f}",\n'
      '            "-an", "-c:v", "libx264", "-qp", "0",\n'),
-    ('    return processor.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()',
-     '    return processor.tokenizer.decode(new_tokens, skip_special_tokens=True).strip(), int(new_tokens.shape[0])'),
+    ('''@torch.inference_mode()
+def generate_current_segment(model, processor, inputs: dict, max_new_tokens: int) -> str:
+    output = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        do_sample=False,
+    )
+    new_tokens = output[0, inputs["input_ids"].shape[1]:]
+    return processor.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()''',
+     '''# Runs once per decoding step: time to first token, and time until
+# "hazard_present": true/false has been emitted (when an alert could fire).
+class _Clock:
+    def __init__(self, tokenizer, prompt_len):
+        self.tok, self.n, self.t0 = tokenizer, prompt_len, time.time()
+        self.ttft = self.decision = None
+
+    def __call__(self, input_ids, scores):
+        torch.cuda.synchronize()
+        now = time.time() - self.t0
+        if self.ttft is None:
+            self.ttft = now
+        elif self.decision is None:
+            text = self.tok.decode(input_ids[0, self.n:], skip_special_tokens=True)
+            if re.search(r'"hazard_present"\\s*:\\s*(true|false)', text):
+                self.decision = now
+        return scores
+
+
+@torch.inference_mode()
+def generate_current_segment(model, processor, inputs: dict, max_new_tokens: int):
+    from transformers import LogitsProcessorList
+    clock = _Clock(processor.tokenizer, inputs["input_ids"].shape[1])
+    output = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        do_sample=False,
+        logits_processor=LogitsProcessorList([clock]),
+    )
+    new_tokens = output[0, inputs["input_ids"].shape[1]:]
+    text = processor.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+    return text, int(new_tokens.shape[0]), clock.ttft, clock.decision'''),
     ('''        if probability < args.gate_threshold:
             print(f"[t={start:.1f}-{end:.1f}s] gate=silence (p={probability:.2f})")
             continue
@@ -140,7 +186,8 @@ patches = [
             torch.cuda.reset_peak_memory_stats()
             torch.cuda.synchronize(); t0 = time.time()
             try:
-                text, rec["gen_tokens"] = generate_current_segment(model, processor, inputs, args.max_new_tokens)
+                text, rec["gen_tokens"], rec["ttft_s"], rec["decision_s"] = generate_current_segment(
+                    model, processor, inputs, args.max_new_tokens)
                 rec["ok"] = True
             except Exception as error:
                 text, rec["ok"] = f"(generate failed: {error})", False
@@ -148,7 +195,42 @@ patches = [
             rec.update(response=text, wall_s=round(time.time() - t0, 2),
                        peak_mem_gb=round(torch.cuda.max_memory_allocated() / 1e9, 2))
             print(f"[t={start:.1f}-{end:.1f}s] gate=response (p={probability:.2f}) {rec['wall_s']}s -> {text}")
+        cut_s = CUT_TIMES.get(round(start, 3), 0.0)
+        rec.update(cut_s=round(cut_s, 2), encode_s=round(prep_s - cut_s, 2), prep_s=round(prep_s, 2),
+                   gate_s_clip=round(gate_s, 2))
         print("RESULT " + json.dumps(rec), flush=True)'''),
+    # timing: load, per-segment cut+codec encode, gate, generate, whole clip
+    ('    args = parse_args()\n',
+     '    args = parse_args()\n    import json, time\n    T0 = time.time()\n'),
+    ('    ).to(args.device).eval()\n',
+     '    ).to(args.device).eval()\n    load_s = time.time() - T0\n    T1 = time.time()\n'),
+    ('    segments = []\n    timestamps = []\n',
+     '    segments = []\n    timestamps = []\n    prep_times = []\n'),
+    ('        end = min(duration, start + args.segment_sec)\n',
+     '        end = min(duration, start + args.segment_sec)\n        t_prep = time.time()\n'),
+    ('            timestamps.append((start, end))\n',
+     '            timestamps.append((start, end))\n            torch.cuda.synchronize()\n'
+     '            prep_times.append(time.time() - t_prep)\n'),
+    ('    visual_segments = [gate_inputs(segment) for segment in segments]\n',
+     '    torch.cuda.synchronize(); t_gate = time.time()\n'
+     '    visual_segments = [gate_inputs(segment) for segment in segments]\n'),
+    ('    probabilities = torch.softmax(logits[boundaries].float(), dim=-1)[:, 1].tolist()\n',
+     '    probabilities = torch.softmax(logits[boundaries].float(), dim=-1)[:, 1].tolist()\n'
+     '    gate_s = time.time() - t_gate\n'),
+    ('    for (start, end), inputs, probability in zip(\n'
+     '        timestamps, segments, probabilities, strict=True,\n'
+     '    ):\n',
+     '    for (start, end), inputs, probability, prep_s in zip(\n'
+     '        timestamps, segments, probabilities, prep_times, strict=True,\n'
+     '    ):\n'),
+    ('\n\nif __name__ == "__main__":',
+     '\n    total_s = time.time() - T1\n'
+     '    print("TIMING " + json.dumps({"clip_s": round(duration, 2), "load_s": round(load_s, 2),\n'
+     '          "cut_s": round(sum(CUT_TIMES.values()), 2),\n'
+     '          "encode_s": round(sum(prep_times) - sum(CUT_TIMES.values()), 2),\n'
+     '          "prep_s": round(sum(prep_times), 2), "gate_s": round(gate_s, 2),\n'
+     '          "pipeline_s": round(total_s, 2), "realtime_factor": round(total_s / duration, 2)}), flush=True)\n'
+     '\n\nif __name__ == "__main__":'),
 ]
 for old, new in patches:
     assert old in src, f"Upstream script changed, patch not found:\n{old[:80]}"
@@ -175,8 +257,10 @@ def parse_json_answer(response):
 # (segment_sec, max_pixels). Cheapest first; 4s @ 300k may OOM on a T4 (fine on the Orin).
 CONFIGS = [(2, 150000), (2, 300000), (4, 150000), (4, 300000)]
 RESULTS_PATH = "/kaggle/working/mage_vl_sweep.json"
+TIMING_PATH = "/kaggle/working/mage_vl_sweep_timing.json"
 
 results = json.load(open(RESULTS_PATH)) if os.path.exists(RESULTS_PATH) else []
+timings = json.load(open(TIMING_PATH)) if os.path.exists(TIMING_PATH) else []
 lock = threading.Lock()
 
 
@@ -187,7 +271,7 @@ def model_name(seg, mp):
 def stream_clip(clip_name, path, gpu, seg, mp):
     tag = f"gpu{gpu} {seg}s/{mp // 1000}k {clip_name[:20]}"
     cache = WRITABLE_VIDEO_DIR / f".cache_{Path(clip_name).stem}_{seg}s_{mp}"
-    shutil.rmtree(cache / "codec", ignore_errors=True)
+    shutil.rmtree(cache, ignore_errors=True)  # no cached cuts/codec output -> honest timings
 
     print(f"\n{'='*75}\nSTREAMING FULL CLIP: {clip_name} on GPU {gpu} ({seg}s, {mp} px)\n{'='*75}", flush=True)
     cmd = [
@@ -206,6 +290,7 @@ def stream_clip(clip_name, path, gpu, seg, mp):
            "ONLINE_CODEC_CACHE_DIR": str(cache / "codec"),
            "MAGE_MAX_PIXELS": str(mp),
            "MAGE_FORCE_GENERATE": "1"}
+    t_start = time.time()
     proc = subprocess.Popen(
         cmd,
         stdin=subprocess.PIPE,
@@ -220,6 +305,7 @@ def stream_clip(clip_name, path, gpu, seg, mp):
     proc.stdin.close()
 
     clip_results = []
+    timing = None
     for line in proc.stdout:
         if line.startswith("RESULT "):
             rec = json.loads(line[len("RESULT "):])
@@ -232,15 +318,36 @@ def stream_clip(clip_name, path, gpu, seg, mp):
                 "answer": parse_json_answer(rec["response"]) if rec.get("ok") else None,
                 **rec,
             })
+        elif line.startswith("TIMING "):
+            timing = {"model": model_name(seg, mp), "video": clip_name, "gpu": gpu,
+                      **json.loads(line[len("TIMING "):])}
         elif "warn" not in line.lower():
             print(f"[{tag}] {line}", end="", flush=True)
     proc.wait()
+    if timing and clip_results:
+        # alert latency after a segment ends = its encode + its share of the gate + time to "hazard_present"
+        for r in clip_results:
+            r["alert_latency_s"] = round(r["encode_s"] + r["gate_s_clip"] / len(clip_results)
+                                         + (r.get("decision_s") or r.get("wall_s", 0)), 2)
+        timing["process_wall_s"] = round(time.time() - t_start, 2)
+        timing["generate_s"] = round(sum(r.get("wall_s", 0) for r in clip_results), 2)
+        timing["worst_alert_latency_s"] = max(r["alert_latency_s"] for r in clip_results)
+        timing["worst_full_json_latency_s"] = round(max(
+            r["encode_s"] + r["gate_s_clip"] / len(clip_results) + r.get("wall_s", 0) for r in clip_results), 2)
+        print(f"[{tag}] TIMING {clip_name}: {timing['clip_s']}s clip -> pipeline {timing['pipeline_s']}s "
+              f"(ffmpeg cut {timing['cut_s']}s, codec encode {timing['encode_s']}s, gate {timing['gate_s']}s, "
+              f"generate {timing['generate_s']}s), realtime x{timing['realtime_factor']}, "
+              f"worst alert latency {timing['worst_alert_latency_s']}s after segment end "
+              f"(full JSON {timing['worst_full_json_latency_s']}s), model load {timing['load_s']}s", flush=True)
     if proc.returncode != 0:
         print(f"[{tag}] process exited with code {proc.returncode} (likely OOM) - no results saved for this clip")
         return
     with lock:
         results.extend(clip_results)
         json.dump(results, open(RESULTS_PATH, "w"), indent=1)
+        if timing:
+            timings.append(timing)
+            json.dump(timings, open(TIMING_PATH, "w"), indent=1)
 
 
 done = {(r["model"], r["video"]) for r in results}
