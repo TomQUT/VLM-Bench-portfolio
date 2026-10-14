@@ -96,7 +96,10 @@ JSON_PROMPT = (
     "</confidence_guide>"
 )
 
-src = STREAM_SCRIPT.read_text()
+import urllib.request
+UPSTREAM_URL = ("https://raw.githubusercontent.com/microsoft/Mage/"
+                "ef932e2cc3e94bb026d937a6cffae65492adc0fb/mage_vl/inference_streaming.py")
+src = urllib.request.urlopen(UPSTREAM_URL).read().decode()
 patches = [
     ('USER_PROMPT = "Please describe the video content in detail based on the provided information."',
      f"USER_PROMPT = {JSON_PROMPT!r}"),
