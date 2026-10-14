@@ -6,6 +6,7 @@ colab/vlm_bench_colab.py instead.
 Examples:
     python -m vlm_bench.cli setup-ollama --config config/orin.yaml
     python -m vlm_bench.cli run --config config/orin.yaml --videos /data/clips
+    python -m vlm_bench.cli run-live --config config/orin-qwen35-4b.yaml --videos data/videos --out orin-qwen35-4b-live.json
     python -m vlm_bench.cli unload-ollama --config config/orin.yaml
     python -m vlm_bench.cli setup-cosmos-edge --config config/orin.yaml
     python -m vlm_bench.cli run-cosmos-edge --config config/orin.yaml --videos /data/clips
@@ -25,6 +26,7 @@ import os
 from vlm_bench import colab_glue, cosmos_backend, hf_vlm_backend, ollama_backend, vllm_backend
 from vlm_bench.config import load_config
 from vlm_bench.frames import resolve_videos
+from vlm_bench.live import run_live
 from vlm_bench.runner import run_benchmark
 
 
@@ -50,6 +52,9 @@ def build_parser():
                           help="Install ollama, start the server, pull/restore the configured models.")
     subparsers.add_parser("run", parents=[shared],
                           help="Run the benchmark over every configured ollama model.")
+    live = subparsers.add_parser("run-live", parents=[shared],
+                                 help="Play each clip in real time as a camera feed; measure detection delay.")
+    live.add_argument("--labels", default="labels/clips.csv", help="Hazard onset labels.")
     subparsers.add_parser("unload-ollama", parents=[shared],
                           help="Evict all configured ollama models from VRAM.")
     subparsers.add_parser("run-vllm", parents=[shared],
@@ -119,6 +124,23 @@ def run_ollama(config, args):
         fps=config.benchmark.fps, window_size=config.benchmark.window_size,
         stride=config.benchmark.stride, frames_dir=config.paths.frames_dir,
         out_path=results_path(config, args, "window_results.json"),
+        force_extract=config.benchmark.force_extract,
+        frame_height=config.benchmark.frame_height,
+    )
+
+
+def run_ollama_live(config, args):
+    video_paths = video_paths_for(config, args)
+    backends = [
+        ollama_backend.OllamaBackend(spec.name, spec.max_tokens, config.ollama.url, spec.num_ctx)
+        for spec in config.ollama.models
+    ]
+    run_live(
+        backends, video_paths,
+        fps=config.benchmark.fps, window_size=config.benchmark.window_size,
+        frames_dir=config.paths.frames_dir,
+        out_path=results_path(config, args, "live_results.json"),
+        labels_path=args.labels,
         force_extract=config.benchmark.force_extract,
         frame_height=config.benchmark.frame_height,
     )
@@ -208,6 +230,8 @@ def main(argv=None):
         ollama_backend.unload_all(config.ollama.models, config.ollama.url)
     elif args.command == "run":
         run_ollama(config, args)
+    elif args.command == "run-live":
+        run_ollama_live(config, args)
     elif args.command == "run-vllm":
         run_vllm(config, args)
     elif args.command == "run-hf":
