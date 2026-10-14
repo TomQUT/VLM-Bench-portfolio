@@ -4907,3 +4907,782 @@ cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4  mean    6.4s  n=1
 cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4  mean    6.3s  n=16
 cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4  mean    8.2s  n=16
 Done. Results are in data/results/orin/.
+environment snapshot -> data/results/orin/orin-vllm-cosmos-reason2-2b.env.md
+== orin-vllm-cosmos-reason2-2b
+platform: orin   root: ./data
+3 video(s): ['Auger_to_Worker_Collision.mp4', 'Crushing_Between_Truck_and_Infrastructure.mp4', 'Edge_and_Rollover_Hazard__.mp4']
+$ ffmpeg -y -i "data/videos/Auger_to_Worker_Collision.mp4" -vf fps=2 "./data/frames/Auger_to_Worker_Collision/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Auger_to_Worker_Collision.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2243 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2104 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff70020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff7002f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff7003e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff7004d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff7005bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff7006aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff700796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff70088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff70096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff700a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff700b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff700c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff700127d0] [swscaler @ 0xffff700d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Auger_to_Worker_Collision/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   16 fps=0.0 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=  16x    [out#0/image2 @ 0x107525c0] video:22629KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=17.4x    
+Extracted 20 frames from Auger_to_Worker_Collision.mp4 -> ./data/frames/Auger_to_Worker_Collision
+  Auger_to_Worker_Collision.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Crushing_Between_Truck_and_Infrastructure.mp4" -vf fps=2 "./data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Crushing_Between_Truck_and_Infrastructure.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2151 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2012 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff78020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff7802f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff7803e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff7804d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff7805bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff7806aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff780796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff78088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff78096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff780a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff780b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff780c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff780127d0] [swscaler @ 0xffff780d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   15 fps=0.0 q=-0.0 size=N/A time=00:00:07.50 bitrate=N/A speed=  15x    [out#0/image2 @ 0xbd96350] video:27196KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=17.1x    
+Extracted 20 frames from Crushing_Between_Truck_and_Infrastructure.mp4 -> ./data/frames/Crushing_Between_Truck_and_Infrastructure
+  Crushing_Between_Truck_and_Infrastructure.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Edge_and_Rollover_Hazard__.mp4" -vf fps=2 "./data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Edge_and_Rollover_Hazard__.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2096 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1957 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8402f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8403e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8404d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8405bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8406aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   16 fps=0.0 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=  16x    [out#0/image2 @ 0x2e158890] video:21600KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=17.3x    
+Extracted 20 frames from Edge_and_Rollover_Hazard__.mp4 -> ./data/frames/Edge_and_Rollover_Hazard__
+  Edge_and_Rollover_Hazard__.mp4: 20 frames -> 16 window(s)
+
+======================================================================
+### cosmos-reason2-2b (images)
+======================================================================
+[ 1/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR HTTP Error 500: Internal Server Error
+[ 2/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 3/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 4/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 5/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 6/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 7/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 8/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[ 9/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[10/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[11/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[12/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[13/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[14/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[15/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[16/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[17/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[18/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[19/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[20/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[21/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[22/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[23/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[24/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[25/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[26/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[27/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[28/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[29/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[30/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[31/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[32/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[33/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[34/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[35/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[36/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[37/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[38/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[39/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[40/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[41/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[42/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[43/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[44/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[45/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[46/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[47/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[48/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[49/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[50/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[51/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[52/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[53/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[54/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[55/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[56/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[57/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[58/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[59/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[60/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[61/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[62/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[63/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[64/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[65/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[66/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[67/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[68/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[69/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[70/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[71/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[72/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[73/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[74/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[75/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[76/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[77/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[78/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[79/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[80/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[81/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[82/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[83/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[84/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[85/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[86/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[87/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[88/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[89/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[90/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[91/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[92/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[93/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[94/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[95/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[96/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+
+======================================================================
+### cosmos-reason2-2b (video)
+======================================================================
+  warm-up failed: <urlopen error [Errno 111] Connection refused>
+[97/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[98/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[99/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[100/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[101/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[102/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[103/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[104/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[105/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[106/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[107/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[108/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[109/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[110/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[111/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[112/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[113/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[114/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[115/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[116/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[117/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[118/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[119/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[120/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[121/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[122/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[123/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[124/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[125/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[126/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[127/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[128/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[129/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[130/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[131/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[132/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[133/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[134/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[135/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[136/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[137/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[138/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[139/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[140/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[141/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[142/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[143/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[144/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[145/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[146/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[147/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[148/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[149/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[150/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[151/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[152/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[153/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[154/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[155/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[156/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[157/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[158/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[159/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[160/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[161/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[162/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[163/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[164/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[165/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[166/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[167/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[168/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[169/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[170/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[171/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[172/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[173/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[174/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[175/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[176/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[177/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[178/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[179/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[180/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[181/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[182/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[183/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[184/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[185/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[186/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[187/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[188/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[189/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[190/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[191/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']  ERROR <urlopen error [Errno 111] Connection refused>
+[192/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']  ERROR <urlopen error [Errno 111] Connection refused>
+
+DONE in 1.2 min -> ./data/results/orin/orin-vllm-cosmos-reason2-2b.json
+
+--- summary (mean wall time per call) ---
+Done. Results are in data/results/orin/.
+environment snapshot -> data/results/orin/orin-vllm-cosmos-reason2-2b.env.md
+== orin-vllm-cosmos-reason2-2b
+platform: orin   root: ./data
+3 video(s): ['Auger_to_Worker_Collision.mp4', 'Crushing_Between_Truck_and_Infrastructure.mp4', 'Edge_and_Rollover_Hazard__.mp4']
+$ ffmpeg -y -i "data/videos/Auger_to_Worker_Collision.mp4" -vf fps=2 "./data/frames/Auger_to_Worker_Collision/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Auger_to_Worker_Collision.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2243 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2104 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8402f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8403e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8404d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8405bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff8406aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff84096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff840127d0] [swscaler @ 0xffff840d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Auger_to_Worker_Collision/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   16 fps=0.0 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=  16x    [out#0/image2 @ 0xd9da5c0] video:22629KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=17.4x    
+Extracted 20 frames from Auger_to_Worker_Collision.mp4 -> ./data/frames/Auger_to_Worker_Collision
+  Auger_to_Worker_Collision.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Crushing_Between_Truck_and_Infrastructure.mp4" -vf fps=2 "./data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Crushing_Between_Truck_and_Infrastructure.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2151 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 2012 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c02f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c03e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c04d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c05bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c06aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c0796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c0a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c0b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c0c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffff7c0127d0] [swscaler @ 0xffff7c0d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Crushing_Between_Truck_and_Infrastructure/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   15 fps=0.0 q=-0.0 size=N/A time=00:00:07.50 bitrate=N/A speed=  15x    [out#0/image2 @ 0x35d0f350] video:27196KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=16.3x    
+Extracted 20 frames from Crushing_Between_Truck_and_Infrastructure.mp4 -> ./data/frames/Crushing_Between_Truck_and_Infrastructure
+  Crushing_Between_Truck_and_Infrastructure.mp4: 20 frames -> 16 window(s)
+$ ffmpeg -y -i "data/videos/Edge_and_Rollover_Hazard__.mp4" -vf fps=2 "./data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png"
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/videos/Edge_and_Rollover_Hazard__.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Google
+  Duration: 00:00:10.01, start: 0.000000, bitrate: 2096 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1957 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa4020c60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa402f8c0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa403e520] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa404d180] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa405bde0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa406aa40] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa40796a0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa4088300] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa4096f60] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa40a5bc0] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa40b4820] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa40c3480] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0xffffa40127d0] [swscaler @ 0xffffa40d20e0] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to './data/frames/Edge_and_Rollover_Hazard__/frame-%04d.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1280x720, q=2-31, 200 kb/s, 2 fps, 2 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 png
+frame=   16 fps=0.0 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=  16x    [out#0/image2 @ 0x12619890] video:21600KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   20 fps=0.0 q=-0.0 Lsize=N/A time=00:00:10.00 bitrate=N/A speed=17.1x    
+Extracted 20 frames from Edge_and_Rollover_Hazard__.mp4 -> ./data/frames/Edge_and_Rollover_Hazard__
+  Edge_and_Rollover_Hazard__.mp4: 20 frames -> 16 window(s)
+
+======================================================================
+### cosmos-reason2-2b (images)
+======================================================================
+[ 1/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.0s    17tok @ 79.09t/s  images (stop)
+[ 2/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      8.1s   512tok @ 78.51t/s  images (length)
+[ 3/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      4.1s   198tok @ 79.22t/s  images (stop)
+[ 4/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      8.1s   512tok @ 78.61t/s  images (length)
+[ 5/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      2.7s    86tok @ 79.78t/s  images (stop)
+[ 6/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      2.7s    86tok @ 79.6t/s  images (stop)
+[ 7/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      8.1s   512tok @ 78.56t/s  images (length)
+[ 8/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      2.7s    86tok @ 79.24t/s  images (stop)
+[ 9/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      2.7s    86tok @ 79.59t/s  images (stop)
+[10/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      2.7s    86tok @ 79.45t/s  images (stop)
+[11/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      8.2s   512tok @ 78.54t/s  images (length)
+[12/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      2.7s    86tok @ 79.46t/s  images (stop)
+[13/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      8.2s   512tok @ 78.24t/s  images (length)
+[14/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      2.7s    86tok @ 79.16t/s  images (stop)
+[15/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      8.1s   512tok @ 78.22t/s  images (length)
+[16/192] cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      2.5s    70tok @ 79.66t/s  images (stop)
+[17/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.1s    22tok @ 80.95t/s  images (stop)
+[18/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      8.2s   512tok @ 78.29t/s  images (length)
+[19/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      6.7s   396tok @ 78.47t/s  images (stop)
+[20/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      8.2s   512tok @ 78.22t/s  images (length)
+[21/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      8.2s   512tok @ 78.41t/s  images (length)
+[22/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      2.6s    78tok @ 79.41t/s  images (stop)
+[23/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      2.6s    78tok @ 79.29t/s  images (stop)
+[24/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      6.5s   384tok @ 78.72t/s  images (stop)
+[25/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      4.0s   189tok @ 78.93t/s  images (stop)
+[26/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      2.5s    73tok @ 79.59t/s  images (stop)
+[27/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      4.4s   220tok @ 78.88t/s  images (stop)
+[28/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      8.2s   512tok @ 78.3t/s  images (length)
+[29/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      4.3s   209tok @ 78.71t/s  images (stop)
+[30/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      8.2s   512tok @ 78.53t/s  images (length)
+[31/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      8.1s   512tok @ 78.56t/s  images (length)
+[32/192] cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      2.9s    99tok @ 79.59t/s  images (stop)
+[33/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      4.8s   160tok @ 79.27t/s  images (stop)
+[34/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.5s   155tok @ 79.24t/s  images (stop)
+[35/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.1s   116tok @ 79.29t/s  images (stop)
+[36/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      3.4s   143tok @ 79.24t/s  images (stop)
+[37/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      4.8s   250tok @ 78.8t/s  images (stop)
+[38/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.1s   118tok @ 79.12t/s  images (stop)
+[39/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      2.7s    85tok @ 79.45t/s  images (stop)
+[40/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      4.5s   226tok @ 78.8t/s  images (stop)
+[41/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.0s   113tok @ 78.97t/s  images (stop)
+[42/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.6s   155tok @ 79.01t/s  images (stop)
+[43/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      4.1s   193tok @ 78.84t/s  images (stop)
+[44/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      2.6s    77tok @ 79.46t/s  images (stop)
+[45/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      2.6s    77tok @ 79.49t/s  images (stop)
+[46/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.7s   163tok @ 78.91t/s  images (stop)
+[47/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      4.9s   256tok @ 79.07t/s  images (stop)
+[48/192] cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      4.9s   262tok @ 78.68t/s  images (stop)
+[49/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      4.2s   137tok @ 78.46t/s  images (stop)
+[50/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.3s   137tok @ 78.74t/s  images (stop)
+[51/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      8.2s   512tok @ 77.52t/s  images (length)
+[52/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      3.4s   144tok @ 78.51t/s  images (stop)
+[53/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.3s   138tok @ 78.56t/s  images (stop)
+[54/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      4.2s   203tok @ 78.14t/s  images (stop)
+[55/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      3.4s   138tok @ 78.64t/s  images (stop)
+[56/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.5s   150tok @ 78.34t/s  images (stop)
+[57/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.4s   138tok @ 78.55t/s  images (stop)
+[58/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.5s   153tok @ 78.04t/s  images (stop)
+[59/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.5s   151tok @ 78.16t/s  images (stop)
+[60/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.5s   148tok @ 78.11t/s  images (stop)
+[61/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.5s   151tok @ 78.19t/s  images (stop)
+[62/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.6s   157tok @ 78.37t/s  images (stop)
+[63/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.4s   144tok @ 78.29t/s  images (stop)
+[64/192] cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      3.0s   115tok @ 78.33t/s  images (stop)
+[65/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      4.6s   162tok @ 78.37t/s  images (stop)
+[66/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.2s   128tok @ 78.13t/s  images (stop)
+[67/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.5s   143tok @ 78.29t/s  images (stop)
+[68/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      4.2s   205tok @ 78.2t/s  images (stop)
+[69/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      4.4s   215tok @ 78.16t/s  images (stop)
+[70/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.1s   118tok @ 78.32t/s  images (stop)
+[71/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      2.9s    99tok @ 78.05t/s  images (stop)
+[72/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.7s   162tok @ 78.38t/s  images (stop)
+[73/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.5s   152tok @ 78.16t/s  images (stop)
+[74/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.4s   135tok @ 78.19t/s  images (stop)
+[75/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.8s   174tok @ 78.12t/s  images (stop)
+[76/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      4.2s   207tok @ 78.0t/s  images (stop)
+[77/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.0s   106tok @ 78.37t/s  images (stop)
+[78/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.0s   109tok @ 78.54t/s  images (stop)
+[79/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.1s   121tok @ 78.35t/s  images (stop)
+[80/192] cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      3.4s   143tok @ 78.28t/s  images (stop)
+[81/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.8s   101tok @ 78.22t/s  images (stop)
+[82/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      2.9s   102tok @ 78.12t/s  images (stop)
+[83/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      2.9s   107tok @ 78.17t/s  images (stop)
+[84/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      2.9s   107tok @ 78.3t/s  images (stop)
+[85/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      2.8s    99tok @ 78.16t/s  images (stop)
+[86/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.1s   123tok @ 78.32t/s  images (stop)
+[87/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      2.9s   103tok @ 78.28t/s  images (stop)
+[88/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      2.9s   103tok @ 78.14t/s  images (stop)
+[89/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      8.2s   512tok @ 77.32t/s  images (length)
+[90/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      2.9s   102tok @ 78.43t/s  images (stop)
+[91/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.0s   115tok @ 78.51t/s  images (stop)
+[92/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      2.8s   101tok @ 78.42t/s  images (stop)
+[93/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      2.9s   103tok @ 78.39t/s  images (stop)
+[94/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      2.8s    96tok @ 78.37t/s  images (stop)
+[95/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.0s   105tok @ 78.28t/s  images (stop)
+[96/192] cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      8.2s   512tok @ 77.26t/s  images (length)
+
+======================================================================
+### cosmos-reason2-2b (video)
+======================================================================
+[97/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.1s   104tok @ 88.67t/s  video (stop)
+[98/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      2.2s    18tok @ 87.22t/s  video (stop)
+[99/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.3s   113tok @ 89.21t/s  video (stop)
+[100/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      7.9s   512tok @ 87.64t/s  video (length)
+[101/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      7.8s   512tok @ 87.65t/s  video (length)
+[102/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      7.9s   512tok @ 87.46t/s  video (length)
+[103/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      7.9s   512tok @ 87.51t/s  video (length)
+[104/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.1s    97tok @ 88.88t/s  video (stop)
+[105/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      6.2s   362tok @ 88.21t/s  video (stop)
+[106/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.5s   131tok @ 88.86t/s  video (stop)
+[107/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.6s   135tok @ 88.91t/s  video (stop)
+[108/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.9s   162tok @ 88.44t/s  video (stop)
+[109/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      4.0s   176tok @ 88.76t/s  video (stop)
+[110/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.1s    95tok @ 88.73t/s  video (stop)
+[111/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      2.2s    18tok @ 90.29t/s  video (stop)
+[112/192] cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      7.9s   512tok @ 87.4t/s  video (length)
+[113/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      7.9s   512tok @ 87.5t/s  video (length)
+[114/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      7.9s   512tok @ 87.45t/s  video (length)
+[115/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      7.9s   512tok @ 87.42t/s  video (length)
+[116/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      8.0s   512tok @ 87.45t/s  video (length)
+[117/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.5s   114tok @ 88.46t/s  video (stop)
+[118/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      4.8s   240tok @ 88.66t/s  video (stop)
+[119/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      7.9s   512tok @ 87.48t/s  video (length)
+[120/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      4.8s   235tok @ 88.46t/s  video (stop)
+[121/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      7.9s   512tok @ 87.44t/s  video (length)
+[122/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      8.0s   512tok @ 87.42t/s  video (length)
+[123/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      7.9s   512tok @ 87.42t/s  video (length)
+[124/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      7.9s   512tok @ 87.35t/s  video (length)
+[125/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      8.0s   512tok @ 87.37t/s  video (length)
+[126/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.5s   126tok @ 88.67t/s  video (stop)
+[127/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      7.9s   512tok @ 87.35t/s  video (length)
+[128/192] cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      7.9s   512tok @ 87.41t/s  video (length)
+[129/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      2.8s    68tok @ 89.29t/s  video (stop)
+[130/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.9s   167tok @ 88.61t/s  video (stop)
+[131/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.9s   170tok @ 88.78t/s  video (stop)
+[132/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      3.1s   100tok @ 88.79t/s  video (stop)
+[133/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.6s   138tok @ 88.89t/s  video (stop)
+[134/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      4.0s   171tok @ 88.55t/s  video (stop)
+[135/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      3.9s   165tok @ 88.59t/s  video (stop)
+[136/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.6s   141tok @ 88.81t/s  video (stop)
+[137/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.5s   126tok @ 88.56t/s  video (stop)
+[138/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.1s    91tok @ 88.85t/s  video (stop)
+[139/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.1s    94tok @ 88.73t/s  video (stop)
+[140/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.4s   117tok @ 88.49t/s  video (stop)
+[141/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.2s   105tok @ 88.61t/s  video (stop)
+[142/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      7.9s   512tok @ 87.44t/s  video (length)
+[143/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      7.9s   512tok @ 87.34t/s  video (length)
+[144/192] cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      4.4s   210tok @ 88.4t/s  video (stop)
+[145/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.4s   147tok @ 87.0t/s  video (stop)
+[146/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.3s   135tok @ 86.95t/s  video (stop)
+[147/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.3s   135tok @ 87.12t/s  video (stop)
+[148/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      3.9s   184tok @ 86.97t/s  video (stop)
+[149/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.6s   158tok @ 87.03t/s  video (stop)
+[150/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.9s   183tok @ 87.02t/s  video (stop)
+[151/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      3.4s   134tok @ 87.41t/s  video (stop)
+[152/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.1s   113tok @ 87.09t/s  video (stop)
+[153/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.8s   170tok @ 87.01t/s  video (stop)
+[154/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.8s   170tok @ 86.98t/s  video (stop)
+[155/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.5s   149tok @ 87.28t/s  video (stop)
+[156/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.2s   124tok @ 87.67t/s  video (stop)
+[157/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.4s   138tok @ 87.35t/s  video (stop)
+[158/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      3.4s   140tok @ 87.36t/s  video (stop)
+[159/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.3s   133tok @ 86.99t/s  video (stop)
+[160/192] cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      3.8s   168tok @ 87.01t/s  video (stop)
+[161/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.1s   110tok @ 87.02t/s  video (stop)
+[162/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      4.2s   204tok @ 87.13t/s  video (stop)
+[163/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      3.9s   182tok @ 86.99t/s  video (stop)
+[164/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      3.0s   104tok @ 87.38t/s  video (stop)
+[165/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.0s    96tok @ 87.33t/s  video (stop)
+[166/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.0s    95tok @ 87.17t/s  video (stop)
+[167/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      3.0s   104tok @ 87.28t/s  video (stop)
+[168/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      3.7s   158tok @ 87.01t/s  video (stop)
+[169/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      4.0s   181tok @ 86.99t/s  video (stop)
+[170/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.7s   161tok @ 87.01t/s  video (stop)
+[171/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      3.4s   124tok @ 87.37t/s  video (stop)
+[172/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.6s   156tok @ 87.14t/s  video (stop)
+[173/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.5s   144tok @ 87.19t/s  video (stop)
+[174/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      4.2s   204tok @ 86.92t/s  video (stop)
+[175/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.6s   154tok @ 87.05t/s  video (stop)
+[176/192] cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      3.6s   156tok @ 87.24t/s  video (stop)
+[177/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0001.png', 'frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png']      3.0s   105tok @ 87.31t/s  video (stop)
+[178/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0002.png', 'frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png']      3.0s   104tok @ 87.6t/s  video (stop)
+[179/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0003.png', 'frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png']      4.0s   189tok @ 86.86t/s  video (stop)
+[180/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0004.png', 'frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png']      2.9s    96tok @ 87.51t/s  video (stop)
+[181/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0005.png', 'frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png']      3.0s   105tok @ 87.31t/s  video (stop)
+[182/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0006.png', 'frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png']      3.3s   135tok @ 87.04t/s  video (stop)
+[183/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0007.png', 'frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png']      2.9s    97tok @ 87.43t/s  video (stop)
+[184/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0008.png', 'frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png']      7.7s   512tok @ 86.31t/s  video (length)
+[185/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0009.png', 'frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png']      3.0s   104tok @ 87.7t/s  video (stop)
+[186/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0010.png', 'frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png']      3.4s   143tok @ 87.38t/s  video (stop)
+[187/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0011.png', 'frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png']      2.8s    89tok @ 87.39t/s  video (stop)
+[188/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0012.png', 'frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png']      3.1s   104tok @ 87.36t/s  video (stop)
+[189/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0013.png', 'frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png']      3.0s   103tok @ 86.99t/s  video (stop)
+[190/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0014.png', 'frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png']      2.9s    93tok @ 87.54t/s  video (stop)
+[191/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0015.png', 'frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png']      3.0s   103tok @ 87.46t/s  video (stop)
+[192/192] cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4 ['frame-0016.png', 'frame-0017.png', 'frame-0018.png', 'frame-0019.png', 'frame-0020.png']      3.4s   136tok @ 87.17t/s  video (stop)
+
+DONE in 14.9 min -> ./data/results/orin/orin-vllm-cosmos-reason2-2b.json
+
+--- summary (mean wall time per call) ---
+cosmos-reason2-2b (images) json Auger_to_Worker_Collision.mp4  mean    3.8s  n=16
+cosmos-reason2-2b (images) json Crushing_Between_Truck_and_Infrastructure.mp4  mean    3.6s  n=16
+cosmos-reason2-2b (images) json Edge_and_Rollover_Hazard__.mp4  mean    3.6s  n=16
+cosmos-reason2-2b (images) open Auger_to_Worker_Collision.mp4  mean    4.8s  n=16
+cosmos-reason2-2b (images) open Crushing_Between_Truck_and_Infrastructure.mp4  mean    5.5s  n=16
+cosmos-reason2-2b (images) open Edge_and_Rollover_Hazard__.mp4  mean    3.7s  n=16
+cosmos-reason2-2b (video) json Auger_to_Worker_Collision.mp4  mean    3.5s  n=16
+cosmos-reason2-2b (video) json Crushing_Between_Truck_and_Infrastructure.mp4  mean    3.5s  n=16
+cosmos-reason2-2b (video) json Edge_and_Rollover_Hazard__.mp4  mean    3.4s  n=16
+cosmos-reason2-2b (video) open Auger_to_Worker_Collision.mp4  mean    4.9s  n=16
+cosmos-reason2-2b (video) open Crushing_Between_Truck_and_Infrastructure.mp4  mean    7.0s  n=16
+cosmos-reason2-2b (video) open Edge_and_Rollover_Hazard__.mp4  mean    4.1s  n=16
+Done. Results are in data/results/orin/.

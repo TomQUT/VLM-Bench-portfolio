@@ -1,6 +1,6 @@
 # Environment snapshot
-taken: 2026-10-14T14:38:39+10:00   clock synced: no
-uptime: up 1 hour, 48 minutes   load: 0.51 0.55 0.42
+taken: 2026-10-14T15:17:53+10:00   clock synced: no
+uptime: up 2 hours, 27 minutes   load: 0.83 1.28 1.49
 
 ## Hardware
 model: NVIDIA Jetson AGX Orin 64GB
@@ -13,20 +13,20 @@ disk free: 16G of 57G
 NV Power Mode: MODE_50W
 3
 gpu: cur 306000000 min 306000000 max 816000000 governor nvhost_podgov
-cpu0:1420800/1497600/schedutil cpu1:729600/1497600/schedutil cpu10:729600/1497600/schedutil cpu11:1420800/1497600/schedutil cpu2:729600/1497600/schedutil cpu3:729600/1497600/schedutil cpu4:1344000/1497600/schedutil cpu5:1420800/1497600/schedutil cpu6:729600/1497600/schedutil cpu7:729600/1497600/schedutil cpu8:1420800/1497600/schedutil cpu9:729600/1497600/schedutil   (cpu: cur/max kHz/governor)
+cpu0:729600/1497600/schedutil cpu1:729600/1497600/schedutil cpu10:1420800/1497600/schedutil cpu11:1420800/1497600/schedutil cpu2:1344000/1497600/schedutil cpu3:1420800/1497600/schedutil cpu4:729600/1497600/schedutil cpu5:1420800/1497600/schedutil cpu6:1420800/1497600/schedutil cpu7:1420800/1497600/schedutil cpu8:1420800/1497600/schedutil cpu9:729600/1497600/schedutil   (cpu: cur/max kHz/governor)
 emc (memory) clock: (unreadable: /sys/kernel/debug/bpmp/debug/clk/emc/rate)
 fan pwm (0-255): 255
 over-current events (oc1,oc2,oc3): 0,0,0
 jetson_clocks: clocks are locked only if gpu cur == max above while idle
 
 ## Thermals (C)
-cpu-thermal=46 gpu-thermal=41 soc0-thermal=43 soc1-thermal=44 soc2-thermal=42 tj-thermal=46 iwlwifi_1=36 
+cpu-thermal=47 gpu-thermal=42 soc0-thermal=44 soc1-thermal=45 soc2-thermal=43 tj-thermal=47 iwlwifi_1=37 
 
 ## Memory
                total        used        free      shared  buff/cache   available
-Mem:           62841       37783       10388          29       14669       24364
+Mem:           62841       40300        7567          29       14973       21847
 Swap:          31420           0       31420
-tegrastats sample: 10-14-2026 14:38:40 RAM 38440/62842MB (lfb 39x4MB) SWAP 0/31421MB (cached 0MB) CPU [3%@729,0%@729,0%@729,0%@729,3%@729,0%@729,3%@729,0%@729,1%@729,4%@729,1%@729,1%@729] GR3D_FREQ 0% cpu@46.406C iwlwifi_1@36C soc2@42.562C soc0@43.593C gpu@41.687C tj@46.406C soc1@44.187C VDD_GPU_SOC 2417mW/2417mW VDD_CPU_CV 241mW/241mW VIN_SYS_5V0 4293mW/4293mW
+tegrastats sample: 10-14-2026 15:17:54 RAM 40969/62842MB (lfb 48x4MB) SWAP 0/31421MB (cached 0MB) CPU [3%@729,2%@729,1%@729,0%@729,2%@1344,0%@1344,0%@1344,1%@1344,0%@729,4%@729,3%@729,0%@729] GR3D_FREQ 0% cpu@47.281C iwlwifi_1@36C soc2@43.5C soc0@44.625C gpu@42.5C tj@47.281C soc1@44.937C VDD_GPU_SOC 2417mW/2417mW VDD_CPU_CV 241mW/241mW VIN_SYS_5V0 4293mW/4293mW
 
 ## Driver and CUDA
 | NVIDIA-SMI 540.4.0                Driver Version: 540.4.0      CUDA Version: 12.6     |
@@ -76,21 +76,21 @@ Warning: client version is 0.40.2   host: 127.0.0.1:11435   cuda builds: cuda_je
 embedl--Cosmos-Reason2-2B-W4A16-Edge2-FlashHead: revision 9e4e46b4accf298a34d6db02ba637e9ecc175b6c  size 2.7G
 
 ## vLLM server
-up on :8000, serving: "id":"cosmos-reason2-2b" "root":"embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead" "max_model_len":8192 "id":"modelperm-8ea76e4442ed3947" 
-command: /media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/bin/python /home/nvidia/LeHoangNamKhanh/VLM-Bench-orin-live/.venv-vllm/bin/vllm serve embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead --served-model-name cosmos-reason2-2b --host 127.0.0.1 --port 8000 --max-model-len 8192 --gpu-memory-utilization 0.5 --reasoning-parser qwen3 --limit-mm-per-prompt {"image": 5, "video": 1} --media-io-kwargs {"video": {"num_frames": -1}} --no-enable-prefix-caching --enforce-eager
+up on :8000, serving: "id":"cosmos-reason2-2b" "root":"embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead" "max_model_len":8192 "id":"modelperm-8c838e7e719ba707" 
+command: /media/nvidia/11c33da7-8b10-4be0-af84-85ca3f0c8dba/vllm/venv/bin/python /home/nvidia/LeHoangNamKhanh/VLM-Bench-orin-live/.venv-vllm/bin/vllm serve embedl/Cosmos-Reason2-2B-W4A16-Edge2-FlashHead --served-model-name cosmos-reason2-2b --host 127.0.0.1 --port 8000 --max-model-len 8192 --gpu-memory-utilization 0.5 --limit-mm-per-prompt {"image": 5, "video": 1} --media-io-kwargs {"video": {"num_frames": -1}} --no-enable-prefix-caching --compilation-config {"cudagraph_mode":"FULL_DECODE_ONLY"}
 
 ## Other GPU / heavy processes
     PID USER     %CPU %MEM     ELAPSED COMMAND
-  54942 nvidia   40.4  6.7       07:35 VLLM::EngineCor
-  54555 nvidia    9.4  2.5       08:23 vllm
-   2099 nvidia    0.7  0.5    01:47:55 gnome-shell
-   2314 nvidia    0.1  0.1    01:47:52 gnome-software
-   1348 root      0.0  0.1    01:47:59 dockerd
-   2510 nvidia    0.0  0.1    01:47:52 tracker-miner-f
-   3724 root      2.5  0.1    01:46:27 python3
+ 107886 nvidia   79.3  6.3       03:33 VLLM::EngineCor
+ 107596 nvidia   19.1  2.6       04:11 vllm
+   2099 nvidia    0.6  0.5    02:27:09 gnome-shell
+   2314 nvidia    0.1  0.1    02:27:06 gnome-software
+   1348 root      0.0  0.1    02:27:13 dockerd
+   2510 nvidia    0.0  0.1    02:27:06 tracker-miner-f
+   3724 root      2.4  0.1    02:25:41 python3
 
 ## Network
-wifi: ESSID:"campus-wifi" Bit Rate=154.8 Mb/s Signal level=-76 dBm   ip: 10.0.0.10/18
+wifi: ESSID:"campus-wifi" Bit Rate=129.9 Mb/s Signal level=-78 dBm   ip: 10.0.0.10/18
 
 ## Code and config
 git: no .git (copied tree)
@@ -118,12 +118,12 @@ c6371a95d639 scripts/orin_env.sh
 07ca2c821338 scripts/run_orin_suite.sh
 bd44d87d8608 scripts/run_orin_vllm.sh
 330aa580d105 scripts/run_test_suite.sh
-7e97523a7469 scripts/serve_vllm.sh
+774236349ece scripts/serve_vllm.sh
 8b94263c033c scripts/setup_orin.sh
 c83b58c8a77c scripts/setup_orin_vllm.sh
 a536a27700cb scripts/snapshot_env.sh
-84a49978c9ae scripts/vllm_benchmark.sh
-9febeaa7f8ab scripts/vllm_setup.sh
+f0afccb539bf scripts/vllm_benchmark.sh
+3a5d2566296f scripts/vllm_setup.sh
 47c367609782 labels/clips.csv
 ### config/orin-vllm-cosmos-reason2-2b.yaml
 platform: orin
