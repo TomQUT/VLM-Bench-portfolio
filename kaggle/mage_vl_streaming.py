@@ -238,6 +238,73 @@ for old, new in patches:
 PATCHED_SCRIPT = MAGE_REPO / "mage_vl" / "inference_streaming_json.py"
 PATCHED_SCRIPT.write_text(src)
 
+# Live variant: the clip plays back in real time like a camera feed. Whenever the model is
+# free it takes the newest rolling window (last --segment_sec seconds, ending "now"),
+# encodes it, scores the gate, and if the gate opens, reasons on it. No fixed chunk grid.
+LIVE_MAIN = '''    reader = VideoReader(args.video, ctx=cpu(0), num_threads=1)
+    duration = len(reader) / float(reader.get_avg_fps())
+    del reader
+    clip_dir = Path(os.environ["STREAMMIND_CLIP_CACHE"])
+    clip_dir.mkdir(parents=True, exist_ok=True)
+    window = args.segment_sec
+
+    T_s = time.time()  # camera starts streaming
+    while True:
+        now = time.time() - T_s
+        if now < window:
+            time.sleep(0.05)
+            continue
+        end = round(min(now, duration), 2)
+        start = round(end - window, 2)
+        rec = {"t": [start, end], "picked_s": round(now, 2)}
+
+        t_prep = time.time()
+        inputs = build_segment_inputs(processor, args.video, start, end, args.video_backend,
+                                      clip_dir, args.num_frames, args.cur_fps)
+        if inputs is None:
+            continue
+        inputs = to_device(inputs, args.device, model.dtype)
+        torch.cuda.synchronize()
+        cut_s = CUT_TIMES.get(round(start, 3), 0.0)
+        rec.update(cut_s=round(cut_s, 2), encode_s=round(time.time() - t_prep - cut_s, 2),
+                   canvases=int(inputs["image_grid_thw"][:, 0].sum()),
+                   prompt_tokens=int(inputs["input_ids"].shape[1]))
+
+        t_gate = time.time()
+        with torch.inference_mode():
+            logits = model.streammind_gate_forward_segments([gate_inputs(inputs)])[0]
+        p = torch.softmax(logits[-1].float(), dim=-1)[1].item()
+        rec.update(gate_s=round(time.time() - t_gate, 2), gate_p=round(p, 4),
+                   gate_fired=p >= args.gate_threshold)
+
+        if rec["gate_fired"] or FORCE_GENERATE:
+            gen_start = time.time() - T_s
+            try:
+                text, rec["gen_tokens"], ttft, decision = generate_current_segment(
+                    model, processor, inputs, args.max_new_tokens)
+                rec["ok"] = True
+            except Exception as error:
+                text, rec["ok"], ttft, decision = f"(generate failed: {error})", False, None, None
+            torch.cuda.empty_cache()
+            done = time.time() - T_s
+            rec.update(response=text, wall_s=round(done - gen_start, 2), ttft_s=ttft,
+                       decision_at_s=round(gen_start + decision, 2) if decision is not None else None)
+        rec["done_s"] = round(time.time() - T_s, 2)
+        print(f"[stream {rec['done_s']:6.2f}s] window {start:.2f}-{end:.2f}s gate={p:.2f} "
+              f"-> {rec.get('response', 'silent')[:150]}", flush=True)
+        print("RESULT " + json.dumps(rec), flush=True)
+        if end >= duration:
+            break
+    print("TIMING " + json.dumps({"clip_s": round(duration, 2), "load_s": round(load_s, 2),
+                                  "stream_wall_s": round(time.time() - T_s, 2)}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+'''
+LIVE_SCRIPT = MAGE_REPO / "mage_vl" / "inference_streaming_live.py"
+LIVE_SCRIPT.write_text(src[:src.index("    reader = VideoReader(")] + LIVE_MAIN)
+
 # ============================================================
 # 5. Stream each full clip, one clip per GPU at a time
 # ============================================================
@@ -254,6 +321,7 @@ def parse_json_answer(response):
         return None
 
 
+RUN_SWEEP = True  # False = skip straight to the live run (section 6)
 # (segment_sec, max_pixels). Cheapest first; 4s @ 300k may OOM on a T4 (fine on the Orin).
 CONFIGS = [(2, 150000), (2, 300000), (4, 150000), (4, 300000)]
 RESULTS_PATH = "/kaggle/working/mage_vl_sweep.json"
@@ -354,7 +422,7 @@ done = {(r["model"], r["video"]) for r in results}
 jobs = queue.Queue()
 for seg, mp in CONFIGS:
     for clip_name in TARGET_CLIPS:
-        if (model_name(seg, mp), clip_name) not in done:
+        if RUN_SWEEP and (model_name(seg, mp), clip_name) not in done:
             jobs.put((clip_name, seg, mp))
 print(f"{jobs.qsize()} clip runs to do ({len(done)} already saved)")
 
@@ -375,3 +443,130 @@ for t in threads:
     t.join()
 
 print(f"\nSweep completed. {len(results)} segments -> {RESULTS_PATH}")
+
+# ============================================================
+# 6. Live: each clip plays back in real time, rolling window, gate decides
+# ============================================================
+LIVE_CONFIGS = [(2, 150000), (4, 150000)]  # (window_sec, max_pixels)
+ONSET_S = {"Auger_to_Worker_Collision.mp4": 2.0,  # labels/clips.csv
+           "Crushing_Between_Truck_and_Infrastructure.mp4": 0.0,
+           "Edge_and_Rollover_Hazard__.mp4": 3.0}
+LIVE_PATH = "/kaggle/working/mage_vl_live.json"
+LIVE_SUMMARY_PATH = "/kaggle/working/mage_vl_live_summary.json"
+
+live = json.load(open(LIVE_PATH)) if os.path.exists(LIVE_PATH) else []
+live_summary = json.load(open(LIVE_SUMMARY_PATH)) if os.path.exists(LIVE_SUMMARY_PATH) else []
+
+
+def live_name(seg, mp):
+    return f"microsoft/Mage-VL live (codec {seg}s {mp // 1000}k)"
+
+
+def live_clip(clip_name, path, gpu, seg, mp):
+    name = live_name(seg, mp)
+    tag = f"gpu{gpu} LIVE {seg}s/{mp // 1000}k {clip_name[:20]}"
+    cache = WRITABLE_VIDEO_DIR / f".live_{Path(clip_name).stem}_{seg}s_{mp}"
+    shutil.rmtree(cache, ignore_errors=True)
+
+    print(f"\n{'='*75}\nLIVE STREAM: {clip_name} on GPU {gpu} ({seg}s window, {mp} px)\n{'='*75}", flush=True)
+    cmd = [
+        "python", "-u", str(LIVE_SCRIPT),
+        "--checkpoint", MODEL_PATH,
+        "--video", path,
+        "--video_backend", "codec",
+        "--segment_sec", str(seg),
+        "--gate_threshold", "0.4",
+        "--max_new_tokens", "512",
+        "--attn_impl", "sdpa",
+    ]
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu),
+           "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+           "STREAMMIND_CLIP_CACHE": str(cache / "clips"),
+           "ONLINE_CODEC_CACHE_DIR": str(cache / "codec"),
+           "MAGE_MAX_PIXELS": str(mp),
+           "MAGE_FORCE_GENERATE": "0"}
+    proc = subprocess.Popen(
+        cmd,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+        env=env,
+    )
+    proc.stdin.write("y\ny\ny\n")
+    proc.stdin.close()
+
+    recs, timing = [], {}
+    for line in proc.stdout:
+        if line.startswith("RESULT "):
+            rec = json.loads(line[len("RESULT "):])
+            k = int(round(rec["t"][0] * 2)) + 1
+            n = int(round((rec["t"][1] - rec["t"][0]) * 2)) + 1
+            recs.append({
+                "model": name, "prompt": "json", "video": clip_name,
+                "window": [f"frame-{i:04d}.png" for i in range(k, k + n)],
+                "segment_sec": seg, "max_pixels": mp,
+                "answer": parse_json_answer(rec["response"]) if rec.get("ok") else None,
+                **rec,
+            })
+        elif line.startswith("TIMING "):
+            timing = json.loads(line[len("TIMING "):])
+        elif "warn" not in line.lower():
+            print(f"[{tag}] {line}", end="", flush=True)
+    proc.wait()
+    if proc.returncode != 0 or not recs:
+        print(f"[{tag}] process exited with code {proc.returncode} - nothing saved for this clip")
+        return
+
+    onset = ONSET_S[clip_name]
+    is_hazard = lambda r: (r["t"][0] + r["t"][1]) / 2 >= onset
+    says_hazard = lambda r: bool((r.get("answer") or {}).get("hazard_present"))
+    alert_time = lambda r: r.get("decision_at_s") or r["done_s"]
+    hits = [r for r in recs if says_hazard(r) and is_hazard(r)]
+    first = min(hits, key=alert_time) if hits else None
+    s = {
+        "model": name, "video": clip_name, "gpu": gpu, "onset_s": onset,
+        "windows_processed": len(recs),
+        "windows_correct": sum(says_hazard(r) == is_hazard(r) for r in recs),
+        "false_alerts": sum(says_hazard(r) and not is_hazard(r) for r in recs),
+        "first_alert_s": alert_time(first) if first else None,
+        "detection_delay_s": round(alert_time(first) - onset, 2) if first else None,
+        **timing,
+    }
+    print(f"[{tag}] RESULT {clip_name}: hazard starts {onset}s, first correct alert at "
+          f"{s['first_alert_s']}s -> detected {s['detection_delay_s']}s after onset | "
+          f"{s['windows_correct']}/{s['windows_processed']} windows correct, {s['false_alerts']} false alerts",
+          flush=True)
+    with lock:
+        live.extend(recs)
+        live_summary.append(s)
+        json.dump(live, open(LIVE_PATH, "w"), indent=1)
+        json.dump(live_summary, open(LIVE_SUMMARY_PATH, "w"), indent=1)
+
+
+live_done = {(s["model"], s["video"]) for s in live_summary}
+live_jobs = queue.Queue()
+for seg, mp in LIVE_CONFIGS:
+    for clip_name in TARGET_CLIPS:
+        if (live_name(seg, mp), clip_name) not in live_done:
+            live_jobs.put((clip_name, seg, mp))
+print(f"\n{live_jobs.qsize()} live clip runs to do ({len(live_done)} already saved)")
+
+
+def run_live_gpu(gpu):
+    while True:
+        try:
+            clip_name, seg, mp = live_jobs.get_nowait()
+        except queue.Empty:
+            return
+        live_clip(clip_name, clip_paths[clip_name], gpu, seg, mp)
+
+
+threads = [threading.Thread(target=run_live_gpu, args=(g,)) for g in range(2)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+
+print(f"\nLive completed. {len(live_summary)} clip runs -> {LIVE_SUMMARY_PATH}")
