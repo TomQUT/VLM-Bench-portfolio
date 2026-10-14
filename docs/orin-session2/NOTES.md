@@ -181,8 +181,36 @@ Results land in `data/results/orin-vllm-flashhead-<power mode>-<options>/` with
 thermal report, setup fixes) are in `orin-session2-code-vs-main.patch`, a diff
 against `origin/main` 09710c2, which the Orin's working copy was made from.
 
-## Still to run
+## Power mode: 30W vs 50W (vLLM, clip input)
 
-- MAXN: `bash scripts/vllm_compare.sh` after a reboot into MAXN, to see the
-  ceiling (earlier MAXN ollama runs drew ~28 W avg on GPU+SoC and tripped
-  over-current, so watch the over-current line in `thermals.txt`).
+30W on this board caps the GPU at 612 MHz (50W: 816 MHz), keeps the full
+memory clock, and runs 8 of 12 CPU cores; changing the core count needs a
+reboot, so each mode was set with `nvpmodel` and a restart.
+
+| Run | Prompt | Time per call | Slowest | Prefill | Generation | Hit 512 | GPU+SoC avg / peak | Energy per call | Max tj | Over-current |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 50W clip | json | **3.40 s** | 7.56 s | 1.63 s | 87.2 tok/s | 1 | 15.6 W / 21.2 W | **~53 J** | 55.1 C | 0 |
+| 50W clip | open | 4.68 s | 7.78 s | 1.85 s | 88.5 tok/s | 15 | 15.6 W / 21.2 W | ~73 J | 55.1 C | 0 |
+| 30W clip | json | **7.00 s** | 10.27 s | 3.67 s | 46.4 tok/s | 0 | 8.5 W / 9.7 W | **~60 J** | 52.2 C | 0 |
+| 30W clip | open | 9.29 s | 14.85 s | 3.80 s | 46.7 tok/s | 17 | 8.5 W / 9.7 W | ~79 J | 52.2 C | 0 |
+| ollama 50W (images) | json | 12.58 s | 19.93 s | 7.58 s | 45.7 tok/s | 3 | 13.3 W / 16.2 W | ~167 J | 57.8 C | 0 |
+
+(Energy per call = run-average GPU+SoC power x mean time per call; an estimate.)
+
+- At 30W the GPU is the bottleneck: 612 MHz for 92% of the run at 88% busy.
+  Generation fell 47% (87 -> 46 tok/s) and prefill doubled (1.6 -> 3.7 s),
+  more than the 25% GPU clock cut, so keeping the full memory clock did not
+  protect decode speed as expected.
+- 30W draws 45% less power but each call takes 2.1x longer, so energy per
+  detection goes **up** (~60 J vs ~53 J). The lower mode is not more efficient.
+- Accuracy is unchanged (json: 0.88, every window answered "hazard"), as
+  expected: the power mode changes speed, not the answers.
+
+**Decision: 50W.** The latency budget for a hazard alert is under ~6 s after
+the trigger; in a safety system an alert that arrives late is as bad as none.
+50W meets it with margin (3.4 s json, 7.6 s worst case). 30W misses it on
+average (7.0 s, worst 10.3 s) and costs more energy per detection, and 15W
+(GPU 408 MHz, memory clock capped too) can only be slower, so it was not run.
+MAXN (GPU 1300 MHz) remains an optional ceiling measurement; earlier MAXN
+ollama runs drew ~28 W on GPU+SoC and tripped over-current, which matters for
+a deployed, possibly enclosed unit.
