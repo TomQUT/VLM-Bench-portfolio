@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO="${REPO:-TomQUT/VLM-Bench}"
+REPO="${REPO:-TomQUT/VLM-Bench-portfolio}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/vlm-bench}"
 KEY_PATH="$HOME/.ssh/vlm_bench_deploy"
 HOST_ALIAS="github-vlm-bench"

@@ -32,7 +32,7 @@ the default runtime (`docker info | grep -i "default runtime"`).
 1. Clone the repo (read-only deploy key recommended for unattended boards):
 
    ```bash
-   git clone git@github.com:TomQUT/VLM-Bench.git ~/vlm-bench
+   git clone git@github.com:TomQUT/VLM-Bench-portfolio.git ~/vlm-bench
    cd ~/vlm-bench
    ```
 
